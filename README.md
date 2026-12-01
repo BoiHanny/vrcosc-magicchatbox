@@ -37,7 +37,7 @@ The release named "MagicChatbox 1.1.0-preview.1 (update from 0.9.x)" has a zip w
 
 **Signature and SmartScreen**
 
-Official releases are signed by "MagicChatbox". To check, right-click the exe, choose Properties, then Digital Signatures. A new version can still show "Windows protected your PC" (SmartScreen) for a while, because Windows builds trust in each new file over time. If the signature says MagicChatbox and the checksum matches, click More info, then Run anyway.
+Official releases are signed by "MagicChatbox". To check, right-click the exe, choose Properties, then Digital Signatures. A new version can still show "Windows protected your PC" (SmartScreen) for a while, because Windows builds trust in each new file over time. If the signature says MagicChatbox and the checksum matches, click More info, then Run anyway. If Windows 11 Smart App Control blocks it and there is no Run anyway, tell us on Discord.
 
 **Check the file (optional)**
 
@@ -78,7 +78,7 @@ Integrations, Composer, Status, Reactions, Chatting and Options. The Live panel 
 ### Reactions
 
 - **Triggers and steps.** When something happens (you go away or come back, someone boops or shocks you, your heart rate enters a zone or sets a record, a counter hits a milestone, you leave an instance, a hotkey, a timer and more), run steps: chatbox lines, avatar parameters, status sets, settings, counters, VRChat inputs, OBS, shockers, Soundpad or Voicemod sounds, media control, notifications, webhooks, waits and conditions.
-- **Ideas.** 43 ready-made starters: 38 reactions and 5 live links. Each one is off until you turn it on.
+- **Ideas.** 43 ready-made starters: 38 reactions and 5 live links. Each one is off until you turn it on, except Count my jumps, which is on from the start (delete it if you do not want it).
 - **Live links.** Link two values all the time, for example your heart rate to a blush parameter on your avatar.
 - **Counters and Activity.** Count things, see what ran in the Activity feed, and use Try to see why something did not run.
 - **Value picker.** Find any value by folder or in a list. The Changes tab shows what just moved on your avatar.
@@ -129,7 +129,7 @@ The Integrations page has 22 tiles. Each has an on/off switch and a link to its 
 **Devices**
 
 - **Shockers (PiShock, OpenShock).** Reactions can beep, vibrate or shock within limits you set. The safe word hotkey (Alt+Delete) stops every device action at once.
-- **Adults-only integrations.** Toys (through Intiface Central) is for adults only. It stays hidden until you pass an 18+ age check in Options, Privacy and safety, and then turn on Show adult integrations. The age check uses VRChat's own 18+ instances and reads VRChat's log on this PC. Nothing is sent, and the app never sees your ID or birth date.
+- **Adults-only integrations.** Toys (through Intiface Central) is for adults only. It stays hidden until you pass the 18+ age check in Options, Privacy and safety (run VRChat on the desktop, not in VR, for the check), then turn on Show adult integrations in Options, General. The age check uses VRChat's own 18+ instances and reads VRChat's log on this PC. Nothing is sent, and the app never sees your ID or birth date.
 
 ### Around the app
 
@@ -158,6 +158,13 @@ Two things are part of the Terms, not permissions:
 
 The [Terms of Service](Security.md) say in full what the app reads, sends and keeps.
 
+**Where your data lives**
+
+- Settings, backups and logs are in `%APPDATA%\MagicChatbox` (paste that line into the Explorer address bar). With `-profile=N` the folder is `MagicChatbox-profile-N`.
+- Logs and crash files are in its `Logs` folder.
+- Next to the exe the app writes only its update files: `MagicChatbox.exe.new` while an update installs, and `MagicChatbox.exe.old`, the previous version, afterwards.
+- To remove the app, delete the exe and, if you want your settings gone too, that folder.
+
 ## Updating
 
 MagicChatbox looks for a newer version at start, about every six hours while it is open, and when you press Check for updates in Options, Updates. A preview build looks for new previews. When a newer version exists, the app tells you. One click on Update now downloads it, checks its checksum and that it is signed by MagicChatbox, swaps the file and restarts. If the new version does not start, the app goes back to the old one by itself. Nothing installs without that click.
@@ -167,7 +174,7 @@ To install a signed version you downloaded yourself, use "Choose signed EXE or Z
 **Coming from 0.9.x**
 
 - The easiest way: download the new exe into a new folder and start it. At its first start it makes a backup and copies your 0.9.x settings once. The old folder is never changed, and the old app stays where it is.
-- You can also update from inside the old app: turn on test (pre-release) versions in its Options and press its update button, or choose "Install from a ZIP file" and pick the zip from the "(update from 0.9.x)" release. The old updater replaces everything in the old app's folder with the new app. Your settings are kept, because they live in a different folder.
+- From 0.9.223 on you can also update from inside the old app: turn on test (pre-release) versions in its Options and press its update button, or choose "Install from a ZIP file" and pick the zip from the "(update from 0.9.x)" release. On older 0.9.x versions, use the new-folder way above. The old updater replaces everything in the old app's folder with the new app. Your settings are kept, because they live in a different folder.
 - The 0.9.x downloads stay on the [Releases page](https://github.com/BoiHanny/vrcosc-magicchatbox/releases) if you want to go back.
 
 ## Support
@@ -184,9 +191,9 @@ To report a security problem, see the [security policy](.github/SECURITY.md). Th
 
 ## License
 
-MagicChatbox 1.1 and later is closed-source software, published here as a built program only. It is covered by the [Software License](License.md) and the [Terms of Service](Security.md), both version 2026.11.30, which you also read and accept in the app. Third-party components keep their own licenses; their notices are in `THIRD-PARTY-NOTICES.md` in the zip.
+MagicChatbox 1.1 and later is closed-source software, published here as a built program only. It is covered by the [Software License](License.md) and the [Terms of Service](Security.md), both version 2026.11.30, which you also read and accept in the app. Third-party components keep their own licenses; their notices are in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) in this repository and in the zip.
 
-The earlier 0.9.x source code is archived in [archive/0.9.x](archive/0.9.x/README.md). It is no longer maintained and keeps the source-available license it was published with (22 March 2025), in [archive/0.9.x/License.md](archive/0.9.x/License.md). This repository no longer publishes source code: it is the home of MagicChatbox releases and support.
+The earlier 0.9.x source code is archived in [archive/0.9.x](archive/0.9.x/README.md). It is no longer maintained and keeps the source-available license it was published with (22 March 2025), in [archive/0.9.x/License.md](archive/0.9.x/License.md). The License and Terms links in the 0.9.x app open the current texts above, which do not cover 0.9.x; the 0.9.x texts are the ones in that folder. This repository no longer publishes source code: it is the home of MagicChatbox releases and support.
 
 ## Credits
 
