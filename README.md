@@ -1,381 +1,197 @@
 <div align="center">
 
-![image](https://github.com/user-attachments/assets/3e4cf513-c87e-4ad0-b9d2-b0f1c24cb6d3)
+# MagicChatbox
 
-# MagicChatBox
+**Your VRChat chatbox, but alive.**
 
-### **Your VRChat chatbox, but alive.**
-
-Show the song you are playing, the lyrics as they happen, your heart rate, your world,<br>
-your GPU temperature, your stream — all in one line, all customisable, all optional.
-
-<br>
-
-[![Version](https://img.shields.io/github/v/release/BoiHanny/vrcosc-magicchatbox?style=for-the-badge&color=512BD4&label=Version)](https://github.com/BoiHanny/vrcosc-magicchatbox/releases/latest)
-[![Total Downloads](https://img.shields.io/github/downloads/BoiHanny/vrcosc-magicchatbox/total?style=for-the-badge&color=512BD4&label=Downloads)](https://github.com/BoiHanny/vrcosc-magicchatbox/releases)
-[![Stars](https://img.shields.io/github/stars/BoiHanny/vrcosc-magicchatbox?style=for-the-badge&color=512BD4)](https://github.com/BoiHanny/vrcosc-magicchatbox)
 [![Discord](https://img.shields.io/discord/1078818850218450994?style=for-the-badge&color=512BD4&label=Discord&logo=discord&logoColor=white)](https://discord.gg/magicchatbox)
-[![.NET 10](https://img.shields.io/badge/.NET-10-512BD4?style=for-the-badge&logo=.net&logoColor=white)](https://dotnet.microsoft.com/)
+[![Downloads](https://img.shields.io/github/downloads/BoiHanny/vrcosc-magicchatbox/total?style=for-the-badge&color=512BD4&label=Downloads)](https://github.com/BoiHanny/vrcosc-magicchatbox/releases)
 
-<br>
-
-[![Download](https://custom-icon-badges.herokuapp.com/badge/-Download-%23512BD4?style=for-the-badge&logo=download&logoColor=white "Download")](https://github.com/BoiHanny/vrcosc-magicchatbox/releases)
-[![Documentation](https://custom-icon-badges.herokuapp.com/badge/-Documentation-6E9BFF?style=for-the-badge&logo=book&logoColor=white "Documentation")](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki)
-[![Discord](https://custom-icon-badges.herokuapp.com/badge/-Get%20Support-B96BFF?style=for-the-badge&logo=comment-discussion&logoColor=white "Support")](https://discord.gg/magicchatbox)
-[![VirusTotal](https://custom-icon-badges.herokuapp.com/badge/-Scan%20at%20VirusTotal-blue?style=for-the-badge&logo=virustotal&logoColor=white "virustotal")](https://www.virustotal.com/gui/file/9fbe32c6dc0f9a04e17ef780bdbe14a4034541fd377ceaf5aed1ace9e9c2909c/detection)
+[Download](#download) · [What it does](#what-it-does) · [Privacy](#privacy) · [Updating](#updating) · [Support](#support) · [License](#license)
 
 </div>
 
----
+MagicChatbox writes to your VRChat chatbox over OSC: your status, the song you hear, your heart rate, the time and more, built into one message you design yourself. It can also react to what happens, for example by driving your avatar's parameters. Version 1.1.0-preview.1 is a new app for Windows 11, rebuilt from the ground up. It is a preview, so expect rough edges and tell us what you find.
 
-## 🪄 What it looks like in-game
+![The Composer page with a timeline of items and the Live panel preview](docs/images/composer.png)
 
-VRChat gives you a **144-character** chatbox above your head. You pick which integrations fill it,
-and MagicChatBox assembles them into one line.
+<sub>The Composer page. The screenshots on this page use made-up sample data.</sub>
 
-Here is the same chatbox with four different setups — **the toggles on the left, what VRChat shows
-on the right:**
+## Download
 
-<br>
+Get MagicChatbox from the [Releases page](https://github.com/BoiHanny/vrcosc-magicchatbox/releases). The newest version is the pre-release [MagicChatbox 1.1.0-preview.1](https://github.com/BoiHanny/vrcosc-magicchatbox/releases/tag/native-v1.1.0-preview.1). Releases named 0.9.x are the earlier app.
 
-**🎵 &nbsp;Music Display&nbsp; + &nbsp;Lyrics**
+1. Download `MagicChatbox-1.1.0-preview.1-win-x64.exe` from the release.
+2. Put it in a normal folder you can write to, for example a new folder in Documents. The app replaces its own file there when you accept an update.
+3. Double-click it. There is nothing to install and no administrator prompt.
+4. In VRChat, turn on OSC: open the action menu (R), then Options, OSC, Enabled.
 
-```text
-▶ Ado — Show ♥        ♪ 世界中の誰よりきっと
+The release named "MagicChatbox 1.1.0-preview.1 (update from 0.9.x)" has a zip with the same `MagicChatbox.exe`, a `README-FIRST.txt` and the third-party notices. You can use either one.
+
+**Requirements**
+
+- Windows 11 24H2 or newer, 64-bit (x64). Windows 10 is not supported yet: it may work, but it is untested.
+- No .NET install: the runtime is inside the exe (about 100 MB).
+- VRChat with OSC turned on.
+- Some features need their own account or program, for example Pulsoid for heart rate, Spotify, an OpenAI API key, OBS with obs-websocket, Soundpad, Voicemod or SteamVR. Each one is optional.
+
+**Signature and SmartScreen**
+
+Official releases are signed by "MagicChatbox". To check, right-click the exe, choose Properties, then Digital Signatures. A new version can still show "Windows protected your PC" (SmartScreen) for a while, because Windows builds trust in each new file over time. If the signature says MagicChatbox and the checksum matches, click More info, then Run anyway.
+
+**Check the file (optional)**
+
+GitHub shows a `sha256:` checksum next to each file on the release page, and the exe has a `.sha256` file beside it. In PowerShell, in the folder with the file:
+
+```powershell
+Get-FileHash .\MagicChatbox-1.1.0-preview.1-win-x64.exe -Algorithm SHA256
 ```
 
-<sub>The track you're playing, and the lyric line as it's sung.</sub>
+The hash must equal the published one (upper or lower case does not matter). The `MagicChatbox.exe` in the zip has the same hash. If it does not match, do not run the file.
 
-<br>
+## What it does
 
-**📡 &nbsp;VRChat Radar&nbsp; + &nbsp;Heart Rate&nbsp; + &nbsp;Time&nbsp; + &nbsp;Weather**
+### Six pages
 
-```text
-👑 🌎 The Great Pug | 👥 24/40 | friends+ US-West     ♥ 82 bpm     21:41 CEST 🌧 14°C
-```
+Integrations, Composer, Status, Reactions, Chatting and Options. The Live panel sits beside every page and shows what goes to your chatbox.
 
-<sub>Where you are, how full it is, your pulse, and your local time and weather.</sub>
+### Build your message (Composer)
 
-<br>
+- **Timeline.** Build the message from items (status, song, lyrics, heart rate, time, weather and more) on a timeline with lanes, a loop length and a speed. A preview shows what fits in VRChat's 144-character, 9-row limit and why something is trimmed.
+- **Starter layouts.** Just my status, Music and heart rate, Time and weather, A bit of everything, Heart rate only, Stats bar and Streamer. A new profile starts with Just my status.
+- **Effects.** Typewriter, Reveal, Slide, Scroll, Marquee, Scroll text, Roll, Bounce, Chase, Blink, Pulse, Shimmer, Sparkle and Spinner, with a Try button that previews the effect on your own text.
+- **Themes.** Give the whole message or one item a theme (borders, decorations, effects). There are eight built-in themes: Neon Card, Terminal, Cozy Garden, Now Playing, Retro Blocks, Starfield, Marquee Bar and Quiet. Save your own and export or import them as files.
+- **Value chips.** Put live values (heart rate, song title, counters and more) anywhere in your own text. An imported theme or layout with value chips lists its values first and stores nothing until you allow it.
 
-**🖥️ &nbsp;Component Stats&nbsp; + &nbsp;Network&nbsp; + &nbsp;Tracker Battery**
+### Status, chatting and away
 
-```text
-CPU 34% ¦ GPU 62°C ¦ RAM 41%      ↓ 842 Mbps      🔋 HMD 62% · L 41% · R 88%
-```
+![The Status page with sample status lines and the Live panel](docs/images/status.png)
 
-<sub>Your rig at a glance — and a warning before a tracker dies mid-session.</sub>
+- **Status.** Write status lines, group them in sets, drag to reorder and show one now. Choose Rotate, Random or Only this set. Status lines can hold live values. A new profile starts in the "Start here" set with rotation on.
+- **Chatting.** Type straight into the VRChat chatbox, with live typing, autocomplete and a message history.
+- **AI helpers.** Spell check, improve, translate, shorten and a conversation starter on the Chatting page, with your own OpenAI API key. Off until you add a key.
+- **Speech to text.** Dictate a message. The audio goes to OpenAI for transcription with your key, only while you record.
+- **Text to speech.** Speak your messages aloud with TikTok voices, through a third-party relay. Off by default.
+- **Away.** Notices when you stop using keyboard and mouse and shows an away line with a timer. Pick an away style, or set yourself away by hand from the Live panel or the tray.
+- **Scoreboard.** Shows your counters (for example boops or jumps) in the chatbox.
 
-<br>
+### Reactions
 
-**💭 &nbsp;Personal Status&nbsp; + &nbsp;Window Activity&nbsp; + &nbsp;Soundpad**
+- **Triggers and steps.** When something happens (you go away or come back, someone boops or shocks you, your heart rate enters a zone or sets a record, a counter hits a milestone, you leave an instance, a hotkey, a timer and more), run steps: chatbox lines, avatar parameters, status sets, settings, counters, VRChat inputs, OBS, shockers, Soundpad or Voicemod sounds, media control, notifications, webhooks, waits and conditions.
+- **Ideas.** 43 ready-made starters: 38 reactions and 5 live links. Each one is off until you turn it on.
+- **Live links.** Link two values all the time, for example your heart rate to a blush parameter on your avatar.
+- **Counters and Activity.** Count things, see what ran in the Activity feed, and use Try to see why something did not run.
+- **Value picker.** Find any value by folder or in a list. The Changes tab shows what just moved on your avatar.
+- **Webhooks.** A step can call a web address you write. It needs Internet Access unless the address is on this PC.
 
-```text
-💭 back in 5       On desktop ⁱⁿ Blender       🎶 'airhorn.mp3'
-```
+### Integrations
 
-<sub>Your own message, what you're busy with, and the sound you just played.</sub>
+The Integrations page has 22 tiles. Each has an on/off switch and a link to its settings, and you can hide and reorder tiles. Twitch, TikTok, Discord, VRChat radar, VR performance, VR gear battery, Network speed, Soundpad and osu! start hidden on a new profile; you can show them at any time.
 
-<br>
+**Music**
 
-> [!TIP]
-> **Mix and match freely.** Every integration is an independent toggle, and each one has
-> **separate VR and Desktop switches** — so your chatbox can show your specs at your desk and your
-> heart rate in the headset, automatically.
+- **Media link.** Shows what is playing in any app that uses the Windows media controls, with a seekbar style. No account needed.
+- **Spotify.** Sign in for the track, the artist and controls (previous, pause, next, like, shuffle, repeat). When Spotify and Media link show the same song, it is shown once.
+- **Lyrics.** Synced lyrics, line by line, from LRCLIB or your own `.lrc` files.
+- **osu!** Song, player and live score from the tosu companion on this PC.
 
-**Run out of room?** MagicChatBox doesn't cut your text off mid-word. It drops the least important
-pieces first — the queue, then the volume, then the device — and keeps the things you actually
-care about, like the song title.
+**You and your PC**
 
----
+- **Time.** Your local time, with 24-hour, time zone and daylight-saving options.
+- **Weather.** Current weather from Open-Meteo for a place you choose. It uses your IP address for the location only if you pick that option.
+- **Heart rate (Pulsoid).** Live heart rate over Pulsoid's real-time connection, with zones, statistics, the tracker battery on the tile, and optional avatar parameters. MagicChatbox users can get [15% off Pulsoid's BRO plan](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Unlock-a-15%25-Discount-on-Pulsoid's-BRO-Plan).
+- **Heart rate for VRChat worlds.** Sends your heart rate to worlds that read it, through a loopMIDI port. The settings page can install loopMIDI, add the port and set the VRChat launch option, each only when you press its button.
+- **Component stats.** CPU, GPU, RAM and VRAM readings. No kernel driver is installed.
+- **Network speed.** Download and upload rates from the network counters. No packet contents are read.
+- **Window activity.** Shows which app you are using. No screenshots are taken.
 
-## ⚙️ How it works
+**VR**
 
-**New to this? It's four steps, and MagicChatBox does three of them.**
+- **Avatar link.** Reads and drives your VRChat avatar parameters over OSC and OSCQuery. Reactions, live links and counters use it.
+- **VR performance and VR gear battery.** SteamVR frame timing, and the battery of your headset, controllers and trackers.
+- **VR or desktop.** Uses VRChat's own VR mode while VRChat runs, otherwise SteamVR (or the Oculus software, experimental). Each item can show only in VR, only on desktop, or both.
+- **Standalone Quest or another PC.** Connect to VRChat on a standalone Quest or another PC on your home network. No port forwarding.
+- **SteamVR start and quit.** Optional: start MagicChatbox to the tray when SteamVR starts, and close it with SteamVR.
 
-<table>
-<tr>
-<td width="42"><b>1</b></td>
-<td><b>It watches things on your PC.</b><br>
-Your music player, your heart rate monitor, your GPU sensors, VRChat's own log file — whichever ones you switch on.</td>
-</tr>
-<tr>
-<td><b>2</b></td>
-<td><b>It builds one line of text.</b><br>
-Everything enabled gets combined, in the order you choose, trimmed to fit VRChat's 144-character limit.</td>
-</tr>
-<tr>
-<td><b>3</b></td>
-<td><b>It sends that line to VRChat over OSC.</b><br>
-OSC is just a simple messaging system that VRChat already supports — you only have to switch it on once, in VRChat's settings.</td>
-</tr>
-<tr>
-<td><b>4</b></td>
-<td><b>You do this part:</b> <a href="https://youtu.be/o1BdsEYfXqE?si=yn22oVxmPgmWriDm&t=130">turn OSC on in VRChat</a>. That's it — the chatbox above your head starts filling in.</td>
-</tr>
-</table>
+**Streaming and social**
 
-```mermaid
-flowchart LR
-    S["🎵 Your music"] --> M
-    P["🩵 Your heart rate"] --> M
-    L["📡 VRChat log"] --> M
-    H["🖥️ PC sensors"] --> M
-    T["🟣 Twitch · TikTok · Discord"] --> M
+- **VRChat radar.** World, instance, and who joins and leaves, read from VRChat's own log on this PC.
+- **Twitch.** Live status, viewers and followers. Reactions can post announcements and shoutouts.
+- **TikTok LIVE.** Follower count and live events. The LIVE connection is experimental, you have to confirm that it may break, and it uses a third-party signing service.
+- **Discord.** Your voice call state in the chatbox, and your VRChat activity on your Discord status (Rich Presence).
+- **OBS Studio.** Reads scene and stream state through obs-websocket. Reactions can switch scenes, start or stop recording and streaming, and mute sources.
 
-    M["✨ MagicChatBox<br/>builds one 144-character line"]
+**Sounds**
 
-    M -->|"sends over OSC"| V["💬 The chatbox above your head"]
-    M -->|"sends numbers"| A["🧍 Your avatar reacts"]
+- **Voicemod.** Your Voicemod soundboard and voices, from MagicChatbox and from reactions. The microphone control is off by default.
+- **Soundpad.** Shows and plays Soundpad sounds through Soundpad's local connection.
 
-    style M fill:#512BD4,stroke:#B96BFF,color:#ffffff
-    style V fill:#2A1650,stroke:#6E9BFF,color:#ffffff
-    style A fill:#2A1650,stroke:#FF6FC7,color:#ffffff
-```
+**Devices**
 
-### 🧍 The second arrow: your avatar can react
+- **Shockers (PiShock, OpenShock).** Reactions can beep, vibrate or shock within limits you set. The safe word hotkey (Alt+Delete) stops every device action at once.
+- **Adults-only integrations.** Toys (through Intiface Central) is for adults only. It stays hidden until you pass an 18+ age check in Options, Privacy and safety, and then turn on Show adult integrations. The age check uses VRChat's own 18+ instances and reads VRChat's log on this PC. Nothing is sent, and the app never sees your ID or birth date.
 
-The same connection can send **numbers** to your avatar instead of text. If your avatar is set up
-for it, your heart rate can drive a blush that deepens as your pulse rises, or a heart that beats
-in time with the real thing.
+### Around the app
 
-You don't need this to use MagicChatBox — the chatbox works on its own. But if you build avatars,
-it's there. See the [Heart Rate guide](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/%F0%9F%A9%B5-Heart-Rate)
-for the full list of values you can hook up.
+- **Live panel.** A preview of your chatbox with its character count, the status set, auto-cycle, the away style with Away now, and the VRChat connection.
+- **Top bar.** Chatbox and Microphone switches, a notification bell, Help, and Search (Ctrl+F) for any page or setting.
+- **Tray and quick message.** Click the tray icon, or press Alt+X, to send a quick line to your chatbox. The tray menu opens pages, controls media, turns output on or off, cycles your status and sets you away.
+- **Hotkeys.** Alt+V turns your VRChat microphone on or off, Alt+X opens the quick message, and Alt+Delete is the safe word. Each reaction can have its own shortcut.
+- **Appearance.** 16 looks (Midnight is the default), colour and contrast fine-tuning, up to 24 saved looks, share a look with a code, window transparency, interface size, effects (Rich, Subtle or Off), and reduced visuals that can turn on by themselves in VR.
+- **Languages.** English, German, Spanish, French, Polish, Portuguese (Brazil), Russian, Japanese, Korean, Chinese (Simplified) and Chinese (Traditional). The translations are machine-made. A language change applies after a restart.
+- **Backup and recovery.** An automatic backup before each new version starts (10 are kept), Back up now, restore a backup, clean up old backups, and reset your statuses to the starters.
+- **Profiles.** Add `-profile=N` to a shortcut to keep a separate set of settings in its own folder.
 
-***
-<img width="1746" height="286" alt="image" src="https://github.com/user-attachments/assets/a6bf3973-41d3-4502-9ec3-14636e0b4722" />
+## Privacy
 
-***
+- **Nothing runs until you answer the setup guide.** At the first start you choose the language and what the app may use. There are 14 access cards. Seven start ticked: Media Session, Internet Access, AFK Sensor, Avatar Link, VRChat Log Reader, Voicemod Control and Shockers. Seven start unticked: Window Activity, Hardware Monitor, Network Statistics, VR Tracker Battery, VR Performance, Soundpad Bridge and OBS Studio. Untick anything you do not want before you accept. You can change every choice later in Options, Privacy and safety.
+- **Terms and License.** To use the app you accept the Terms of Service and the Software License (both version 2026.11.30). "Exit MagicChatbox" quits instead. When a new version of the Terms comes out, the app asks again.
+- **Asked when used.** osu!, heart rate for VRChat worlds, the avatar list and the age check ask their own permission when you use them.
+- **Online integrations** need Internet Access and contact only their own services.
+- **Keys and tokens** are stored encrypted with Windows DPAPI.
+- **Crash files** stay on your PC, with personal details taken out. Nothing is uploaded. At the next start a card offers Copy report and Open log folder, so you can choose to share it.
 
-<table>
-<tr><td width="60">1️⃣</td><td><a href="https://github.com/BoiHanny/vrcosc-magicchatbox/releases"><b>Download</b></a> the official ZIP from Releases</td></tr>
-<tr><td>2️⃣</td><td><a href="https://dotnet.microsoft.com/en-us/download/dotnet/10.0"><b>Install the .NET 10 Desktop Runtime (Windows x64)</b></a> from Microsoft — pick <b>Desktop Runtime</b>, the plain ".NET Runtime" is not enough</td></tr>
-<tr><td>3️⃣</td><td>Extract the ZIP into a folder</td></tr>
-<tr><td>4️⃣</td><td>Run <b>MagicChatBox.exe</b></td></tr>
-<tr><td>5️⃣</td><td>You're good to go!</td></tr>
-</table>
+Two things are part of the Terms, not permissions:
 
-> [!IMPORTANT]
-> **You NEED to [ENABLE OSC](https://youtu.be/o1BdsEYfXqE?si=yn22oVxmPgmWriDm&t=130) inside VRChat in order to have the program working!**  
-> Open your action menu with <kbd>R</kbd> → **Options** → **OSC** → **Enabled**.
+- **The update check** asks the releases of this repository on GitHub whether a newer version exists. It sends no account data and not your version.
+- **The account check.** While VRChat runs, the app reads your VRChat account ID from the start of VRChat's newest log and checks it against the MagicChatbox moderation service, soon after VRChat starts and then every 15 minutes. Only the ID is sent. A banned account sees a notice and the app closes. Offline, the app keeps working.
 
-> [!TIP]
-> No headset? MagicChatBox works in **desktop mode** too — and it can run on a spare PC and send to a
-> Quest over your network with [Standalone setup](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Standalone).
-
-> [!IMPORTANT]
-> **We highly recommend reading our [Terms of Service](https://github.com/BoiHanny/vrcosc-magicchatbox/blob/master/Security.md) before you download or use MagicChatBox.**  
-> It doesn't take long to get through the essential points, but it's important to understand how we value and protect your privacy, as well as the rules for using our software.
-
-***
-<img width="1748" height="286" alt="image" src="https://github.com/user-attachments/assets/3327609b-fe38-4d98-b10d-1f8c19d9c096" />
-
-***
-
-Every name below links to a full guide covering all of its settings.
-
-<details open>
-<summary><h3>🎵 &nbsp;Audio &nbsp;<sub><i>— what you're listening to, and what you're playing</i></sub></h3></summary>
-
-| Integration | What it does |
-| :------------ | :------------ |
-| **[🎼 Music Display](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/%F0%9F%8E%BC-Music-Display)** | Shows whatever is playing on your PC — Spotify, YouTube, browsers, local players. No account needed. |
-| **[Spotify](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Spotify)** | Connects to Spotify directly for liked tracks, explicit flags, shuffle, repeat, device, volume and queue, with a template you write yourself. |
-| **[Lyrics](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Lyrics)** | Synced lyrics that follow the music, line by line, from LRCLIB or your own `.lrc` files. |
-| **[Soundpad](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Soundpad)** | Shows the sound you just played through Soundpad. |
-| **[Voicemod](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Voicemod)** | Your Voicemod soundboard on the Integrations page — fire a sound, switch voice, mute or hold-to-bleep without leaving VR, and show the room what you played. |
-
-</details>
-
-<details open>
-<summary><h3>🙋 &nbsp;You &nbsp;<sub><i>— status, presence and vitals</i></sub></h3></summary>
-
-| Integration | What it does |
-| :------------ | :------------ |
-| **[📐 Personal Status](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/%F0%9F%93%90-Personal-Status-Feature)** | Your own messages, cycled automatically, with AFK detection when you stop moving. |
-| **[🪟 Window Activity](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/%F0%9F%AA%9F-Window-Activity)** | Shows whether you are in VR or on desktop, and which app you are focused on — with per-app privacy. |
-| **[🩵 Heart Rate](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/%F0%9F%A9%B5-Heart-Rate)** | Live heart rate via Pulsoid, with statistics, trends and OSC parameters your avatar can react to. |
-| **[Time](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Time)** | Your local time and time zone — the most-asked question in any international instance. |
-| **[Weather](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Weather)** | Current conditions, humidity, wind and feels-like, sitting neatly next to the time. |
-
-</details>
-
-<details open>
-<summary><h3>🖥️ &nbsp;Hardware & VR &nbsp;<sub><i>— your rig, at a glance</i></sub></h3></summary>
-
-| Integration | What it does |
-| :------------ | :------------ |
-| **[Component Stats](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Component-Stats)** | CPU, GPU, RAM and VRAM — usage, temperature, wattage, clocks and fan speed. |
-| **[Network Statistics](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Network-Statistics)** | Live download and upload rates, peaks, totals and utilisation. |
-| **[VR Performance](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/VR-Performance)** | Frame rate, reprojection, dropped frames and GPU headroom from SteamVR — quiet until something goes wrong. |
-| **[Tracker Battery](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Tracker-Battery)** | Battery levels for your headset, controllers and full-body trackers, before one of them dies. |
-| **[VRChat Radar](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/VRChat-Radar)** | World, instance, joins, leaves, screenshots and session stats, read from VRChat's own log. |
-
-</details>
-
-<details open>
-<summary><h3>💬 &nbsp;Social & streaming &nbsp;<sub><i>— bring your audience in-world</i></sub></h3></summary>
-
-| Integration | What it does |
-| :------------ | :------------ |
-| **[Discord](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Discord)** | Your voice channel and who is talking — plus Rich Presence showing your VRChat world on Discord. |
-| **[Twitch](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Twitch)** | Live status, viewers, category and followers, with announcements and shoutouts you can send from VR. |
-| **[TikTok Live](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/TikTok-Live)** | Follower counts, and live follows, gifts and milestones as they happen. |
-
-</details>
+The [Terms of Service](Security.md) say in full what the app reads, sends and keeps.
 
-<details>
-<summary><h3>✨ &nbsp;More than integrations &nbsp;<sub><i>— click to expand</i></sub></h3></summary>
+## Updating
 
-| Feature | What it does |
-| :------------ | :------------ |
-| **[Chatbox & Chatting](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Chatbox-and-Chatting)** | Type straight into the VRChat chatbox, with live edit, autocomplete and history. |
-| **[TTS & Voice](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/TTS-and-Voice)** | Speak your messages out loud, or dictate them with speech-to-text. |
-| **[IntelliChat](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/IntelliChat)** | AI spelling, translation and shortening — for when your message will not fit in 144 characters. |
-| **[Standalone](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Standalone)** | Run it on a spare PC and send to a Quest over your network, no PCVR required. |
-| **[App Options](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/App-Options)** | OSC ports, extra outputs, startup behaviour and global preferences. |
-
-</details>
-
-> [!IMPORTANT]
-> **Heart Rate** requires an official `Pulsoid Member` subscription.  
-> MagicChatBox users get **[15% off the Pulsoid BRO Plan](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Unlock-a-15%25-Discount-on-Pulsoid's-BRO-Plan)**.
-
----
-
-## 🔐 Your data stays yours
-
-MagicChatBox never quietly starts reading things. To show your GPU temperature it has to read your
-sensors; to show your music it has to read what Windows is playing. **So it asks first — and it asks
-for one specific thing at a time, not blanket access.**
-
-### How the permission prompt works
+MagicChatbox looks for a newer version at start, about every six hours while it is open, and when you press Check for updates in Options, Updates. A preview build looks for new previews. When a newer version exists, the app tells you. One click on Update now downloads it, checks its checksum and that it is signed by MagicChatbox, swaps the file and restarts. If the new version does not start, the app goes back to the old one by itself. Nothing installs without that click.
 
-<table>
-<tr>
-<td width="42"><b>1</b></td>
-<td>You switch on an integration — say <b>Component Stats</b>.</td>
-</tr>
-<tr>
-<td><b>2</b></td>
-<td>MagicChatBox asks for the one permission it needs, by name: <b>🖥️ Hardware Monitor</b>. Not "access to your computer" — just that.</td>
-</tr>
-<tr>
-<td><b>3</b></td>
-<td><b>Approve</b> and the integration starts. <b>Decline</b> and it switches itself back off, rather than running half-broken or asking again every launch.</td>
-</tr>
-<tr>
-<td><b>4</b></td>
-<td>Changed your mind? <b>Options → Privacy</b> lists every permission you've granted, and revoking one stops whatever depends on it.</td>
-</tr>
-</table>
-
-### What each permission covers
+To install a signed version you downloaded yourself, use "Choose signed EXE or ZIP" on the Updates page. If the app says your version is no longer supported, update it: that version no longer gets fixes.
 
-| Permission | Used by |
-| :------------ | :------------ |
-| 🖥️ **Hardware Monitor** | Component Stats |
-| 📋 **Window Activity** | Window Activity |
-| 🎵 **Media Session** | Music Display |
-| 💤 **AFK Sensor** | Personal Status |
-| 🎮 **VR Tracker Battery** | Tracker Battery |
-| 🎯 **VR Performance** | VR Performance |
-| 📶 **Network Statistics** | Network Statistics |
-| 🔊 **Soundpad Bridge** | Soundpad |
-| 🎙️ **Voicemod Control** | Voicemod |
-| 📡 **VRChat Log Reader** | VRChat Radar |
-| 🌐 **Internet Access** | Spotify · Twitch · TikTok · Heart Rate · Lyrics · Weather |
+**Coming from 0.9.x**
 
-### Most of it never leaves your PC
+- The easiest way: download the new exe into a new folder and start it. At its first start it makes a backup and copies your 0.9.x settings once. The old folder is never changed, and the old app stays where it is.
+- You can also update from inside the old app: turn on test (pre-release) versions in its Options and press its update button, or choose "Install from a ZIP file" and pick the zip from the "(update from 0.9.x)" release. The old updater replaces everything in the old app's folder with the new app. Your settings are kept, because they live in a different folder.
+- The 0.9.x downloads stay on the [Releases page](https://github.com/BoiHanny/vrcosc-magicchatbox/releases) if you want to go back.
 
-<div align="center">
+## Support
 
-| 🏠 Stays local | 🌐 Uses the network |
-| :------------ | :------------ |
-| Hardware sensors · Window titles · VRChat log<br>Media state · VR device batteries · Soundpad · Voicemod | Spotify · Twitch · TikTok<br>Pulsoid · Lyrics · Weather |
+- **Discord:** [discord.gg/magicchatbox](https://discord.gg/magicchatbox) is the fastest way to get help.
+- **Issues:** report a bug on [GitHub Issues](https://github.com/BoiHanny/vrcosc-magicchatbox/issues/new/choose).
+- **Wiki:** the [wiki](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki) was written for 0.9.x, so some pages still describe the earlier app.
 
-</div>
+See [Support.md](Support.md) for what to include in a report.
 
-Only 🌐 **Internet Access** involves the network at all — and each integration that has it only ever
-contacts **its own** service. Spotify talks to Spotify; Lyrics talks to LRCLIB. Nothing is pooled,
-and nothing is sent anywhere else.
+## Security
 
-> [!NOTE]
-> Two are worth a moment's thought before you enable them in a public instance. **Window Activity**
-> reads window titles, which often contain document names or video titles — so it has per-app privacy
-> settings and content filters. **VRChat Radar** reads who joins and leaves your instance; it stays on
-> your PC, but it is other people's presence.
+To report a security problem, see the [security policy](.github/SECURITY.md). The file [Security.md](Security.md) holds the Terms of Service; it keeps that name because the apps link to it.
 
-**[Read the full permissions breakdown →](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Privacy-and-Permissions)**
+## License
 
-***
-<img width="1748" height="288" alt="image" src="https://github.com/user-attachments/assets/9f383e0c-409d-474f-bfb8-7c551e3e7dbe" />
+MagicChatbox 1.1 and later is closed-source software, published here as a built program only. It is covered by the [Software License](License.md) and the [Terms of Service](Security.md), both version 2026.11.30, which you also read and accept in the app. Third-party components keep their own licenses; their notices are in `THIRD-PARTY-NOTICES.md` in the zip.
 
-***
-> [!NOTE]
-> **Our support team is here to assist you with any issues!**
+The earlier 0.9.x source code is archived in [archive/0.9.x](archive/0.9.x/README.md). It is no longer maintained and keeps the source-available license it was published with (22 March 2025), in [archive/0.9.x/License.md](archive/0.9.x/License.md). This repository no longer publishes source code: it is the home of MagicChatbox releases and support.
 
-<div align="center">
+## Credits
 
-[![SUPPORT](https://github.com/user-attachments/assets/c08772f1-3075-4590-9744-3bcbcd15cfe9)](https://discord.gg/magicchatbox)
+Made with 💜 by **BoiHanny** and the MagicChatbox community.
 
-</div>
-
----
-
-### 📚 Additional Resources
-
-| | |
-| :------------ | :------------ |
-| 📖 **[Documentation](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki)** | Guides for every integration and setting |
-| ❓ **[FAQ](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Frequently-Asked-Questions)** | Frequently asked questions and answers |
-| 💬 **[Contact](https://discord.gg/magicchatbox)** | Create a support ticket on Discord |
-| 👥 **[Staff](information/Staff.md)** | Meet the team behind MagicChatBox |
-| ⭐ **[Rating](information/Rating.md)** | Our user ratings |
-| 💜 **[Funding](information/Funding.md)** | Our community's advocates |
-
-### Building with Voicemod Control
-
-Voicemod's Control API needs a client key, which you request from Voicemod through
-[their form](https://control-api.voicemod.net/getting-started/). There are two ways to supply one.
-
-**In the app.** Open **Options → Voicemod → Client key**, paste the key and save it. It is stored with
-Windows DPAPI for your Windows user only, and it takes priority over any key baked into the build. This
-is the path for anyone running a build from source, and it needs no rebuild.
-
-**At build time.** Pass the key as an MSBuild property so it is embedded as assembly metadata:
-
-```
-dotnet publish vrcosc-magicchatbox\MagicChatbox.csproj -c Release -r win-x64 --self-contained false -p:VoicemodClientKey=YOUR_KEY
-```
-
-Official releases do this from a repository secret named `VOICEMOD_CLIENT_KEY`, so the key never
-reaches source control. Builds without a key still work — Voicemod control simply reports that no key
-is configured until one is saved in Options.
-
----
-
-## Legal Notice
-
-> [!IMPORTANT]
-> **Legal Notice**  
-> MagicChatBox is released under a custom, source‑available proprietary license. Please review the following legal documents for important information regarding the use, modification, and distribution of MagicChatBox:
-> 
-> - **[Software License Agreement (SLA)](https://github.com/BoiHanny/vrcosc-magicchatbox/blob/master/License.md)**  
->   This agreement outlines the rights and restrictions for modifying, redistributing, or creating derivative works of MagicChatBox. Any modifications or forks must include this SLA and the accompanying Terms of Service.
-> 
-> - **[Terms of Service (TOS)](https://github.com/BoiHanny/vrcosc-magicchatbox/blob/master/Security.md)**  
->   These terms govern your conduct and usage of MagicChatBox. By running the software, you agree to abide by these Terms, which help maintain a respectful, safe, and lawful user experience.
-> 
-> By using MagicChatBox, you confirm that you have read, understood, and agree to be bound by these legal documents. If you do not agree, you are not permitted to use the software.
-
----
-
-<div align="center">
-
-*Thank you for choosing MagicChatBox – we hope it enhances your VRChat experience!*
-
-<sub>Made with 💜 by <b>BoiHanny</b> and the MagicChatBox community</sub>
-
-</div>
+- [Staff](information/Staff.md): the team behind MagicChatbox
+- [Funding](information/Funding.md): our advocates
+- Support the project on [Buy Me a Coffee](https://www.buymeacoffee.com/boihanny), or use the Sponsor button at the top of this page.

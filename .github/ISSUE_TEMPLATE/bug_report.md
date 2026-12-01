@@ -1,38 +1,33 @@
 ---
 name: Bug report
-about: Create a report to help us improve
+about: Something in MagicChatbox does not work as expected
 title: ''
 labels: ''
 assignees: ''
 
 ---
 
-**Describe the bug**
-A clear and concise description of what the bug is.
+<!--
+Please do not post personal data, passwords, API keys or tokens.
+Security problems: see the security policy instead of opening a public issue.
+-->
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Go to '...'
-2. Click on '....'
-3. Scroll down to '....'
-4. See error
+**What happened**
+What you did, what you expected, and what happened instead.
 
-**Expected behavior**
-A clear and concise description of what you expected to happen.
+**Steps to reproduce**
+1.
+2.
+3.
+
+**Versions**
+- MagicChatbox version (Options, Updates, "Installed version"):
+- Windows version (Win+R, `winver`):
+- VR or desktop:
+- Page or integration:
+
+**Crash report**
+If the app crashed: at the next start press "Copy report" on the card and paste it here. Read it first and remove anything you do not want others to see.
 
 **Screenshots**
-If applicable, add screenshots to help explain your problem.
-
-**Desktop (please complete the following information):**
- - OS: [e.g. iOS]
- - Browser [e.g. chrome, safari]
- - Version [e.g. 22]
-
-**Smartphone (please complete the following information):**
- - Device: [e.g. iPhone6]
- - OS: [e.g. iOS8.1]
- - Browser [e.g. stock browser, safari]
- - Version [e.g. 22]
-
-**Additional context**
-Add any other context about the problem here.
+If they help. Hide names and other personal details.
