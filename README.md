@@ -19,7 +19,7 @@ MagicChatbox writes to your VRChat chatbox over OSC: your status, the song you h
 
 ## Download
 
-Get MagicChatbox from the [Releases page](https://github.com/BoiHanny/vrcosc-magicchatbox/releases). The newest version is the pre-release [MagicChatbox 1.1.0-preview.1](https://github.com/BoiHanny/vrcosc-magicchatbox/releases/tag/native-v1.1.0-preview.1). Releases named 0.9.x are the earlier app.
+Get MagicChatbox from the [Releases page](https://github.com/BoiHanny/vrcosc-magicchatbox/releases). The newest version is the pre-release MagicChatbox 1.1.0-preview.1. Releases named 0.9.x are the earlier app.
 
 1. Download `MagicChatbox-1.1.0-preview.1-win-x64.exe` from the release.
 2. Put it in a normal folder you can write to, for example a new folder in Documents. The app replaces its own file there when you accept an update.
@@ -129,7 +129,7 @@ The Integrations page has 22 tiles. Each has an on/off switch and a link to its 
 **Devices**
 
 - **Shockers (PiShock, OpenShock).** Reactions can beep, vibrate or shock within limits you set. The safe word hotkey (Alt+Delete) stops every device action at once.
-- **Adults-only integrations.** Toys (through Intiface Central) is for adults only. It stays hidden until you pass the 18+ age check in Options, Privacy and safety (run VRChat on the desktop, not in VR, for the check), then turn on Show adult integrations in Options, General. The age check uses VRChat's own 18+ instances and reads VRChat's log on this PC. Nothing is sent, and the app never sees your ID or birth date.
+- **Adults-only integrations.** Toys (through Intiface Central) is for adults only. It stays hidden until you pass the 18+ age check in Options, Privacy and safety (run VRChat on the desktop, not in VR, for the check), then turn them on in the Adult integrations tab of Options, Privacy and safety. The age check uses VRChat's own 18+ instances and reads VRChat's log on this PC. Nothing is sent, and the app never sees your ID or birth date.
 
 ### Around the app
 
@@ -138,7 +138,7 @@ The Integrations page has 22 tiles. Each has an on/off switch and a link to its 
 - **Tray and quick message.** Click the tray icon, or press Alt+X, to send a quick line to your chatbox. The tray menu opens pages, controls media, turns output on or off, cycles your status and sets you away.
 - **Hotkeys.** Alt+V turns your VRChat microphone on or off, Alt+X opens the quick message, and Alt+Delete is the safe word. Each reaction can have its own shortcut.
 - **Appearance.** 16 looks (Midnight is the default), colour and contrast fine-tuning, up to 24 saved looks, share a look with a code, window transparency, interface size, effects (Rich, Subtle or Off), and reduced visuals that can turn on by themselves in VR.
-- **Languages.** English, German, Spanish, French, Polish, Portuguese (Brazil), Russian, Japanese, Korean, Chinese (Simplified) and Chinese (Traditional). The translations are machine-made. A language change applies after a restart.
+- **Languages.** English, German, Spanish, French, Polish, Portuguese (Brazil), Russian, Japanese, Korean, Chinese (Simplified) and Chinese (Traditional). A language change applies after a restart.
 - **Backup and recovery.** An automatic backup before each new version starts (10 are kept), Back up now, restore a backup, clean up old backups, and reset your statuses to the starters.
 - **Profiles.** Add `-profile=N` to a shortcut to keep a separate set of settings in its own folder.
 
@@ -147,7 +147,7 @@ The Integrations page has 22 tiles. Each has an on/off switch and a link to its 
 - **Nothing runs until you answer the setup guide.** At the first start you choose the language and what the app may use. There are 14 access cards. Seven start ticked: Media Session, Internet Access, AFK Sensor, Avatar Link, VRChat Log Reader, Voicemod Control and Shockers. Seven start unticked: Window Activity, Hardware Monitor, Network Statistics, VR Tracker Battery, VR Performance, Soundpad Bridge and OBS Studio. Untick anything you do not want before you accept. You can change every choice later in Options, Privacy and safety.
 - **Terms and License.** To use the app you accept the Terms of Service and the Software License (both version 2026.11.30). "Exit MagicChatbox" quits instead. When a new version of the Terms comes out, the app asks again.
 - **Asked when used.** osu!, heart rate for VRChat worlds, the avatar list and the age check ask their own permission when you use them.
-- **Online integrations** need Internet Access and contact only their own services.
+- **Online integrations** need Internet Access. Each one lists in the app which hosts it contacts and what it sends. Most talk only to their own service; a few go through a third party: Weather's IP-based place uses ipapi.co, TikTok LIVE uses a signing service, and text-to-speech uses a relay for TikTok's voices. Shockers connect to their own service and are controlled by the Shockers card.
 - **Keys and tokens** are stored encrypted with Windows DPAPI.
 - **Crash files** stay on your PC, with personal details taken out. Nothing is uploaded. At the next start a card offers Copy report and Open log folder, so you can choose to share it.
 
@@ -162,7 +162,7 @@ The [Terms of Service](Security.md) say in full what the app reads, sends and ke
 
 - Settings, backups and logs are in `%APPDATA%\MagicChatbox` (paste that line into the Explorer address bar). With `-profile=N` the folder is `MagicChatbox-profile-N`.
 - Logs and crash files are in its `Logs` folder.
-- Next to the exe the app writes only its update files: `MagicChatbox.exe.new` while an update installs, and `MagicChatbox.exe.old`, the previous version, afterwards.
+- Next to the exe the app writes only its update files: `MagicChatbox.exe.new` while an update installs, `MagicChatbox.exe.old` (the previous version) afterwards, `MagicChatbox.exe.swap` for a moment during the swap, and `MagicChatbox.exe.bad` if an update did not start and the app went back to the old file.
 - To remove the app, delete the exe and, if you want your settings gone too, that folder.
 
 ## Updating
@@ -174,7 +174,7 @@ To install a signed version you downloaded yourself, use "Choose signed EXE or Z
 **Coming from 0.9.x**
 
 - The easiest way: download the new exe into a new folder and start it. At its first start it makes a backup and copies your 0.9.x settings once. The old folder is never changed, and the old app stays where it is.
-- From 0.9.223 on you can also update from inside the old app: turn on test (pre-release) versions in its Options and press its update button, or choose "Install from a ZIP file" and pick the zip from the "(update from 0.9.x)" release. On older 0.9.x versions, use the new-folder way above. The old updater replaces everything in the old app's folder with the new app. Your settings are kept, because they live in a different folder.
+- From 0.9.223 on you can also update from inside the old app: turn on test (pre-release) versions in its Options and press its update button, or choose "Install from a ZIP file" and pick the zip from the "(update from 0.9.x)" release. On 0.9.222 and older, use the new-folder way above, and do not use the old app's update button with test versions turned on: it may offer this release and then fail to install it. The old updater replaces everything in the old app's folder with the new app. Your settings are kept, because they live in a different folder.
 - The 0.9.x downloads stay on the [Releases page](https://github.com/BoiHanny/vrcosc-magicchatbox/releases) if you want to go back.
 
 ## Support
