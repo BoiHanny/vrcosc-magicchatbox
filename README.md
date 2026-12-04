@@ -20,6 +20,12 @@
   <a href="#quick-start">Quick start</a> · <a href="#feature-tour">Feature tour</a> · <a href="https://github.com/BoiHanny/vrcosc-magicchatbox/releases/tag/native-v1.1.0-preview.2">Release notes</a> · <a href="#support">Get help</a>
 </p>
 
+## What’s new in Preview 3
+
+- **Music and lyrics** have full-width and automatic layouts, plus rolling lyrics and an optional countdown. The Live preview and sidebar cards now resize smoothly.
+- **Toys** groups nearby devices, connected devices, and avatar routes. Test works while Avatar Link is connected and idle. Supported new Windows setups default to Direct Bluetooth, and existing setups keep their connection choice.
+- **Settings home** brings search, active integrations, and updates together. The patch also improves Discord sign-in, Weather, Time, startup tips, and Windows tray shortcuts.
+
 ## Quick start
 
 1. Download the EXE, [verify it](#signature-and-smartscreen), and put it in its own writable folder. The .NET runtime is included.
