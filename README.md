@@ -2,72 +2,58 @@
   <img src="docs/images/preview-2/release-header.png" width="100%" alt="MagicChatbox for Windows · The second preview · 1.1.0-preview.2">
 </h1>
 <p align="center">
-  Put your status, what’s playing, and live stats in your VRChat chatbox. Build layouts and reactions that make it yours.
+  <strong>Show what’s playing. Rotate your statuses. Make a boop count.</strong><br>
+  Build what your VRChat chatbox shows with music, live stats, and your own layouts.
 </p>
 <p align="center">
-  <a href="https://github.com/BoiHanny/vrcosc-magicchatbox/releases/download/native-v1.1.0-preview.2/MagicChatbox-1.1.0-preview.2-win-x64.exe"><img src="docs/images/download-windows.png" width="232" height="42" alt="Download the Windows EXE"></a>
+  <a href="https://github.com/BoiHanny/vrcosc-magicchatbox/releases/download/native-v1.1.0-preview.2/MagicChatbox-1.1.0-preview.2-win-x64.exe"><img src="docs/images/download-windows.png" width="187" height="34" alt="Download the Windows EXE"></a>
   &nbsp;
-  <a href="https://github.com/BoiHanny/vrcosc-magicchatbox/releases/download/v1.1.0-preview.2/MagicChatbox-1.1.0-preview.2-win-x64.zip"><img src="docs/images/update-from-09.png" width="174" height="42" alt="Download the 0.9.x upgrade ZIP"></a>
+  <a href="https://github.com/BoiHanny/vrcosc-magicchatbox/releases/download/v1.1.0-preview.2/MagicChatbox-1.1.0-preview.2-win-x64.zip"><img src="docs/images/update-from-09.png" width="141" height="34" alt="Download the 0.9.x upgrade ZIP"></a>
 </p>
-<p align="center"><sub><strong>Windows 11 24H2 or newer · x64 · Prerelease</strong></sub></p>
-<p align="center">
-  <a href="#quick-start">Quick start</a> · <a href="#feature-tour">Feature tour</a> · <a href="#upgrade-from-09x">Upgrade from 0.9.x</a> · <a href="#support">Get help</a>
-</p>
+<p align="center"><sub><strong>Windows 11 24H2 or newer · x64 · Preview 2</strong></sub></p>
 
-**New here or keeping your old app?** Run the EXE in its own writable folder. **Updating in place from 0.9.223 or later?** Use the ZIP with your default profile. **Already on Preview 1?** Open **Options → Updates**. [Windows release notes](https://github.com/BoiHanny/vrcosc-magicchatbox/releases/tag/native-v1.1.0-preview.2) · [0.9.x upgrade guide](https://github.com/BoiHanny/vrcosc-magicchatbox/releases/tag/v1.1.0-preview.2)
-
-## New in Preview 2
-
-### Little players in the Live panel
-
-Play, pause, and skip without leaving the tab you’re on. Media Link and Spotify show larger lyrics, with color from your track artwork. The sidebar starts wider on new profiles and can be resized. Seek when the player supports it, or save a track when Spotify grants library access.
+- **New install or keeping both apps?** Run the **Windows EXE** in its own writable folder.
+- **Replacing 0.9.223 or later with the default profile?** Use the **Upgrade ZIP** in the old app. [Upgrade instructions](#upgrade-from-09x)
+- **Already on Preview 1?** Open **Options → Updates**.
 
 <p align="center">
-  <a href="docs/images/preview-2/sidebar-media.png"><img src="docs/images/preview-2/sidebar-media.png" width="248" alt="Live sidebar showing the Media Link and Spotify cards with track artwork, playback controls, lyrics, progress, and a Spotify save button"></a>
+  <a href="#quick-start">Quick start</a> · <a href="#feature-tour">Feature tour</a> · <a href="https://github.com/BoiHanny/vrcosc-magicchatbox/releases/tag/native-v1.1.0-preview.2">Release notes</a> · <a href="#support">Get help</a>
 </p>
-
-- **See what connected.** The **VRChat connection** setup guide shows OSC activity, avatar input, and parameter discovery. **Reconnect** helps you choose the right PC or standalone mode.
-- **Give text room to breathe.** In **Music text**, choose one or two lines, keep titles still, or scroll them with the clock kept visible. In **Composer**, preview effects at chatbox width and resize strips from either edge.
-- **See what came over.** The first-run import review points you to statuses, layouts, sign-ins, or backup and recovery. You can inspect a verified backup and prepare a report ZIP with a browser-readable summary.
-
-<p align="center">
-  <a href="docs/images/preview-2/vrchat-connection.png"><img src="docs/images/preview-2/vrchat-connection-preview.png" width="490" alt="VRChat connection setup with separate discovery, listening, and verified avatar input next to a live OSC graph"></a>
-</p>
-
-[See all changes in Preview 2](https://github.com/BoiHanny/vrcosc-magicchatbox/releases/tag/native-v1.1.0-preview.2)
 
 ## Quick start
 
-1. Download the EXE and [verify it](#signature-and-smartscreen). Put it in its own writable folder. The .NET runtime is included.
+1. Download the EXE, [verify it](#signature-and-smartscreen), and put it in its own writable folder. The .NET runtime is included.
 2. Open it. On **Your privacy**, review permissions and accept the Terms of Service and Software License to continue.
-3. In VRChat, open **Action Menu → Options → OSC** and turn on **Enabled**. In MagicChatbox, open **Composer** and check **Live** for your chatbox output.
+3. In VRChat, open **Action Menu → Options → OSC** and turn on **Enabled**. In MagicChatbox, use the **VRChat connection** guide to check what arrives.
+4. Turn on **Chatbox** at the top of MagicChatbox. Open **Status**, pick or write a line, and click **Show now**. Check **Live** for your output, then open **Composer** to change what goes into it.
 
-If you’re connecting a headset, choose **This PC** when VRChat runs on your PC, including with Quest Link, Air Link, or Virtual Desktop. Choose standalone when you launch VRChat on the headset itself. Find the guide under **Options → App → VRChat connection**.
-
-### Signature and SmartScreen
-
-Right-click the EXE and open **Properties → Digital Signatures** to verify a valid **MagicChatbox** signature. Compare the SHA-256 checksum with the release page or its `.exe.sha256` asset.
-
-<details>
-<summary>PowerShell checksum command</summary>
-
-Run this from your download folder.
-
-```powershell
-Get-FileHash .\MagicChatbox-1.1.0-preview.2-win-x64.exe -Algorithm SHA256
-```
-
-</details>
-
-Windows may show **Windows protected your PC**. Use **More info → Run anyway** only after you confirm the valid signature and matching checksum. If Smart App Control blocks the EXE and **Run anyway** is unavailable, ask for help. [MagicChatbox Discord](https://discord.gg/magicchatbox)
+**Using a headset?** Pick **This PC** when VRChat runs on your PC, including Quest Link, Air Link, and Virtual Desktop. Pick standalone when you launch VRChat on the headset itself. The guide lives in **Options → App → VRChat connection**.
 
 ## Feature tour
 
 Screenshots use sample data. Select an image to open its full-size view.
 
+### Play a track and watch the sidebar
+
+The **Live** panel gives Media Link and Spotify their own players. See the track artwork and lyrics, keep playing or skip ahead, and seek when the player supports it. You can save the current track when Spotify grants library access. New profiles start with a wider sidebar, and you can drag it to fit your window.
+
+<p align="center">
+  <a href="docs/images/preview-2/sidebar-media.png"><img src="docs/images/preview-2/sidebar-media.png" width="248" alt="Live sidebar showing the Media Link and Spotify cards with track artwork, playback controls, lyrics, progress, and a Spotify save button"></a>
+</p>
+
+In **Music text**, choose one line or two. Keep long titles still, scroll them with the clock visible, or pick what gets dropped when space runs out.
+
+### See what connected to VRChat
+
+The **VRChat connection** guide shows live OSC traffic, avatar input, and parameter discovery as separate checks. **Reconnect** helps you find the right PC or standalone mode.
+
+<p align="center">
+  <a href="docs/images/preview-2/vrchat-connection.png"><img src="docs/images/preview-2/vrchat-connection-preview.png" width="490" alt="VRChat connection setup with separate discovery, listening, and verified avatar input next to a live OSC graph"></a>
+</p>
+
 ### Compose your chatbox
 
-Add music, lyrics, live values, and Status to a timeline. Use **Effects**, **Timing**, **Layouts**, and **Text** to control when each line appears, how it fits, and which effect it uses. Keep a few preset messages in Status, then rotate them, choose one set, or pick what to show now. For a one-off message, open **Chatting**.
+Add music, lyrics, live values, and Status to the timeline. Drag either edge of a strip to set its length, or open the resizable inspector for **Effects**, **Timing**, **Layouts**, and **Text**. Hover effects to preview them at chatbox width. Use **Status** to rotate saved messages and **Chatting** for a one-off line.
 
 <p align="center">
   <a href="docs/images/preview-2/composer-inspector.png"><img src="docs/images/preview-2/composer-inspector-preview.png" width="49%" alt="Composer timeline with the Effects tab open in the resizable inspector"></a>
@@ -109,11 +95,30 @@ Try 16 looks in **Options → Appearance**, including dark, light, and high-cont
 | **0.9.223 or later, default profile** | Download and verify the bridge ZIP. In the old app’s **Updates** section, choose **Install from a ZIP file** and select it. |
 | **0.9.222 or earlier, or a custom profile** | Run the EXE in a separate folder. For a custom profile, pass the same `-profile=N` option to the new EXE to import the matching data. |
 
-On first launch, 1.1 copies compatible settings and creates a recovery backup. Your 0.9.x data stays in its own folder. In-app upgrades replace the program files in the old folder and keep a copy of the previous program in `%APPDATA%\Vrcosc-MagicChatbox\backup` by default. [Bridge release and ZIP checksum](https://github.com/BoiHanny/vrcosc-magicchatbox/releases/tag/v1.1.0-preview.2) · [Return to 0.9.226](https://github.com/BoiHanny/vrcosc-magicchatbox/releases/tag/v0.9.226)
+On first launch, 1.1 copies compatible settings and creates a recovery backup. **Import review** shows what came across and points you to statuses, layouts, sign-ins, and backups. You can inspect a verified backup from **Backup and recovery**.
+
+Your 0.9.x data stays in its own folder. In-app upgrades replace the program files in the old folder and keep a copy of the previous program in `%APPDATA%\Vrcosc-MagicChatbox\backup` by default. [Bridge release and ZIP checksum](https://github.com/BoiHanny/vrcosc-magicchatbox/releases/tag/v1.1.0-preview.2) · [Return to 0.9.226](https://github.com/BoiHanny/vrcosc-magicchatbox/releases/tag/v0.9.226)
+
+### Signature and SmartScreen
+
+Right-click the EXE and open **Properties → Digital Signatures** to verify a valid **MagicChatbox** signature. Compare the SHA-256 checksum with the release page or its `.exe.sha256` asset.
+
+<details>
+<summary>PowerShell checksum command</summary>
+
+Run this from your download folder.
+
+```powershell
+Get-FileHash .\MagicChatbox-1.1.0-preview.2-win-x64.exe -Algorithm SHA256
+```
+
+</details>
+
+Windows may show **Windows protected your PC**. Use **More info → Run anyway** only after you confirm the valid signature and matching checksum. If Smart App Control blocks the EXE and **Run anyway** is unavailable, ask for help. [MagicChatbox Discord](https://discord.gg/magicchatbox)
 
 ## Preview notes
 
-Avalonia lays the groundwork for a future Linux build. Dense layouts and long text can hit VRChat’s chatbox limits, and effects can skip steps at the in-game send rate. Language changes require an app restart. Playback and device features vary by provider and hardware. [Full release notes](https://github.com/BoiHanny/vrcosc-magicchatbox/releases/tag/native-v1.1.0-preview.2#known-issues)
+Preview 2 is a Windows prerelease. Avalonia lays the groundwork for a future Linux build. Dense layouts and long text can hit VRChat’s chatbox limits, and effects can skip steps at the in-game send rate. Language changes require an app restart. Playback and device features vary by provider and hardware. [Known issues](https://github.com/BoiHanny/vrcosc-magicchatbox/releases/tag/native-v1.1.0-preview.2#known-issues)
 
 Check for new previews in **Options → Updates**. **Update now** verifies the checksum and MagicChatbox signature before replacing the EXE, and the updater restores the previous version if the replacement fails to start.
 
