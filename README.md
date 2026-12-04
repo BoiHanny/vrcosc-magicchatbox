@@ -1,23 +1,23 @@
 <h1 align="center">
-  <img src="docs/images/preview-2/release-header.png" width="100%" alt="MagicChatbox for Windows · The second preview · 1.1.0-preview.2">
+  <img src="docs/images/magicchatbox-logo.png" width="86" alt=""><br>MagicChatbox for Windows
 </h1>
 <p align="center">
   <strong>Show what’s playing. Rotate your statuses. Make a boop count.</strong><br>
   Build what your VRChat chatbox shows with music, live stats, and your own layouts.
 </p>
 <p align="center">
-  <a href="https://github.com/BoiHanny/vrcosc-magicchatbox/releases/download/native-v1.1.0-preview.2/MagicChatbox-1.1.0-preview.2-win-x64.exe"><img src="docs/images/download-windows.png" width="187" height="34" alt="Download the Windows EXE"></a>
+  <a href="https://github.com/BoiHanny/vrcosc-magicchatbox/releases/download/native-v1.1.0-preview.3/MagicChatbox-1.1.0-preview.3-win-x64.exe"><img src="docs/images/download-windows.png" width="187" height="34" alt="Download the Windows EXE"></a>
   &nbsp;
-  <a href="https://github.com/BoiHanny/vrcosc-magicchatbox/releases/download/v1.1.0-preview.2/MagicChatbox-1.1.0-preview.2-win-x64.zip"><img src="docs/images/update-from-09.png" width="141" height="34" alt="Download the 0.9.x upgrade ZIP"></a>
+  <a href="https://github.com/BoiHanny/vrcosc-magicchatbox/releases/download/v1.1.0-preview.3/MagicChatbox-1.1.0-preview.3-win-x64.zip"><img src="docs/images/update-from-09.png" width="141" height="34" alt="Download the 0.9.x upgrade ZIP"></a>
 </p>
-<p align="center"><sub><strong>Windows 11 24H2 or newer · x64 · Preview 2</strong></sub></p>
+<p align="center"><sub><strong>Windows 11 24H2 or newer · x64 · Preview 3</strong></sub></p>
 
 - **New install or keeping both apps?** Run the **Windows EXE** in its own writable folder.
 - **Replacing 0.9.223 or later with the default profile?** Use the **Upgrade ZIP** in the old app. [Upgrade instructions](#upgrade-from-09x)
-- **Already on Preview 1?** Open **Options → Updates**.
+- **Already on Preview 1 or 2?** Open **Options → Updates**.
 
 <p align="center">
-  <a href="#quick-start">Quick start</a> · <a href="#feature-tour">Feature tour</a> · <a href="https://github.com/BoiHanny/vrcosc-magicchatbox/releases/tag/native-v1.1.0-preview.2">Release notes</a> · <a href="#support">Get help</a>
+  <a href="#quick-start">Quick start</a> · <a href="#feature-tour">Feature tour</a> · <a href="https://github.com/BoiHanny/vrcosc-magicchatbox/releases/tag/native-v1.1.0-preview.3">Release notes</a> · <a href="#support">Get help</a>
 </p>
 
 ## What’s new in Preview 3
@@ -103,7 +103,7 @@ Try 16 looks in **Options → Appearance**, including dark, light, and high-cont
 
 On first launch, 1.1 copies compatible settings and creates a recovery backup. **Import review** shows what came across and points you to statuses, layouts, sign-ins, and backups. You can inspect a verified backup from **Backup and recovery**.
 
-Your 0.9.x data stays in its own folder. In-app upgrades replace the program files in the old folder and keep a copy of the previous program in `%APPDATA%\Vrcosc-MagicChatbox\backup` by default. [Bridge release and ZIP checksum](https://github.com/BoiHanny/vrcosc-magicchatbox/releases/tag/v1.1.0-preview.2) · [Return to 0.9.226](https://github.com/BoiHanny/vrcosc-magicchatbox/releases/tag/v0.9.226)
+Your 0.9.x data stays in its own folder. In-app upgrades replace the program files in the old folder and keep a copy of the previous program in `%APPDATA%\Vrcosc-MagicChatbox\backup` by default. [Bridge release and ZIP checksum](https://github.com/BoiHanny/vrcosc-magicchatbox/releases/tag/v1.1.0-preview.3) · [Return to 0.9.226](https://github.com/BoiHanny/vrcosc-magicchatbox/releases/tag/v0.9.226)
 
 ### Signature and SmartScreen
 
@@ -115,7 +115,7 @@ Right-click the EXE and open **Properties → Digital Signatures** to verify a v
 Run this from your download folder.
 
 ```powershell
-Get-FileHash .\MagicChatbox-1.1.0-preview.2-win-x64.exe -Algorithm SHA256
+Get-FileHash .\MagicChatbox-1.1.0-preview.3-win-x64.exe -Algorithm SHA256
 ```
 
 </details>
@@ -124,7 +124,7 @@ Windows may show **Windows protected your PC**. Use **More info → Run anyway**
 
 ## Preview notes
 
-Preview 2 is a Windows prerelease. Avalonia lays the groundwork for a future Linux build. Dense layouts and long text can hit VRChat’s chatbox limits, and effects can skip steps at the in-game send rate. Language changes require an app restart. Playback and device features vary by provider and hardware. [Known issues](https://github.com/BoiHanny/vrcosc-magicchatbox/releases/tag/native-v1.1.0-preview.2#known-issues)
+Preview 3 is a Windows pre-release. Dense layouts and long text can hit VRChat’s chatbox limits, and effects can skip steps at the in-game send rate. Language changes require an app restart. Player and Bluetooth support varies by provider, model, and firmware. [Release notes](https://github.com/BoiHanny/vrcosc-magicchatbox/releases/tag/native-v1.1.0-preview.3)
 
 Check for new previews in **Options → Updates**. **Update now** verifies the checksum and MagicChatbox signature before replacing the EXE, and the updater restores the previous version if the replacement fails to start.
 
@@ -136,7 +136,7 @@ Settings, backups, and logs live in `%APPDATA%\MagicChatbox` by default. Windows
 
 ## Support
 
-Include your MagicChatbox and Windows versions, the steps you took, and what went wrong. Use **Help → Prepare report ZIP** to select diagnostics, then **Open report in browser** to review them before sharing. For reports with personal data, use a private Discord ticket. [Discord](https://discord.gg/magicchatbox) · [GitHub Issues](https://github.com/BoiHanny/vrcosc-magicchatbox/issues/new/choose) · [Support guide](Support.md) · [Security reporting](.github/SECURITY.md)
+Include your MagicChatbox and Windows versions, the steps you took, and what went wrong. Use **Help → Create support report** to select diagnostics, then **Open report in browser** to review them before sharing. For reports with personal data, use a private Discord ticket. [Discord](https://discord.gg/magicchatbox) · [GitHub Issues](https://github.com/BoiHanny/vrcosc-magicchatbox/issues/new/choose) · [Support guide](Support.md) · [Security reporting](.github/SECURITY.md)
 
 ## License and terms
 
