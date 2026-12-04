@@ -20,10 +20,10 @@
 
 ### Little players in the Live panel
 
-Play, pause, and skip without leaving the tab you’re on. The Media Link and Spotify cards show lyrics when available. The cards use your track artwork for color. You can seek when the player supports it, or save a track when Spotify grants library access.
+Play, pause, and skip without leaving the tab you’re on. Media Link and Spotify show larger lyrics, with color from your track artwork. The sidebar starts wider on new profiles and can be resized. Seek when the player supports it, or save a track when Spotify grants library access.
 
 <p align="center">
-  <a href="docs/images/preview-2/sidebar-media.png"><img src="docs/images/preview-2/sidebar-media.png" width="248" alt="Live sidebar showing the Media Link and Spotify cards with track artwork, playback controls, progress, and a Spotify save button"></a>
+  <a href="docs/images/preview-2/sidebar-media.png"><img src="docs/images/preview-2/sidebar-media.png" width="248" alt="Live sidebar showing the Media Link and Spotify cards with track artwork, playback controls, lyrics, progress, and a Spotify save button"></a>
 </p>
 
 - **See what connected.** The **VRChat connection** setup guide shows OSC activity, avatar input, and parameter discovery. **Reconnect** helps you choose the right PC or standalone mode.
