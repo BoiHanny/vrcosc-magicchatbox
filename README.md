@@ -30,6 +30,10 @@ Play, pause, and skip without leaving the tab you’re on. Media Link and Spotif
 - **Give text room to breathe.** In **Music text**, choose one or two lines, keep titles still, or scroll them with the clock kept visible. In **Composer**, preview effects at chatbox width and resize strips from either edge.
 - **See what came over.** The first-run import review points you to statuses, layouts, sign-ins, or backup and recovery. You can inspect a verified backup and prepare a report ZIP with a browser-readable summary.
 
+<p align="center">
+  <a href="docs/images/preview-2/vrchat-connection.png"><img src="docs/images/preview-2/vrchat-connection-preview.png" width="490" alt="VRChat connection setup with separate discovery, listening, and verified avatar input next to a live OSC graph"></a>
+</p>
+
 [See all changes in Preview 2](https://github.com/BoiHanny/vrcosc-magicchatbox/releases/tag/native-v1.1.0-preview.2)
 
 ## Quick start
@@ -66,7 +70,7 @@ Screenshots use sample data. Select an image to open its full-size view.
 Add music, lyrics, live values, and Status to a timeline. Use **Effects**, **Timing**, **Layouts**, and **Text** to control when each line appears, how it fits, and which effect it uses. Keep a few preset messages in Status, then rotate them, choose one set, or pick what to show now. For a one-off message, open **Chatting**.
 
 <p align="center">
-  <a href="docs/images/composer.png"><img src="docs/images/composer-preview.png" width="49%" alt="Composer timeline with status, music, heart rate, and lyrics"></a>
+  <a href="docs/images/preview-2/composer-inspector.png"><img src="docs/images/preview-2/composer-inspector-preview.png" width="49%" alt="Composer timeline with the Effects tab open in the resizable inspector"></a>
   <a href="docs/images/status.png"><img src="docs/images/status-preview.png" width="49%" alt="Status sets with live values and playback controls"></a>
 </p>
 
