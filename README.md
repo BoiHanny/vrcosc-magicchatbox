@@ -6,25 +6,27 @@
   Build what your VRChat chatbox shows with music, live stats, and your own layouts.
 </p>
 <p align="center">
-  <a href="https://github.com/BoiHanny/vrcosc-magicchatbox/releases/download/native-v1.1.0-preview.3/MagicChatbox-1.1.0-preview.3-win-x64.exe"><img src="docs/images/download-windows.png" width="187" height="34" alt="Download the Windows EXE"></a>
+  <a href="https://github.com/BoiHanny/vrcosc-magicchatbox/releases/download/native-v1.1.0-preview.4/MagicChatbox-1.1.0-preview.4-win-x64.exe"><img src="docs/images/download-windows.png" width="187" height="34" alt="Download the Windows EXE"></a>
   &nbsp;
-  <a href="https://github.com/BoiHanny/vrcosc-magicchatbox/releases/download/v1.1.0-preview.3/MagicChatbox-1.1.0-preview.3-win-x64.zip"><img src="docs/images/update-from-09.png" width="141" height="34" alt="Download the 0.9.x upgrade ZIP"></a>
+  <a href="https://github.com/BoiHanny/vrcosc-magicchatbox/releases/download/v1.1.0-preview.4/MagicChatbox-1.1.0-preview.4-win-x64.zip"><img src="docs/images/update-from-09.png" width="141" height="34" alt="Download the 0.9.x upgrade ZIP"></a>
 </p>
-<p align="center"><sub><strong>Windows 11 24H2 or newer · x64 · Preview 3</strong></sub></p>
+<p align="center"><sub><strong>Windows 11 24H2 or newer · x64 · Preview 4</strong></sub></p>
 
 - **New install or keeping both apps?** Run the **Windows EXE** in its own writable folder.
 - **Replacing 0.9.223 or later with the default profile?** Use the **Upgrade ZIP** in the old app. [Upgrade instructions](#upgrade-from-09x)
-- **Already on Preview 1 or 2?** Open **Options → Updates**.
+- **Already on Preview 1, 2 or 3?** Open **Options → Updates**.
 
 <p align="center">
-  <a href="#quick-start">Quick start</a> · <a href="#feature-tour">Feature tour</a> · <a href="https://github.com/BoiHanny/vrcosc-magicchatbox/releases/tag/native-v1.1.0-preview.3">Release notes</a> · <a href="#support">Get help</a>
+  <a href="#quick-start">Quick start</a> · <a href="#feature-tour">Feature tour</a> · <a href="https://github.com/BoiHanny/vrcosc-magicchatbox/releases/tag/native-v1.1.0-preview.4">Release notes</a> · <a href="#support">Get help</a>
 </p>
 
-## What’s new in Preview 3
+## What’s new in Preview 4
 
-- **Music and lyrics** have full-width and automatic layouts, plus rolling lyrics and an optional countdown. The Live preview and sidebar cards now resize smoothly.
-- **Toys** groups nearby devices, connected devices, and avatar routes. Test works while Avatar Link is connected and idle. Supported new Windows setups default to Direct Bluetooth, and existing setups keep their connection choice.
-- **Settings home** brings search, active integrations, and updates together. The patch also improves Discord sign-in, Weather, Time, startup tips, and Windows tray shortcuts.
+- **Voice** is rebuilt. Pick from 11 speech recognition engines, 5 of them offline on your PC, and more voices that can read your messages aloud. **Clean voice** removes background noise, **read-back** plays a message in your headphones before it is sent, and a dictation mic sits in the main text fields.
+- **Captions** get their own page and a caption window for OBS with 9 themes. Live captions roll into the VRChat chatbox as you speak.
+- **Chatting** can translate or restyle a message as you send it, and every message gets a status and **Delete**. **Pause Chatbox** is one click in the Live panel.
+- **Reactions** can start when you say a phrase or when a sound ends. **Live links** get **Undo** after delete and a working **Fix it**.
+- The Composer and page switching use noticeably less CPU, and several Preview 3 bugs are fixed. [Full release notes](https://github.com/BoiHanny/vrcosc-magicchatbox/releases/tag/native-v1.1.0-preview.4)
 
 ## Quick start
 
@@ -103,7 +105,7 @@ Try 16 looks in **Options → Appearance**, including dark, light, and high-cont
 
 On first launch, 1.1 copies compatible settings and creates a recovery backup. **Import review** shows what came across and points you to statuses, layouts, sign-ins, and backups. You can inspect a verified backup from **Backup and recovery**.
 
-Your 0.9.x data stays in its own folder. In-app upgrades replace the program files in the old folder and keep a copy of the previous program in `%APPDATA%\Vrcosc-MagicChatbox\backup` by default. [Bridge release and ZIP checksum](https://github.com/BoiHanny/vrcosc-magicchatbox/releases/tag/v1.1.0-preview.3) · [Return to 0.9.226](https://github.com/BoiHanny/vrcosc-magicchatbox/releases/tag/v0.9.226)
+Your 0.9.x data stays in its own folder. In-app upgrades replace the program files in the old folder and keep a copy of the previous program in `%APPDATA%\Vrcosc-MagicChatbox\backup` by default. [Bridge release and ZIP checksum](https://github.com/BoiHanny/vrcosc-magicchatbox/releases/tag/v1.1.0-preview.4) · [Return to 0.9.226](https://github.com/BoiHanny/vrcosc-magicchatbox/releases/tag/v0.9.226)
 
 ### Signature and SmartScreen
 
@@ -115,7 +117,7 @@ Right-click the EXE and open **Properties → Digital Signatures** to verify a v
 Run this from your download folder.
 
 ```powershell
-Get-FileHash .\MagicChatbox-1.1.0-preview.3-win-x64.exe -Algorithm SHA256
+Get-FileHash .\MagicChatbox-1.1.0-preview.4-win-x64.exe -Algorithm SHA256
 ```
 
 </details>
@@ -124,7 +126,7 @@ Windows may show **Windows protected your PC**. Use **More info → Run anyway**
 
 ## Preview notes
 
-Preview 3 is a Windows pre-release. Dense layouts and long text can hit VRChat’s chatbox limits, and effects can skip steps at the in-game send rate. Language changes require an app restart. Player and Bluetooth support varies by provider, model, and firmware. [Release notes](https://github.com/BoiHanny/vrcosc-magicchatbox/releases/tag/native-v1.1.0-preview.3)
+Preview 4 is a Windows pre-release. Dense layouts and long text can hit VRChat’s chatbox limits, and effects can skip steps at the in-game send rate. Language changes require an app restart. Player and Bluetooth support varies by provider, model, and firmware. [Release notes](https://github.com/BoiHanny/vrcosc-magicchatbox/releases/tag/native-v1.1.0-preview.4)
 
 Check for new previews in **Options → Updates**. **Update now** verifies the checksum and MagicChatbox signature before replacing the EXE, and the updater restores the previous version if the replacement fails to start.
 
