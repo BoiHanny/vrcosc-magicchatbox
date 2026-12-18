@@ -25,4 +25,5 @@
 ## Help and source
 
 - [GitHub repository](https://github.com/BoiHanny/vrcosc-magicchatbox): Releases, issues and the license.
+- [0.9.x archive](https://magicchatbox.com/trust.html#archive): The earlier 0.9.x source, frozen at 0.9.226 and not maintained, is source available under its own license (not open source). 1.1 is not in the repository.
 - [Discord](https://discord.gg/magicchatbox): Help and chat.
