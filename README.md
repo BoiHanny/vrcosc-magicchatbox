@@ -167,7 +167,7 @@ We still want to serve the community that grew around MagicChatbox. So the earli
 
 - It is frozen at 0.9.226. We do not maintain or build it, and we do not accept pull requests for it.
 - It is **source available** under its own license, the [MagicChatbox Software License Agreement of 22 March 2025](archive/0.9.x/License.md). That is a custom license. It is not an OSI open source license.
-- It allows use, copying, modification and distribution with conditions. Keep the license and the [Terms of Service of that date](archive/0.9.x/Terms-2025-03-22.md). Say your work is based on MagicChatbox and link to this repository. Keep the required attribution. Leave the protected parts the license names, the Pulsoid integration and the monitoring component, as the license states.
+- It allows use, copying, modification and distribution with conditions. Keep the license and the [Terms of Service of that date](archive/0.9.x/Terms-2025-03-22.md). Say your work is based on MagicChatbox and link to this repository. Keep the required attribution. Leave the protected parts the license names, such as the Pulsoid integration, as the license states.
 - Read the license in full before you start. It gives you no rights in MagicChatbox 1.1.
 
 Start with the [archive README](archive/0.9.x/README.md).
