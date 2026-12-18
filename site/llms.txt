@@ -1,6 +1,6 @@
 # MagicChatbox
 
-> MagicChatbox is a free Windows app that writes your VRChat chatbox for you and drives your avatar over OSC. It shows your song, lyrics, the time, a status, your heart rate, your stream and more, and runs reactions when things happen. It needs Windows 11 24H2 or newer (x64). Your settings, history and heart data stay on your PC. The guides below are the full documentation, one page per feature.
+> MagicChatbox is a free Windows app that is more than a chatbox: it drives your avatar parameters over OSC, sends your heart rate to the chatbox and your avatar, plugs into streaming tools and shows your hardware. It shows your song, lyrics, the time, a status, your heart rate, your stream and more, and runs reactions when things happen. It needs Windows 11 24H2 or newer (x64). Your settings, history and heart data stay on your PC. The guides below are the full documentation, one page per feature.
 
 ## Site
 
@@ -8,7 +8,8 @@
 - [Features](https://magicchatbox.com/features.html): The chatbox timeline and looks, heart rate, reactions, live links, voice and captions, and what it asks before it reads anything.
 - [Integrations](https://magicchatbox.com/integrations.html): All 23 integrations, each with the line it writes, what it reads and what leaves your PC.
 - [Downloads](https://magicchatbox.com/downloads.html): The Windows download with its size, SHA-256 and signature, plus other files and how to check them.
-- [Trust and security](https://magicchatbox.com/trust.html): Why MagicChatbox 1.1 is closed-source, how it is built and kept current, how the signed releases (publisher MagicChatbox) are checked, and what is planned next.
+- [Community](https://magicchatbox.com/community.html): The Discord (about 6,000 members), its moderation team and helpers, how the departments work together and where to get help or report problems.
+- [Trust and security](https://magicchatbox.com/trust.html): Why MagicChatbox 1.1 is closed-source, how it is built (by experienced developers, with AI agents under developer review) and kept current, how the signed releases (publisher MagicChatbox) are checked, and what is planned next.
 
 ## Start here
 

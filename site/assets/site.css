@@ -58,7 +58,7 @@ p{margin:0 0 1em;max-width:68ch}
 .menu a[aria-current]{background:var(--raised);color:var(--text)}
 .menu li a{display:flex;min-height:44px;align-items:center;padding:0 .8rem;text-decoration:none;border-radius:10px}
 .menu li a:hover{background:var(--raised)}
-@media(max-width:52rem){.nav{display:none}.menu{display:block}}
+@media(max-width:60rem){.nav{display:none}.menu{display:block}}
 
 /* buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:48px;padding:0 1.4rem;border-radius:10px;border:1px solid transparent;font:600 1rem var(--ui);text-decoration:none;cursor:pointer}
@@ -785,3 +785,39 @@ details.fold>summary{font-size:1.05rem}
 
 .ca-badge{display:inline-flex;align-items:center;min-height:34px;padding:0 .9rem;border-radius:999px;border:1px solid var(--line-strong);background:var(--raised);color:var(--text);font:600 .92rem var(--ui);text-decoration:none}
 .ca-badge:hover{background:var(--edge)}
+
+/* v6 home: more than a chatbox, community */
+.more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:0;padding:0;list-style:none}
+.more li{display:flex;gap:1rem;align-items:flex-start;background:var(--raised);border:1px solid var(--line);border-radius:16px;padding:1.1rem 1.2rem}
+.more.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.more li.main{grid-column:1/-1;border-color:var(--blush);padding:1.4rem 1.4rem}
+.more img{width:40px;height:40px;border-radius:10px;flex:none}
+.more h3{font:650 1.2rem var(--disp);margin:0 0 .25rem}
+.more li.main h3{font-size:1.5rem}
+.more p{margin:0;color:var(--body);font-size:.97rem}
+.more li.main p{font-size:1.05rem;max-width:44rem}
+@media(max-width:62rem){.more,.more.two{grid-template-columns:minmax(0,1fr)}}
+.pair2.two .card p{margin:.4rem 0 0}
+.eg{background:var(--panel);border-radius:12px;padding:.8rem 1rem;margin-top:1rem!important;color:var(--text)}
+.eg span{display:block;font:600 .75rem/1.2 var(--ui);letter-spacing:.1em;text-transform:uppercase;color:var(--blush);margin-bottom:.3rem}
+.pair2.two .card .textlink{margin-right:1rem}
+.intro{margin:-.6rem 0 1.4rem;max-width:44rem}
+.igs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.2rem}
+.ig h3{font:600 .8rem/1.2 var(--ui);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 .6rem}
+.ig ul{list-style:none;margin:0;padding:0;display:grid;gap:.4rem}
+.ig a{display:flex;align-items:center;gap:.6rem;min-height:44px;padding:.3rem .7rem;background:var(--raised);border:1px solid var(--line);border-radius:12px;text-decoration:none;color:var(--text);font-size:.95rem}
+.ig a:hover{border-color:var(--blush);background:var(--panel)}
+.ig img{width:28px;height:28px;border-radius:7px;flex:none}
+@media(max-width:62rem){.igs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:34rem){.igs{grid-template-columns:minmax(0,1fr)}}
+.plan{margin-top:1.4rem;color:var(--muted)}
+.plan .tag{margin-right:.5rem}
+.tr-who{margin-top:clamp(2rem,4vw,3rem)}
+.tr-h2{font:650 clamp(1.3rem,1.1rem + .8vw,1.7rem) var(--disp);margin:0}
+.tr-five{grid-template-columns:minmax(0,1fr);gap:.9rem}
+.depts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:1.6rem}
+.dept h3{font:650 1.25rem var(--disp);margin:0 0 .2rem}
+.dept .caps{margin:.8rem 0 0}
+@media(max-width:48rem){.depts{grid-template-columns:minmax(0,1fr)}}
+
+.contact-list{display:grid;gap:1rem;margin-top:1rem}.contact-list p{margin:0}
