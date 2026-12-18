@@ -787,16 +787,16 @@ details.fold>summary{font-size:1.05rem}
 .ca-badge:hover{background:var(--edge)}
 
 /* v6 home: more than a chatbox, community */
-.more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:0;padding:0;list-style:none}
-.more li{display:flex;gap:1rem;align-items:flex-start;background:var(--raised);border:1px solid var(--line);border-radius:16px;padding:1.1rem 1.2rem}
-.more.two{grid-template-columns:repeat(2,minmax(0,1fr))}
-.more li.main{grid-column:1/-1;border-color:var(--blush);padding:1.4rem 1.4rem}
-.more img{width:40px;height:40px;border-radius:10px;flex:none}
-.more h3{font:650 1.2rem var(--disp);margin:0 0 .25rem}
-.more li.main h3{font-size:1.5rem}
-.more p{margin:0;color:var(--body);font-size:.97rem}
-.more li.main p{font-size:1.05rem;max-width:44rem}
-@media(max-width:62rem){.more,.more.two{grid-template-columns:minmax(0,1fr)}}
+ul.more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:0;padding:0;list-style:none}
+ul.more li{display:flex;gap:1rem;align-items:flex-start;background:var(--raised);border:1px solid var(--line);border-radius:16px;padding:1.1rem 1.2rem}
+ul.more.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+ul.more li.main{grid-column:1/-1;border-color:var(--blush);padding:1.4rem 1.4rem}
+ul.more img{width:40px;height:40px;border-radius:10px;flex:none}
+ul.more h3{font:650 1.2rem var(--disp);margin:0 0 .25rem}
+ul.more li.main h3{font-size:1.5rem}
+ul.more p{margin:0;color:var(--body);font-size:.97rem}
+ul.more li.main p{font-size:1.05rem;max-width:44rem}
+@media(max-width:62rem){ul.more,ul.more.two{grid-template-columns:minmax(0,1fr)}}
 .pair2.two .card p{margin:.4rem 0 0}
 .eg{background:var(--panel);border-radius:12px;padding:.8rem 1rem;margin-top:1rem!important;color:var(--text)}
 .eg span{display:block;font:600 .75rem/1.2 var(--ui);letter-spacing:.1em;text-transform:uppercase;color:var(--blush);margin-bottom:.3rem}

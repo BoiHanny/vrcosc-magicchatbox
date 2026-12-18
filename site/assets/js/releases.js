@@ -99,7 +99,7 @@
       if (f === 'version') el.textContent = e.ver;
       else if (f === 'file') el.textContent = e.file;
       else if (f === 'url') el.setAttribute('href', e.url);
-      else if (f === 'notes') el.setAttribute('href', e.notes);
+      else if (f === 'notes') { el.setAttribute('href', e.notes); el.setAttribute('target', '_blank'); el.setAttribute('rel', 'noopener noreferrer'); }
       else if (f === 'date') { var t = fmtDate(e.date); if (t) el.textContent = t; }
       else if (f === 'size') el.textContent = fmtSize(e.size);
       else if (f === 'sha256') {
@@ -107,12 +107,12 @@
         else { /* no digest from the API: link the .sha256 asset, or the release page */
           el.textContent = '';
           var a = document.createElement('a');
-          a.href = e.shaUrl || e.notes;
+          a.href = e.shaUrl || e.notes; a.target = '_blank'; a.rel = 'noopener noreferrer';
           a.textContent = e.shaUrl ? 'See the SHA-256 checksum file (.sha256)' : 'See the release page for the SHA-256';
           el.appendChild(a);
         }
       } else if (f === 'sha256url') {
-        if (e.shaUrl) el.setAttribute('href', e.shaUrl);
+        if (e.shaUrl) { el.setAttribute('href', e.shaUrl); el.setAttribute('target', '_blank'); el.setAttribute('rel', 'noopener noreferrer'); }
         else { /* newer release without a .sha256 asset: hide the stale row */
           var dd = el.closest('dd'), dt = dd && dd.previousElementSibling;
           if (dd) dd.hidden = true;
