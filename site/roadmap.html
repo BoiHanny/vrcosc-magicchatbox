@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>(function(){var d=document.documentElement,c=' js',n=navigator;try{var rm=matchMedia('(prefers-reduced-motion:reduce)').matches,pf=(n.deviceMemory&&n.deviceMemory<=4)||(n.hardwareConcurrency&&n.hardwareConcurrency<=4)||(n.connection&&n.connection.saveData);if(rm||pf)c+=' rm';if(pf)c+=' perf';if(localStorage.getItem('mcb-pause')==='1')c+=' paused'}catch(e){}d.className+=c})()</script>
+<title>Roadmap: where MagicChatbox is going</title>
+<meta name="description" content="What MagicChatbox plans next: public integrations, trusted developers first, a plugin SDK and more on your own PC. Plans, not promises.">
+<meta name="theme-color" content="#0C0C0D">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MagicChatbox">
+<meta property="og:title" content="Roadmap: where MagicChatbox is going">
+<meta property="og:description" content="What MagicChatbox plans next: public integrations, trusted developers first, a plugin SDK and more on your own PC. Plans, not promises.">
+<meta property="og:image" content="https://magicchatbox.com/assets/img/cover.png">
+<meta property="og:image:alt" content="MagicChatbox: your chatbox, written for you, next to the Heart rate drawer.">
+<meta property="og:url" content="https://magicchatbox.com/roadmap.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Roadmap: where MagicChatbox is going">
+<meta name="twitter:description" content="What MagicChatbox plans next: public integrations, trusted developers first, a plugin SDK and more on your own PC. Plans, not promises.">
+<meta name="twitter:image" content="https://magicchatbox.com/assets/img/cover.png">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="help" href="https://github.com/BoiHanny/vrcosc-magicchatbox/wiki">
+<link rel="canonical" href="https://magicchatbox.com/roadmap.html">
+<link rel="preload" href="assets/fonts/anybody-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header" id="top">
+<div class="wrap hdr">
+<a class="brand" href="index.html"><img src="assets/img/logo-128.png" width="30" height="30" alt=""><span>MagicChatbox</span></a>
+<nav class="mnav" aria-label="Main">
+<ul class="mnav-list">
+<li class="mnav-group"><button class="mnav-btn is-current" type="button" aria-expanded="false" aria-controls="m-product"><span>Product</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></button><div class="mnav-panel" id="m-product" hidden><ul><li><a href="features.html"><b>Features</b><span>Chatbox, avatar, heart rate, voice, streaming and hardware</span></a></li><li><a href="integrations.html"><b>Integrations</b><span>All integrations and what each one reads</span></a></li><li><a href="roadmap.html" aria-current="page"><b>Roadmap</b><span>Where we are going. Plans, not promises</span></a></li></ul></div></li>
+<li class="mnav-group"><button class="mnav-btn" type="button" aria-expanded="false" aria-controls="m-company"><span>Company</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></button><div class="mnav-panel" id="m-company" hidden><ul><li><a href="how-we-build.html"><b>How we build</b><span>From idea to a signed release</span></a></li><li><a href="trust.html"><b>Trust &amp; security</b><span>Signing, closed source and what we answer for</span></a></li><li><a href="community.html"><b>Community</b><span>The Discord and the team behind it</span></a></li><li><a href="contact.html"><b>Contact</b><span>Who to talk to, and how to reach them</span></a></li></ul></div></li>
+<li><a class="mnav-link" href="https://github.com/BoiHanny/vrcosc-magicchatbox/wiki" target="_blank" rel="noopener noreferrer">Guides<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 16L16 8M9 8h7v7"/></svg><span class="vh"> (opens in a new tab)</span></a></li>
+</ul>
+</nav>
+<div class="hdr-end">
+<a class="ibtn" href="https://github.com/BoiHanny/vrcosc-magicchatbox" aria-label="GitHub (opens in a new tab)" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg></a>
+<a class="ibtn" href="https://discord.gg/magicchatbox" aria-label="Discord (opens in a new tab)" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M5 4h14a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3h-6.5L8 22v-3H5a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3zm4 6.2a1.4 1.6 0 1 0 0 3.2 1.4 1.6 0 0 0 0-3.2zm6 0a1.4 1.6 0 1 0 0 3.2 1.4 1.6 0 0 0 0-3.2z"/></svg></a>
+<a class="btn btn-primary btn-sm" href="downloads.html">Download</a>
+<button class="menu-btn" type="button" aria-expanded="false" aria-controls="drawer"><svg class="bars" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg><span>Menu</span></button>
+<a class="btn btn-quiet btn-sm noscript-all" href="#site-footer">All pages</a>
+</div>
+</div>
+<div class="drawer" id="drawer" hidden>
+<div class="wrap">
+<nav aria-label="Product"><h2>Product</h2><ul><li><a href="features.html">Features</a></li><li><a href="integrations.html">Integrations</a></li><li><a href="roadmap.html" aria-current="page">Roadmap</a></li></ul></nav>
+<nav aria-label="Company"><h2>Company</h2><ul><li><a href="how-we-build.html">How we build</a></li><li><a href="trust.html">Trust &amp; security</a></li><li><a href="community.html">Community</a></li><li><a href="contact.html">Contact</a></li></ul></nav>
+<nav aria-label="Elsewhere"><h2>Elsewhere</h2><ul><li><a href="https://github.com/BoiHanny/vrcosc-magicchatbox/wiki" target="_blank" rel="noopener noreferrer">Guides<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 16L16 8M9 8h7v7"/></svg><span class="vh"> (opens in a new tab)</span></a></li><li><a href="downloads.html">Downloads</a></li></ul></nav>
+<div class="dr-row"><a href="https://github.com/BoiHanny/vrcosc-magicchatbox" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>GitHub<span class="vh"> (opens in a new tab)</span></a><a href="https://discord.gg/magicchatbox" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M5 4h14a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3h-6.5L8 22v-3H5a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3zm4 6.2a1.4 1.6 0 1 0 0 3.2 1.4 1.6 0 0 0 0-3.2zm6 0a1.4 1.6 0 1 0 0 3.2 1.4 1.6 0 0 0 0-3.2z"/></svg>Discord<span class="vh"> (opens in a new tab)</span></a></div>
+<a class="btn btn-primary btn-lg" href="downloads.html">Download for Windows</a>
+</div>
+</div>
+</header>
+<main id="main">
+<div class="wrap"><section class="page-head wide" aria-labelledby="top-h">
+<p class="eyebrow">Roadmap</p>
+<h1 id="top-h">Where we are going.</h1>
+<p class="lead">Plans, not promises. No dates, no prices, and nothing here is available today unless it says so.</p>
+</section></div><section class="block" id="plans" aria-labelledby="h-road"><div class="wrap"><div class="sec-head"><p class="eyebrow">Next</p><h2 id="h-road">What we want to build.</h2><p>Planned means we intend to do it. Exploring means we are looking into it.</p></div><ul class="road"><li><span class="tag planned">Planned</span><h3>Our integrations, public</h3><p>We want to make the code of our integrations public, so you can read how each one talks to its service. The MagicChatbox app itself stays closed.</p></li><li><span class="tag planned">Planned</span><h3>Trusted developers first</h3><p>We plan to open this up to vetted developers first, not everyone at once.</p></li><li><span class="tag planned">Planned</span><h3>A plugin SDK</h3><p>A planned SDK that is open about permissions, so you can see what a plugin may reach before you allow it.</p></li><li><span class="tag exploring">Exploring</span><h3>More that runs on your own PC</h3><p>On-device speech, an offline-only mode with no silent fallback to the cloud, and clear download sizes before you opt in. Cloud only when you choose it.</p></li><li><span class="tag exploring">Exploring</span><h3>Accessibility</h3><p>Speech and language tools with clear listening, processing and sending states, a choice of language and short replies.</p></li><li><span class="tag exploring">Exploring</span><h3>Tools for community groups</h3><p>We are exploring ways to help the people who look after VRChat communities. Human-led, and nothing is decided yet.</p></li></ul></div></section><section class="block deep" id="here" aria-labelledby="h-here"><div class="wrap"><div class="sec-head"><p class="eyebrow">Already here</p><h2 id="h-here">Not on the list, because it ships.</h2></div><ul class="rules"><li>Starter reactions and live links</li><li>An offline-only switch for voice</li><li>Signed releases with published checksums</li><li>Pre-releases for testers first</li></ul></div></section><section class="block" id="principles" aria-labelledby="h-pr"><div class="wrap"><div class="sec-head"><p class="eyebrow">Principles</p><h2 id="h-pr">How we decide.</h2></div><ul class="rules"><li>Consent first</li><li>Local first</li><li>Cloud only when you opt in, with the provider named</li><li>People over automation</li></ul><p class="closing-line">When something is ready, it is announced with a release that says what shipped, what is planned and what we need tested.</p></div></section><section class="block deep" id="say" aria-labelledby="h-say"><div class="wrap"><div class="sec-head center"><h2 id="h-say">Tell us what you want.</h2><p>The best ideas on this list started in the Discord.</p></div><p class="cta" style="justify-content:center"><a class="btn btn-primary" href="https://discord.gg/magicchatbox" target="_blank" rel="noopener noreferrer">Join the Discord<span class="vh"> (opens in a new tab)</span></a><a class="btn btn-quiet" href="contact.html">Contact</a></p></div></section>
+</main>
+<p id="live" class="vh" role="status" aria-live="polite"></p>
+<footer class="site-footer" id="site-footer">
+<div class="wrap">
+<div class="ft-top">
+<div class="ft-brand"><p class="fbrand"><img src="assets/img/logo-128.png" width="40" height="40" alt="" loading="lazy"><span><b>MagicChatbox</b></span></p><p>More than a chatbox for VRChat. Free for Windows.</p></div>
+<nav class="ft-cols" aria-label="Footer">
+<div><h2>Product</h2><ul><li><a href="features.html">Features</a></li><li><a href="integrations.html">Integrations</a></li><li><a href="roadmap.html">Roadmap</a></li><li><a href="downloads.html">Downloads</a></li></ul></div>
+<div><h2>Company</h2><ul><li><a href="how-we-build.html">How we build</a></li><li><a href="trust.html">Trust &amp; security</a></li><li><a href="community.html">Community</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+<div><h2>Get involved</h2><ul><li><a href="https://discord.gg/magicchatbox" target="_blank" rel="noopener noreferrer">Discord<span class="vh"> (opens in a new tab)</span></a></li><li><a href="https://github.com/BoiHanny/vrcosc-magicchatbox" target="_blank" rel="noopener noreferrer">GitHub<span class="vh"> (opens in a new tab)</span></a></li><li><a href="https://github.com/BoiHanny/vrcosc-magicchatbox/issues" target="_blank" rel="noopener noreferrer">Report an issue<span class="vh"> (opens in a new tab)</span></a></li><li><a href="https://github.com/BoiHanny/vrcosc-magicchatbox/wiki" target="_blank" rel="noopener noreferrer">Guides<span class="vh"> (opens in a new tab)</span></a></li></ul></div>
+<div><h2>Legal</h2><ul><li><a href="https://github.com/BoiHanny/vrcosc-magicchatbox/blob/master/License.md" target="_blank" rel="noopener noreferrer">License<span class="vh"> (opens in a new tab)</span></a></li><li><a href="https://github.com/BoiHanny/vrcosc-magicchatbox/blob/master/Security.md" target="_blank" rel="noopener noreferrer">Terms of Service<span class="vh"> (opens in a new tab)</span></a></li><li><a href="privacy.html">Privacy</a></li><li><a href="https://github.com/BoiHanny/vrcosc-magicchatbox/blob/Pre-Master/THIRD-PARTY-NOTICES.md" target="_blank" rel="noopener noreferrer">Third-party notices<span class="vh"> (opens in a new tab)</span></a></li></ul></div>
+</nav>
+</div>
+<div class="ft-bottom"><p class="fine">&copy; 2026 MagicChatbox</p><p><button class="pause-btn" type="button" data-pause-all aria-pressed="false"><span class="lbl">Pause motion</span></button></p></div>
+</div>
+</footer>
+<script src="assets/site.js" defer></script>
+<script src="assets/js/releases.js" defer></script>
+</body>
+</html>
