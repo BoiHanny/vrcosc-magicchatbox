@@ -1,7 +1,7 @@
 ![image](https://github.com/user-attachments/assets/c8252476-933e-4cec-8ee5-1753849d5d18)
 > [!WARNING]  
 > **MagicChatbox Software License Agreement (SLA)**  
-> *Effective as of Day 30 | Month 11 | Year 2026*
+> *Effective as of Day 18 | Month 12 | Year 2026*
 
 # MagicChatbox Software License Agreement (SLA)
 
@@ -22,7 +22,7 @@
 - **Licensee:** Any individual or entity installing or using the Software under this Agreement ("you").
 - **Official Release:** An unmodified copy of the Software exactly as the Licensor publishes it, together with the checksum the Licensor publishes for it, if any. The Licensor publishes it by handing it out to supporters on Discord, on the Releases page of its GitHub repository (BoiHanny/vrcosc-magicchatbox), or through another channel that the Licensor names on that page.
 - **Commercial Use:** Any use of the Software for commercial advantage or monetary compensation, including selling, renting, licensing or hosting the Software, offering services built on it, or using it in the operation of a business or for the customers of a business.
-- **Protected Component:** The client of the Monitoring and Ban API in the Software, that is, the account check described in section 6 of this Agreement and in section 1 of the TOS.
+- **Protected Component:** The client of the Licensor's account check service in the Software, that is, the account check described in section 6 of this Agreement and in section 1 of the TOS.
 - **Third-Party Components:** Libraries, programs, fonts, data and other material in or delivered with the Software that the Licensor does not own, each of which comes with its own license.
 - **Third-Party Services:** Online services and programs on your PC that the Software can connect to, such as the Pulsoid heart rate streaming service (see section 9 of the TOS).
 - **Earlier Versions:** The earlier app in every version, and every other version of MagicChatbox published before native version 1.1.0-preview.1. The source code of these versions was published under the Earlier License.
@@ -73,16 +73,16 @@ The Licensee may not distribute, publish, upload, mirror or otherwise make the S
 
 ---
 
-## 6. Monitoring and Ban API
+## 6. Account Check Service
 
-The Software contains a client for the Licensor's "Monitoring and Ban API", which the TOS describes as the account check (section 1 of the TOS). Earlier Versions contained it too, and the Earlier License called it a Protected Component. In the Software it is the only Protected Component, and this section applies to it in the Software's binary form.
+The Software contains a client for the Licensor's account check service, which the TOS describes as the account check (section 1 of the TOS). Earlier Versions contained it too, and the Earlier License called it a Protected Component. In the Software it is the only Protected Component, and this section applies to it in the Software's binary form.
 
-- **What It Is:** The account check is the part of the Software that, after the Licensee has accepted the TOS and while VRChat is running, sends the VRChat account ID of the signed-in account to the Licensor's Monitoring and Ban API soon after VRChat starts and then every 15 minutes for as long as the Monitoring and Ban API is available, and acts on the answer, as section 1 of the TOS describes. It always runs and does not depend on the optional Internet Access or VRChat Log Reader permissions. What it reads, sends and keeps is described in the TOS, and this Agreement does not add to it.
-- **No Alteration or Removal:** The Licensee shall not alter, remove, disable, bypass or replace the account check, or give it or the Monitoring and Ban API an account ID or an answer that is not the real one, in any copy of the Software. It must remain fully intact, operational and unmodified. Section 3 applies to it like to the rest of the Software.
-- **If the Account Is Banned:** If the Monitoring and Ban API reports the account as banned, the Software shows a notice and then closes. A ban is an exclusion under the TOS (sections 1.3, 10 and 13 of the TOS), and the Licensor may revoke the license or end access to a version for that account as section 11 of this Agreement and section 10 of the TOS provide.
+- **What It Is:** The account check is the part of the Software that, after the Licensee has accepted the TOS and while VRChat is running, sends the VRChat account ID of the signed-in account to the Licensor's account check service soon after VRChat starts and then every 15 minutes for as long as the service is available, and acts on the answer, as section 1 of the TOS describes. It always runs and does not depend on the optional Internet Access or VRChat Log Reader permissions. What it reads, sends and keeps is described in the TOS, and this Agreement does not add to it.
+- **No Alteration or Removal:** The Licensee shall not alter, remove, disable, bypass or replace the account check, or give it or the service an account ID or an answer that is not the real one, in any copy of the Software. It must remain fully intact, operational and unmodified. Section 3 applies to it like to the rest of the Software.
+- **If the Account Is Banned:** If the service reports the account as banned, the Software shows a notice and then closes. A ban is an exclusion under the TOS (sections 1.3, 10 and 13 of the TOS), and the Licensor may revoke the license or end access to a version for that account as section 11 of this Agreement and section 10 of the TOS provide.
 - **Enforcement:** Any breach of this section will result in immediate termination of the Licensee's rights under this Agreement and may subject the Licensee to legal action (including injunctive relief and claims for damages).
 - **No Other Protected Components:** The Software has no other "Protected Components". In particular, this Agreement does not contain the restrictions on replacing the Pulsoid integration that the Earlier License contained. The Licensee still has no right to modify the Software (section 3).
-- **Earlier License:** The requirement of the Earlier License to keep the Monitoring and Ban API intact in source-available copies of the Earlier Versions stays as published and applies only to them (section 7).
+- **Earlier License:** The requirement of the Earlier License to keep the account check service intact in source-available copies of the Earlier Versions stays as published and applies only to them (section 7).
 - **Later Versions:** The Licensor may change the account check or add moderation features in a later version. Any change in what the Software reads, sends or keeps for that purpose will be described in the TOS that applies to that version.
 
 ---
@@ -98,7 +98,7 @@ The Software contains a client for the Licensor's "Monitoring and Ban API", whic
 ## 8. Updates, Versions and Changes
 
 - **Updates:** Updates that the Licensee installs are part of the Software and are covered by this Agreement, unless they come with a newer version of it. The Licensor may stop supporting a version (section 1.10 of the TOS).
-- **Version:** This Agreement is version 2026.11.30, from its effective date, and is accepted together with the TOS.
+- **Version:** This Agreement is version 2026.12.18, from its effective date, and is accepted together with the TOS.
 - **Changes:** This Agreement may be updated at any time, and significant changes will be announced, as the TOS says of itself (section 14.1 of the TOS). When the version changes, the Software makes the new Agreement available to read when it next starts and asks the Licensee to accept it, together with the TOS, before it continues (section 14.2 of the TOS). If the Licensee does not accept it, the Software closes and the Licensee must stop using it. By continuing to use the Software after a change, the Licensee agrees to the revised Agreement (section 14.1 of the TOS).
 - **No Duty to Continue:** The Licensor does not have to make any version available, or to keep it available.
 

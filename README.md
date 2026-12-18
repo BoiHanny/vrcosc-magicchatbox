@@ -205,7 +205,7 @@ Plans, not promises: we want to build an SDK so people can make their own MagicC
 
 ## License and terms
 
-MagicChatbox 1.1 is closed-source software distributed as a built program. The Software License Agreement and Terms of Service are both version 2026.11.30, effective 30 November 2026. Third-party components keep their own licenses. [Software License Agreement](https://github.com/BoiHanny/vrcosc-magicchatbox/blob/master/License.md) · [Terms of Service](https://github.com/BoiHanny/vrcosc-magicchatbox/blob/master/Security.md) · [Third-party notices](THIRD-PARTY-NOTICES.md)
+MagicChatbox 1.1 is closed-source software distributed as a built program. The Software License Agreement and Terms of Service are both version 2026.12.18, effective 18 December 2026. Third-party components keep their own licenses. [Software License Agreement](https://github.com/BoiHanny/vrcosc-magicchatbox/blob/master/License.md) · [Terms of Service](https://github.com/BoiHanny/vrcosc-magicchatbox/blob/master/Security.md) · [Third-party notices](THIRD-PARTY-NOTICES.md)
 
 The 0.9.x archive remains available under its original source-available license. [Archived source](archive/0.9.x/README.md) · [Original license](archive/0.9.x/License.md)
 
