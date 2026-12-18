@@ -384,3 +384,78 @@
     chips.forEach(function (a) { a.addEventListener('click', function () { mark(a.getAttribute('href').slice(1)); }); });
   }
 })();
+
+/* v10: menu previews and footer peek. Desktop with a fine pointer only; images are fetched when a menu or footer link is first used. */
+(function () {
+  'use strict';
+  var d = document, mq = window.matchMedia && matchMedia('(hover:hover) and (pointer:fine) and (min-width:64rem)');
+  if (!mq) return;
+  var hdr = d.querySelector('.site-header'); if (!hdr) return;
+  var CARD = { 'index.html': 'index', 'features.html': 'features', 'integrations.html': 'integrations', 'roadmap.html': 'roadmap', 'how-we-build.html': 'how-we-build', 'trust.html': 'trust', 'community.html': 'community', 'contact.html': 'contact', 'downloads.html': 'downloads', 'privacy.html': 'privacy', 'adults.html': 'adults' };
+  function img(card) { var i = d.createElement('img'); i.alt = ''; i.decoding = 'async'; i.width = 640; i.height = 336; i.src = 'assets/og/' + card + '-sm.webp'; return i; }
+  function cardOf(a) {
+    var h = a.getAttribute('href') || '';
+    if (CARD[h]) return CARD[h];
+    if (h.indexOf('github.com/BoiHanny/vrcosc-magicchatbox') < 0 && h.indexOf('discord.gg/') < 0) return '';
+    if (h.indexOf('discord.gg/') >= 0) return 'discord';
+    if (/\/issues\/?$/.test(h)) return 'report';
+    if (/\/wiki\/?$/.test(h)) return 'guides';
+    if (/vrcosc-magicchatbox\/?$/.test(h)) return 'github';
+    return '';
+  }
+
+  /* menu previews */
+  Array.prototype.forEach.call(hdr.querySelectorAll('.mnav-btn'), function (b) {
+    var p = d.getElementById(b.getAttribute('aria-controls')); if (!p) return;
+    var links = Array.prototype.slice.call(p.querySelectorAll('ul a')), built = false, frame, cap, imgs = {}, cur = null;
+    function show(a) {
+      var c = cardOf(a); if (!c || !imgs[c] || a === cur) return;
+      cur = a;
+      links.forEach(function (x) { x.classList.toggle('is-prev', x === a); });
+      Object.keys(imgs).forEach(function (k) { imgs[k].classList.toggle('on', k === c); });
+      var t = a.querySelector('span'), txt = t ? t.textContent : '';
+      if (cap.textContent === txt) return;
+      cap.classList.add('swap');
+      setTimeout(function () { cap.textContent = txt; cap.classList.remove('swap'); }, d.documentElement.classList.contains('rm') ? 0 : 150);
+    }
+    function build() {
+      built = true;
+      var box = d.createElement('div'); box.className = 'mnav-prev'; box.setAttribute('aria-hidden', 'true');
+      frame = d.createElement('div'); frame.className = 'mnav-frame';
+      cap = d.createElement('p'); cap.className = 'mnav-cap';
+      links.forEach(function (a) { var c = cardOf(a); if (c && !imgs[c]) { imgs[c] = img(c); frame.appendChild(imgs[c]); } });
+      box.appendChild(frame); box.appendChild(cap); p.appendChild(box);
+      links.forEach(function (a) {
+        a.addEventListener('mouseenter', function () { show(a); });
+        a.addEventListener('focus', function () { show(a); });
+      });
+    }
+    function open() {
+      if (b.getAttribute('aria-expanded') !== 'true') return;
+      if (!mq.matches) { p.classList.remove('has-prev'); return; }
+      if (!built) build();
+      p.classList.add('has-prev'); p.style.left = '';
+      cur = null; if (links[0]) show(links[0]);
+      var r = p.getBoundingClientRect(), over = r.right - (window.innerWidth - 16);
+      if (over > 0) p.style.left = (-over) + 'px';
+    }
+    new MutationObserver(open).observe(b, { attributes: true, attributeFilter: ['aria-expanded'] });
+  });
+
+  /* footer peek */
+  var top = d.querySelector('.ft-top'), brand = d.querySelector('.ft-brand');
+  if (!top || !brand) return;
+  var peek = d.createElement('div'); peek.className = 'ft-peek'; peek.setAttribute('aria-hidden', 'true'); brand.appendChild(peek);
+  var pim = {};
+  function on(a) {
+    if (!mq.matches) return; var c = cardOf(a); if (!c) return;
+    if (!pim[c]) { pim[c] = img(c); peek.appendChild(pim[c]); }
+    Object.keys(pim).forEach(function (k) { pim[k].classList.remove('on'); });
+    void pim[c].offsetWidth; pim[c].classList.add('on'); top.classList.add('peeking');
+  }
+  function off() { top.classList.remove('peeking'); Object.keys(pim).forEach(function (k) { pim[k].classList.remove('on'); }); }
+  Array.prototype.forEach.call(d.querySelectorAll('.ft-cols a'), function (a) {
+    a.addEventListener('mouseenter', function () { on(a); }); a.addEventListener('mouseleave', off);
+    a.addEventListener('focus', function () { on(a); }); a.addEventListener('blur', off);
+  });
+})();
