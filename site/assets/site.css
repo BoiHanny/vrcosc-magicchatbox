@@ -58,7 +58,6 @@ p{margin:0 0 1em;max-width:68ch}
 .menu a[aria-current]{background:var(--raised);color:var(--text)}
 .menu li a{display:flex;min-height:44px;align-items:center;padding:0 .8rem;text-decoration:none;border-radius:10px}
 .menu li a:hover{background:var(--raised)}
-@media(max-width:60rem){.nav{display:none}.menu{display:block}}
 
 /* buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:48px;padding:0 1.4rem;border-radius:10px;border:1px solid transparent;font:600 1rem var(--ui);text-decoration:none;cursor:pointer}
@@ -1056,6 +1055,7 @@ html:not(.js) .noscript-all{display:inline-flex}
 @media(max-width:48rem){.road{grid-template-columns:1fr}}
 .rules{display:flex;flex-wrap:wrap;gap:.6rem;margin:0;padding:0;list-style:none}
 .rules li{padding:.55rem 1rem;border:1px solid var(--line-strong);border-radius:999px;color:var(--text);font-weight:600;font-size:.95rem}
+#stored .rules li{border-radius:14px;padding:.8rem 1.1rem}
 
 /* community and contact */
 .flow6{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.7rem;margin:0;padding:0;list-style:none;counter-reset:f6}

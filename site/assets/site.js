@@ -13,8 +13,6 @@
   if (hdr) {
     var onScroll = function () { hdr.classList.toggle('scrolled', window.scrollY > 8); };
     onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
-    var menu = $('.menu', hdr);
-    if (menu) menu.addEventListener('toggle', function () { hdr.classList.toggle('open', menu.open); });
   }
 
   /* pause motion: hidden when the system already asks for reduced motion */
@@ -414,7 +412,7 @@
     var pop = d.createElement('div'); pop.className = 'ibtn-pop'; pop.setAttribute('aria-hidden', 'true');
     var pimg = {}, lab = d.createElement('p'); pop.appendChild(lab); var wrap = d.createElement('div'); wrap.className = 'ibtn-frame'; pop.insertBefore(wrap, lab);
     var end = hdr.querySelector('.hdr-end'); if (!end) return; end.appendChild(pop);
-    var NAMES = { github: 'GitHub: releases and source notes', discord: 'Discord: chat with the community', guides: 'Guides: set up every part' };
+    var NAMES = { github: 'GitHub: releases and issues', discord: 'Discord: chat with the community', guides: 'Guides: set up every part' };
     function show(a) {
       if (!mq.matches) return; var c = cardOf(a); if (!c) return;
       if (!pimg[c]) { pimg[c] = img(c); wrap.appendChild(pimg[c]); }
