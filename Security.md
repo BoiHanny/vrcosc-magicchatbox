@@ -25,7 +25,7 @@ These Terms are the rules for using MagicChatbox, and they say what the app read
 
 **1.3 Exclusion.** If a violation of these Terms is detected through this monitoring or comes to our attention (for example through a report under section 8, or by observing it within VRChat), we may exclude users, as sections 10 and 13 say.
 
-**1.4 What is read and what is sent.** MagicChatbox looks through the start of VRChat's newest log (at most its first 64 KiB) for the line where VRChat names the account you signed in with. It sends only that account's ID to the MagicChatbox Monitoring and Ban API at api.magicchatbox.com, over an encrypted connection. It does not send your VRChat display name, any other part of the log or any of your settings. Nothing beyond those 64 KiB is read, and the log text is not kept.
+**1.4 What is read and what is sent.** MagicChatbox looks through the start of VRChat's newest log (at most its first 64 KiB) for the line where VRChat names the account you signed in with. It sends only that account's ID to the MagicChatbox account service, over an encrypted connection. It does not send your VRChat display name, any other part of the log or any of your settings. Nothing beyond those 64 KiB is read, and the log text is not kept.
 
 Like any web server, the Monitoring and Ban API receives your IP address with the request, because that is how an internet connection works. We do not look at IP addresses, do not use them for anything and cannot search the records for a person by IP address. The server discards the address as soon as it has handled the request.
 
