@@ -1,0 +1,2114 @@
+﻿<Application
+    x:Class="vrcosc_magicchatbox.App"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="clr-namespace:vrcosc_magicchatbox.Classes"
+    xmlns:local1="clr-namespace:vrcosc_magicchatbox"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:po="http://schemas.microsoft.com/winfx/2006/xaml/presentation/options"
+    xmlns:theme="clr-namespace:Microsoft.Windows.Themes;assembly=PresentationFramework.Aero2"
+    mc:Ignorable="po">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/MagicChatbox;component/UI/Theme.xaml" />
+                <ResourceDictionary Source="/MagicChatbox;component/UI/Resources/SharedConverters.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+
+            <DropShadowEffect
+                x:Key="TextBlockShadowEffect"
+                po:Freeze="True"
+                BlurRadius="10"
+                Opacity="1"
+                RenderingBias="Performance"
+                ShadowDepth="0"
+                Color="#251153" />
+
+            <DropShadowEffect
+                x:Key="ImageShadowEffect"
+                po:Freeze="True"
+                BlurRadius="25"
+                Opacity="0.4"
+                RenderingBias="Performance"
+                ShadowDepth="0"
+                Color="#251153" />
+            <Style x:Key="CircleButton" TargetType="Button">
+                <Setter Property="Background" Value="#3D217A" />
+                <Setter Property="BorderBrush" Value="Transparent" />
+                <Setter Property="BorderThickness" Value="0" />
+                <Setter Property="Cursor" Value="Hand" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Border
+                                x:Name="border"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="30">
+                                <ContentPresenter
+                                    Margin="4"
+                                    HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                    VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="border" Property="Background" Value="#2C1265" />
+                                </Trigger>
+                                <Trigger Property="IsPressed" Value="True">
+                                    <Setter TargetName="border" Property="Background" Value="#230E53" />
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <Style x:Key="ExpandCollapseToggleButtonStyle" TargetType="ToggleButton">
+                <Setter Property="Background" Value="Transparent" />
+                <Setter Property="Foreground" Value="{StaticResource TextSectionHeaderBrush}" />
+                <Setter Property="FontFamily" Value="{StaticResource FontPrimary}" />
+                <Setter Property="FontSize" Value="{StaticResource FontSizeHeading}" />
+                <Setter Property="BorderBrush" Value="Transparent" />
+                <Setter Property="Padding" Value="5,0,5,0" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="ToggleButton">
+                            <Grid>
+                                <Border x:Name="border" Background="{TemplateBinding Background}">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <Image
+                                            x:Name="SymbolImage"
+                                            Grid.Column="0"
+                                            Width="16"
+                                            Height="16"
+                                            Margin="10,0,0,0"
+                                            HorizontalAlignment="Left"
+                                            VerticalAlignment="Center"
+                                            Source="/MagicChatbox;component/Img/Icons/Plus_ico.png" />
+                                        <TextBlock
+                                            x:Name="CustomTextContentControl"
+                                            Grid.Column="1"
+                                            Margin="8,0,10,0"
+                                            VerticalAlignment="Center"
+                                            FontFamily="{TemplateBinding FontFamily}"
+                                            FontSize="{TemplateBinding FontSize}"
+                                            FontWeight="SemiBold"
+                                            Foreground="{TemplateBinding Foreground}"
+                                            Text="{TemplateBinding Tag}" />
+                                    </Grid>
+                                </Border>
+                                <VisualStateManager.VisualStateGroups>
+                                    <VisualStateGroup x:Name="CommonStates">
+                                        <VisualState x:Name="Normal" />
+                                        <VisualState x:Name="MouseOver">
+                                            <Storyboard>
+                                                <ColorAnimation
+                                                    Storyboard.TargetName="border"
+                                                    Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
+                                                    To="#FF4A4063"
+                                                    Duration="0" />
+                                            </Storyboard>
+                                        </VisualState>
+                                        <VisualState x:Name="Pressed">
+                                            <Storyboard>
+                                                <ColorAnimation
+                                                    Storyboard.TargetName="border"
+                                                    Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
+                                                    To="#FF2A2043"
+                                                    Duration="0" />
+                                            </Storyboard>
+                                        </VisualState>
+                                    </VisualStateGroup>
+                                </VisualStateManager.VisualStateGroups>
+                            </Grid>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsChecked" Value="False">
+                                    <Setter TargetName="SymbolImage" Property="Source" Value="/MagicChatbox;component/Img/Icons/Plus_ico.png" />
+                                </Trigger>
+                                <Trigger Property="IsChecked" Value="True">
+                                    <Setter TargetName="SymbolImage" Property="Source" Value="/MagicChatbox;component/Img/Icons/Min_ico.png" />
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+                <Style.Triggers>
+                    <Trigger Property="IsChecked" Value="False">
+                        <Setter Property="Content" Value="{x:Null}" />
+                    </Trigger>
+                    <Trigger Property="IsChecked" Value="True">
+                        <Setter Property="Content" Value="{x:Null}" />
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+            <Style x:Key="ExpandCollapseToggleButtonStyleDEV" TargetType="ToggleButton">
+                <Setter Property="Background" Value="Transparent" />
+                <Setter Property="Foreground" Value="{StaticResource TextSectionHeaderBrush}" />
+                <Setter Property="FontFamily" Value="{StaticResource FontPrimary}" />
+                <Setter Property="FontSize" Value="{StaticResource FontSizeHeading}" />
+                <Setter Property="BorderBrush" Value="Transparent" />
+                <Setter Property="Padding" Value="5,0,5,0" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="ToggleButton">
+                            <Grid>
+                                <Border x:Name="border" Background="{TemplateBinding Background}">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <Image
+                                            x:Name="SymbolImage"
+                                            Grid.Column="0"
+                                            Width="16"
+                                            Height="16"
+                                            Margin="10,0,0,0"
+                                            HorizontalAlignment="Left"
+                                            VerticalAlignment="Center"
+                                            Source="/MagicChatbox;component/Img/Icons/Plus_ico.png" />
+                                        <TextBlock
+                                            x:Name="CustomTextContentControl"
+                                            Grid.Column="1"
+                                            Margin="8,0,10,0"
+                                            VerticalAlignment="Center"
+                                            FontFamily="{TemplateBinding FontFamily}"
+                                            FontSize="{TemplateBinding FontSize}"
+                                            FontWeight="SemiBold"
+                                            Foreground="{TemplateBinding Foreground}"
+                                            Text="{TemplateBinding Tag}" />
+                                    </Grid>
+                                </Border>
+                                <VisualStateManager.VisualStateGroups>
+                                    <VisualStateGroup x:Name="CommonStates">
+                                        <VisualState x:Name="Normal" />
+                                        <VisualState x:Name="MouseOver">
+                                            <Storyboard>
+                                                <ColorAnimation
+                                                    Storyboard.TargetName="border"
+                                                    Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
+                                                    To="#E8478A"
+                                                    Duration="0" />
+                                            </Storyboard>
+                                        </VisualState>
+                                        <VisualState x:Name="Pressed">
+                                            <Storyboard>
+                                                <ColorAnimation
+                                                    Storyboard.TargetName="border"
+                                                    Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
+                                                    To="#B52F66"
+                                                    Duration="0" />
+                                            </Storyboard>
+                                        </VisualState>
+                                    </VisualStateGroup>
+                                </VisualStateManager.VisualStateGroups>
+                            </Grid>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsChecked" Value="False">
+                                    <Setter TargetName="SymbolImage" Property="Source" Value="/MagicChatbox;component/Img/Icons/Plus_ico.png" />
+                                </Trigger>
+                                <Trigger Property="IsChecked" Value="True">
+                                    <Setter TargetName="SymbolImage" Property="Source" Value="/MagicChatbox;component/Img/Icons/Min_ico.png" />
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+                <Style.Triggers>
+                    <Trigger Property="IsChecked" Value="False">
+                        <Setter Property="Content" Value="{x:Null}" />
+                    </Trigger>
+                    <Trigger Property="IsChecked" Value="True">
+                        <Setter Property="Content" Value="{x:Null}" />
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+
+            <Style x:Key="FocusVisual">
+                <Setter Property="Control.Template">
+                    <Setter.Value>
+                        <ControlTemplate>
+                            <Rectangle
+                                Margin="2"
+                                SnapsToDevicePixels="true"
+                                Stroke="{DynamicResource {x:Static SystemColors.ControlTextBrushKey}}"
+                                StrokeDashArray="1 2"
+                                StrokeThickness="1" />
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <SolidColorBrush
+                x:Key="Button.Static.Background"
+                po:Freeze="True"
+                Color="#240E54" />
+            <SolidColorBrush
+                x:Key="Button.Static.Border"
+                po:Freeze="True"
+                Color="#240E54" />
+            <SolidColorBrush
+                x:Key="Button.MouseOver.Background"
+                po:Freeze="True"
+                Color="#191551" />
+            <SolidColorBrush
+                x:Key="Button.MouseOver.Border"
+                po:Freeze="True"
+                Color="#191551" />
+            <SolidColorBrush
+                x:Key="Button.Pressed.Background"
+                po:Freeze="True"
+                Color="#13103d" />
+            <SolidColorBrush
+                x:Key="Button.Pressed.Border"
+                po:Freeze="True"
+                Color="#13103d" />
+            <SolidColorBrush
+                x:Key="Button.Disabled.Background"
+                po:Freeze="True"
+                Color="#FF2F2F2F" />
+            <SolidColorBrush
+                x:Key="Button.Disabled.Border"
+                po:Freeze="True"
+                Color="#FF2F2F2F" />
+            <SolidColorBrush
+                x:Key="Button.Disabled.Foreground"
+                po:Freeze="True"
+                Color="Gray" />
+            <Style x:Key="FocusVisual1">
+                <Setter Property="Control.Template">
+                    <Setter.Value>
+                        <ControlTemplate>
+                            <Rectangle
+                                Margin="2"
+                                SnapsToDevicePixels="true"
+                                Stroke="{DynamicResource {x:Static SystemColors.ControlTextBrushKey}}"
+                                StrokeDashArray="1 2"
+                                StrokeThickness="1" />
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <Style x:Key="FocusVisual2">
+                <Setter Property="Control.Template">
+                    <Setter.Value>
+                        <ControlTemplate>
+                            <Rectangle
+                                Margin="2"
+                                SnapsToDevicePixels="true"
+                                Stroke="{DynamicResource {x:Static SystemColors.ControlTextBrushKey}}"
+                                StrokeDashArray="1 2"
+                                StrokeThickness="1" />
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <SolidColorBrush
+                x:Key="Button.Static.Background2"
+                po:Freeze="True"
+                Color="#FFDDDDDD" />
+            <SolidColorBrush
+                x:Key="Button.Static.Border2"
+                po:Freeze="True"
+                Color="#FF707070" />
+            <SolidColorBrush
+                x:Key="Button.Disabled.Background2"
+                po:Freeze="True"
+                Color="#FFF4F4F4" />
+            <SolidColorBrush
+                x:Key="Button.Disabled.Border2"
+                po:Freeze="True"
+                Color="#FFADB2B5" />
+            <SolidColorBrush
+                x:Key="Button.Disabled.Foreground2"
+                po:Freeze="True"
+                Color="#FF838383" />
+            <Style x:Key="FocusVisual3">
+                <Setter Property="Control.Template">
+                    <Setter.Value>
+                        <ControlTemplate>
+                            <Rectangle
+                                Margin="2"
+                                SnapsToDevicePixels="true"
+                                Stroke="{DynamicResource {x:Static SystemColors.ControlTextBrushKey}}"
+                                StrokeDashArray="1 2"
+                                StrokeThickness="1" />
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <SolidColorBrush
+                x:Key="Button.Static.Background3"
+                po:Freeze="True"
+                Color="#FF240E54" />
+            <SolidColorBrush
+                x:Key="Button.Static.Border3"
+                po:Freeze="True"
+                Color="#FF240E54" />
+            <SolidColorBrush
+                x:Key="Button.MouseOver.Background2"
+                po:Freeze="True"
+                Color="#191551" />
+            <SolidColorBrush
+                x:Key="Button.MouseOver.Border2"
+                po:Freeze="True"
+                Color="#191551" />
+            <SolidColorBrush
+                x:Key="Button.Pressed.Background2"
+                po:Freeze="True"
+                Color="#13103d" />
+            <SolidColorBrush
+                x:Key="Button.Pressed.Border2"
+                po:Freeze="True"
+                Color="#13103d" />
+            <SolidColorBrush
+                x:Key="Button.Disabled.Background3"
+                po:Freeze="True"
+                Color="#FF2F2F2F" />
+            <SolidColorBrush
+                x:Key="Button.Disabled.Border3"
+                po:Freeze="True"
+                Color="#FF2F2F2F" />
+            <SolidColorBrush
+                x:Key="Button.Disabled.Foreground3"
+                po:Freeze="True"
+                Color="#FF838383" />
+            <Style x:Key="Status_Button_style_Small" TargetType="{x:Type Button}">
+                <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisual3}" />
+                <Setter Property="Background" Value="{StaticResource Button.Static.Background3}" />
+                <Setter Property="BorderBrush" Value="{StaticResource Button.Static.Border3}" />
+                <Setter Property="Foreground" Value="#FFD2CDDC" />
+                <Setter Property="Width" Value="60" />
+                <Setter Property="Height" Value="20" />
+                <Setter Property="HorizontalContentAlignment" Value="Center" />
+                <Setter Property="VerticalContentAlignment" Value="Center" />
+                <Setter Property="Padding" Value="1" />
+                <Setter Property="Cursor" Value="Hand" />
+                <Setter Property="Visibility" Value="Collapsed" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="{x:Type Button}">
+                            <Border
+                                x:Name="border"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="3"
+                                SnapsToDevicePixels="true">
+                                <ContentPresenter
+                                    x:Name="contentPresenter"
+                                    Margin="{TemplateBinding Padding}"
+                                    HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                    VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                    Focusable="False"
+                                    RecognizesAccessKey="True"
+                                    SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <MultiDataTrigger>
+                                    <MultiDataTrigger.Conditions>
+                                        <Condition Binding="{Binding InAppAction}" Value="Chat" />
+                                        <Condition Binding="{Binding RelativeSource={RelativeSource AncestorType=ItemsControl}, Path=Tag}" Value="Chat" />
+                                    </MultiDataTrigger.Conditions>
+                                    <Setter Property="Visibility" Value="Visible" />
+                                </MultiDataTrigger>
+                                <MultiDataTrigger>
+                                    <MultiDataTrigger.Conditions>
+                                        <Condition Binding="{Binding InAppAction}" Value="Status" />
+                                        <Condition Binding="{Binding RelativeSource={RelativeSource AncestorType=ItemsControl}, Path=Tag}" Value="Status" />
+                                    </MultiDataTrigger.Conditions>
+                                    <Setter Property="Visibility" Value="Visible" />
+                                </MultiDataTrigger>
+                                <MultiDataTrigger>
+                                    <MultiDataTrigger.Conditions>
+                                        <Condition Binding="{Binding InAppAction}" Value="System" />
+                                        <Condition Binding="{Binding RelativeSource={RelativeSource AncestorType=ItemsControl}, Path=Tag}" Value="System" />
+                                    </MultiDataTrigger.Conditions>
+                                    <Setter Property="Visibility" Value="Visible" />
+                                </MultiDataTrigger>
+                                <Trigger Property="IsDefaulted" Value="true">
+                                    <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource {x:Static SystemColors.HighlightBrushKey}}" />
+                                </Trigger>
+                                <Trigger Property="IsMouseOver" Value="true">
+                                    <Setter TargetName="border" Property="Background" Value="{StaticResource Button.MouseOver.Background2}" />
+                                    <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource Button.MouseOver.Border2}" />
+                                </Trigger>
+                                <Trigger Property="IsPressed" Value="true">
+                                    <Setter TargetName="border" Property="Background" Value="{StaticResource Button.Pressed.Background2}" />
+                                    <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource Button.Pressed.Border2}" />
+                                </Trigger>
+                                <Trigger Property="IsEnabled" Value="false">
+                                    <Setter TargetName="border" Property="Background" Value="{StaticResource Button.Disabled.Background3}" />
+                                    <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource Button.Disabled.Border3}" />
+                                    <Setter TargetName="contentPresenter" Property="TextElement.Foreground" Value="{StaticResource Button.Disabled.Foreground3}" />
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <Style x:Key="Sort_Button_style" TargetType="{x:Type Button}">
+                <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisual3}" />
+                <Setter Property="Background" Value="{StaticResource Button.MouseOver.Background2}" />
+                <Setter Property="BorderBrush" Value="{StaticResource Button.Static.Border3}" />
+                <Setter Property="Foreground" Value="#FFD2CDDC" />
+                <Setter Property="HorizontalContentAlignment" Value="Center" />
+                <Setter Property="VerticalContentAlignment" Value="Center" />
+                <Setter Property="Padding" Value="5,3" />
+                <Setter Property="Cursor" Value="Hand" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="{x:Type Button}">
+                            <Border
+                                x:Name="border"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="3"
+                                SnapsToDevicePixels="true">
+                                <ContentPresenter
+                                    x:Name="contentPresenter"
+                                    Margin="{TemplateBinding Padding}"
+                                    HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                    VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                    Focusable="False"
+                                    RecognizesAccessKey="True"
+                                    SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsDefaulted" Value="true">
+                                    <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource {x:Static SystemColors.HighlightBrushKey}}" />
+                                </Trigger>
+                                <Trigger Property="IsMouseOver" Value="true">
+                                    <Setter TargetName="border" Property="Background" Value="{StaticResource Button.MouseOver.Background2}" />
+                                    <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource Button.MouseOver.Border2}" />
+                                </Trigger>
+                                <Trigger Property="IsPressed" Value="true">
+                                    <Setter TargetName="border" Property="Background" Value="#1B0D3C" />
+                                    <Setter TargetName="border" Property="BorderBrush" Value="#1B0D3C" />
+                                </Trigger>
+                                <Trigger Property="IsEnabled" Value="false">
+                                    <Setter TargetName="border" Property="Background" Value="{StaticResource Button.Disabled.Background3}" />
+                                    <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource Button.Disabled.Border3}" />
+                                    <Setter TargetName="contentPresenter" Property="TextElement.Foreground" Value="{StaticResource Button.Disabled.Foreground3}" />
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <Style x:Key="SectionResetButtonStyle" TargetType="{x:Type Button}">
+                <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisual3}" />
+                <Setter Property="Foreground" Value="{StaticResource TextMutedBrush}" />
+                <Setter Property="FontSize" Value="11" />
+                <Setter Property="FontWeight" Value="SemiBold" />
+                <Setter Property="Padding" Value="8,2" />
+                <Setter Property="Cursor" Value="Hand" />
+                <Setter Property="Opacity" Value="0.55" />
+                <Setter Property="HorizontalContentAlignment" Value="Center" />
+                <Setter Property="VerticalContentAlignment" Value="Center" />
+                <Setter Property="ToolTip" Value="Reset this section's settings to their defaults" />
+                <Setter Property="AutomationProperties.Name" Value="Reset section to defaults" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="{x:Type Button}">
+                            <Border
+                                x:Name="border"
+                                BorderBrush="#557D7397"
+                                BorderThickness="1"
+                                CornerRadius="7,0,7,0"
+                                SnapsToDevicePixels="True">
+                                <Border.Background>
+                                    <LinearGradientBrush po:Freeze="True" StartPoint="0,0" EndPoint="1,1">
+                                        <GradientStop Color="#22240E54" />
+                                        <GradientStop Offset="1" Color="#333B3054" />
+                                    </LinearGradientBrush>
+                                </Border.Background>
+                                <ContentPresenter
+                                    Margin="{TemplateBinding Padding}"
+                                    HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                    VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                    Focusable="False"
+                                    RecognizesAccessKey="True"
+                                    SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource AccentTealBrush}" />
+                                    <Setter Property="Foreground" Value="{StaticResource TextSectionHeaderBrush}" />
+                                    <Setter Property="Opacity" Value="1.0" />
+                                </Trigger>
+                                <Trigger Property="IsPressed" Value="True">
+                                    <Setter TargetName="border" Property="Opacity" Value="0.8" />
+                                </Trigger>
+                                <Trigger Property="IsEnabled" Value="False">
+                                    <Setter TargetName="border" Property="Opacity" Value="0.45" />
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <Style x:Key="LINK_Button_style" TargetType="{x:Type Button}">
+                <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisual3}" />
+                <Setter Property="Background" Value="#240F53" />
+                <Setter Property="BorderBrush" Value="#240F53" />
+                <Setter Property="Foreground" Value="#655689" />
+                <Setter Property="HorizontalContentAlignment" Value="Center" />
+                <Setter Property="VerticalContentAlignment" Value="Center" />
+                <Setter Property="Padding" Value="1" />
+                <Setter Property="Cursor" Value="Hand" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="{x:Type Button}">
+                            <Border
+                                x:Name="border"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="3"
+                                SnapsToDevicePixels="true">
+                                <ContentPresenter
+                                    x:Name="contentPresenter"
+                                    Margin="{TemplateBinding Padding}"
+                                    HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                    VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                    Focusable="False"
+                                    RecognizesAccessKey="True"
+                                    SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsDefaulted" Value="true">
+                                    <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource {x:Static SystemColors.HighlightBrushKey}}" />
+                                </Trigger>
+                                <Trigger Property="IsMouseOver" Value="true">
+                                    <Setter TargetName="border" Property="Background" Value="#2D1072" />
+                                    <Setter TargetName="border" Property="BorderBrush" Value="#2D1072" />
+                                </Trigger>
+                                <Trigger Property="IsPressed" Value="true">
+                                    <Setter TargetName="border" Property="Background" Value="#371491" />
+                                    <Setter TargetName="border" Property="BorderBrush" Value="#371491" />
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <Style x:Key="Status_Toggle_style" TargetType="{x:Type ToggleButton}">
+                <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisual3}" />
+                <Setter Property="Background" Value="{StaticResource Button.Static.Background3}" />
+                <Setter Property="BorderBrush" Value="{StaticResource Button.Static.Border3}" />
+                <Setter Property="Foreground" Value="#FFD2CDDC" />
+                <Setter Property="HorizontalContentAlignment" Value="Center" />
+                <Setter Property="VerticalContentAlignment" Value="Center" />
+                <Setter Property="Padding" Value="1" />
+                <Setter Property="Cursor" Value="Hand" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="{x:Type ToggleButton}">
+                            <Border
+                                x:Name="border"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="3"
+                                SnapsToDevicePixels="true">
+                                <ContentPresenter
+                                    x:Name="contentPresenter"
+                                    Margin="{TemplateBinding Padding}"
+                                    HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                    VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                    Focusable="False"
+                                    RecognizesAccessKey="True"
+                                    SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="true">
+                                    <Setter TargetName="border" Property="Background" Value="{StaticResource Button.MouseOver.Background2}" />
+                                    <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource Button.MouseOver.Border2}" />
+                                </Trigger>
+                                <Trigger Property="IsPressed" Value="true">
+                                    <Setter TargetName="border" Property="Background" Value="{StaticResource Button.Pressed.Background2}" />
+                                    <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource Button.Pressed.Border2}" />
+                                </Trigger>
+                                <Trigger Property="IsChecked" Value="True">
+                                    <Setter TargetName="border" Property="Background" Value="#228908" />
+                                    <Setter TargetName="border" Property="BorderBrush" Value="#228908" />
+                                    <Setter TargetName="contentPresenter" Property="TextElement.Foreground" Value="{StaticResource Button.MouseOver.Background2}" />
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <Style x:Key="UpdatedGreenButtonStyle" TargetType="Button">
+                <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisual3}" />
+                <Setter Property="Background" Value="#343541" />
+                <Setter Property="BorderBrush" Value="Gray" />
+                <Setter Property="Foreground" Value="White" />
+                <Setter Property="HorizontalContentAlignment" Value="Center" />
+                <Setter Property="VerticalContentAlignment" Value="Center" />
+                <Setter Property="Padding" Value="1" />
+                <Setter Property="Cursor" Value="Hand" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Border
+                                x:Name="border"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="3"
+                                SnapsToDevicePixels="true">
+                                <ContentPresenter
+                                    x:Name="contentPresenter"
+                                    Margin="{TemplateBinding Padding}"
+                                    HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                    VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                    Focusable="False"
+                                    RecognizesAccessKey="True"
+                                    SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsDefaulted" Value="true">
+                                    <Setter TargetName="border" Property="BorderBrush" Value="#28A745" />
+                                </Trigger>
+                                <Trigger Property="IsMouseOver" Value="true">
+                                    <Setter TargetName="border" Property="Background" Value="#2D2F36" />
+                                    <Setter TargetName="border" Property="BorderBrush" Value="#1E7E34" />
+                                </Trigger>
+                                <Trigger Property="IsPressed" Value="true">
+                                    <Setter TargetName="border" Property="Background" Value="#1C7430" />
+                                    <Setter TargetName="border" Property="BorderBrush" Value="#19692C" />
+                                </Trigger>
+                                <Trigger Property="IsEnabled" Value="false">
+                                    <Setter TargetName="border" Property="Background" Value="#6C757D" />
+                                    <Setter TargetName="border" Property="BorderBrush" Value="#5A6268" />
+                                    <Setter TargetName="contentPresenter" Property="TextElement.Foreground" Value="#ADB5BD" />
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+
+            <Style x:Key="Status_Button_style" TargetType="{x:Type Button}">
+                <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisual3}" />
+                <Setter Property="Background" Value="{StaticResource Button.Static.Background3}" />
+                <Setter Property="BorderBrush" Value="{StaticResource Button.Static.Border3}" />
+                <Setter Property="Foreground" Value="#FFD2CDDC" />
+                <Setter Property="HorizontalContentAlignment" Value="Center" />
+                <Setter Property="VerticalContentAlignment" Value="Center" />
+                <Setter Property="Padding" Value="1" />
+                <Setter Property="Cursor" Value="Hand" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="{x:Type Button}">
+                            <Border
+                                x:Name="border"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="3"
+                                SnapsToDevicePixels="true">
+                                <ContentPresenter
+                                    x:Name="contentPresenter"
+                                    Margin="{TemplateBinding Padding}"
+                                    HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                    VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                    Focusable="False"
+                                    RecognizesAccessKey="True"
+                                    SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsDefaulted" Value="true">
+                                    <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource {x:Static SystemColors.HighlightBrushKey}}" />
+                                </Trigger>
+                                <Trigger Property="IsMouseOver" Value="true">
+                                    <Setter TargetName="border" Property="Background" Value="{StaticResource Button.MouseOver.Background2}" />
+                                    <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource Button.MouseOver.Border2}" />
+                                </Trigger>
+                                <Trigger Property="IsPressed" Value="true">
+                                    <Setter TargetName="border" Property="Background" Value="{StaticResource Button.Pressed.Background2}" />
+                                    <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource Button.Pressed.Border2}" />
+                                </Trigger>
+                                <Trigger Property="IsEnabled" Value="false">
+                                    <Setter TargetName="border" Property="Background" Value="{StaticResource Button.Disabled.Background3}" />
+                                    <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource Button.Disabled.Border3}" />
+                                    <Setter TargetName="contentPresenter" Property="TextElement.Foreground" Value="{StaticResource Button.Disabled.Foreground3}" />
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+
+            <Style x:Key="SubtractButtonStyle" TargetType="{x:Type Button}">
+                <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisual2}" />
+                <Setter Property="Background" Value="{StaticResource Button.Static.Background2}" />
+                <Setter Property="BorderBrush" Value="{StaticResource Button.Static.Border2}" />
+                <Setter Property="Foreground" Value="{DynamicResource {x:Static SystemColors.ControlTextBrushKey}}" />
+                <Setter Property="BorderThickness" Value="1" />
+                <Setter Property="HorizontalContentAlignment" Value="Center" />
+                <Setter Property="VerticalContentAlignment" Value="Center" />
+                <Setter Property="Padding" Value="1" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="{x:Type Button}">
+                            <Border
+                                x:Name="border"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                SnapsToDevicePixels="true">
+                                <ContentPresenter
+                                    x:Name="contentPresenter"
+                                    Margin="{TemplateBinding Padding}"
+                                    HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                    VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                    Focusable="False"
+                                    RecognizesAccessKey="True"
+                                    SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsDefaulted" Value="true">
+                                    <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource {x:Static SystemColors.HighlightBrushKey}}" />
+                                </Trigger>
+                                <Trigger Property="IsMouseOver" Value="true">
+                                    <Setter TargetName="border" Property="Background" Value="#FF3E1E82" />
+                                    <Setter TargetName="border" Property="BorderBrush" Value="#FF3E1E82" />
+                                </Trigger>
+                                <Trigger Property="IsPressed" Value="true">
+                                    <Setter TargetName="border" Property="Background" Value="#BF6341AD" />
+                                    <Setter TargetName="border" Property="BorderBrush" Value="#BF6341AD" />
+                                </Trigger>
+                                <Trigger Property="IsEnabled" Value="false">
+                                    <Setter TargetName="border" Property="Background" Value="{StaticResource Button.Disabled.Background2}" />
+                                    <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource Button.Disabled.Border2}" />
+                                    <Setter TargetName="contentPresenter" Property="TextElement.Foreground" Value="{StaticResource Button.Disabled.Foreground2}" />
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <Style x:Key="CloseButtonStyle" TargetType="{x:Type Button}">
+                <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisual1}" />
+                <Setter Property="Background" Value="Transparent" />
+                <Setter Property="BorderBrush" Value="Transparent" />
+                <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}" />
+                <Setter Property="BorderThickness" Value="0" />
+                <Setter Property="HorizontalContentAlignment" Value="Center" />
+                <Setter Property="VerticalContentAlignment" Value="Center" />
+                <Setter Property="Padding" Value="1" />
+                <Setter Property="Cursor" Value="Hand" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="{x:Type Button}">
+                            <Border
+                                x:Name="border"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="4"
+                                SnapsToDevicePixels="true">
+                                <ContentPresenter
+                                    x:Name="contentPresenter"
+                                    Margin="{TemplateBinding Padding}"
+                                    HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                    VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                    Focusable="False"
+                                    RecognizesAccessKey="True"
+                                    SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsDefaulted" Value="true">
+                                    <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource AccentLightPurpleBrush}" />
+                                </Trigger>
+                                <Trigger Property="IsMouseOver" Value="true">
+                                    <Setter TargetName="border" Property="Background" Value="#443A3053" />
+                                    <Setter TargetName="border" Property="BorderBrush" Value="#664A3580" />
+                                </Trigger>
+                                <Trigger Property="IsPressed" Value="true">
+                                    <Setter TargetName="border" Property="Background" Value="#66302573" />
+                                    <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource AccentDeepPurpleBrush}" />
+                                </Trigger>
+                                <Trigger Property="IsEnabled" Value="false">
+                                    <Setter TargetName="border" Property="Opacity" Value="0.4" />
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <!--
+                GlowyToggleButtonDT and GlowyToggleButtonVR lived here. Both lit a gradient overlay
+                from a DataTrigger on a bare IsVRRunning path, which only resolves when the style
+                happens to land on a DataContext that has one. Their only call site was an Options
+                section whose DataContext does not, so the overlay never appeared and every template
+                application logged two binding failures instead. The route chips in Theme.xaml do the
+                same job without needing to know whose DataContext they are standing in.
+            -->
+
+
+            <Style x:Key="GlowyToggleButton" TargetType="{x:Type ToggleButton}">
+                <Setter Property="Background" Value="#3A3644" />
+                <Setter Property="Foreground" Value="#82829B" />
+                <Setter Property="RenderOptions.BitmapScalingMode" Value="NearestNeighbor" />
+                <Setter Property="FontSize" Value="{StaticResource FontSizeCaption}" />
+                <Setter Property="Cursor" Value="Hand" />
+                <Setter Property="FontFamily" Value="{StaticResource FontPrimary}" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="{x:Type ToggleButton}">
+                            <Grid>
+                                <Border
+                                    x:Name="buttonBorder"
+                                    Background="{TemplateBinding Background}"
+                                    CornerRadius="4" />
+                                <TextBlock
+                                    x:Name="buttonText"
+                                    Margin="0,2,0,0"
+                                    Padding="4"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    Foreground="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=Foreground}"
+                                    Text="{TemplateBinding Content}" />
+                            </Grid>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter Property="Background" Value="#322E3A" />
+                                </Trigger>
+                                <Trigger Property="IsChecked" Value="True">
+                                    <Setter Property="Background" Value="#9E82DD" />
+                                    <Setter Property="Foreground" Value="#312844" />
+                                    <Setter TargetName="buttonBorder" Property="Effect">
+                                        <Setter.Value>
+                                            <DropShadowEffect
+                                                po:Freeze="True"
+                                                BlurRadius="9"
+                                                RenderingBias="Performance"
+                                                ShadowDepth="0"
+                                                Color="#B4A4DB" />
+                                        </Setter.Value>
+                                    </Setter>
+                                </Trigger>
+                                <MultiTrigger>
+                                    <MultiTrigger.Conditions>
+                                        <Condition Property="IsMouseOver" Value="True" />
+                                        <Condition Property="IsChecked" Value="True" />
+                                    </MultiTrigger.Conditions>
+                                    <Setter Property="Background" Value="#A78FE0" />
+                                </MultiTrigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+
+            <Style x:Key="GlowyToggleButtonLyrics" TargetType="{x:Type ToggleButton}">
+                <Setter Property="Background" Value="#332F44" />
+                <Setter Property="Foreground" Value="#9C9BC4" />
+                <Setter Property="RenderOptions.BitmapScalingMode" Value="NearestNeighbor" />
+                <Setter Property="FontSize" Value="{StaticResource FontSizeCaption}" />
+                <Setter Property="Cursor" Value="Hand" />
+                <Setter Property="FontFamily" Value="{StaticResource FontPrimary}" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="{x:Type ToggleButton}">
+                            <Grid>
+                                <Border
+                                    x:Name="buttonBorder"
+                                    Background="{TemplateBinding Background}"
+                                    CornerRadius="4"
+                                    SnapsToDevicePixels="True" />
+
+                                <Border
+                                    x:Name="holoFill"
+                                    CornerRadius="4"
+                                    Opacity="0"
+                                    SnapsToDevicePixels="True">
+                                    <Border.Background>
+                                        <LinearGradientBrush po:Freeze="True" StartPoint="0,1" EndPoint="1,0">
+                                            <GradientStop Offset="0" Color="#3FE0D2" />
+                                            <GradientStop Offset="0.35" Color="#6E9BFF" />
+                                            <GradientStop Offset="0.65" Color="#B96BFF" />
+                                            <GradientStop Offset="1" Color="#FF6FC7" />
+                                        </LinearGradientBrush>
+                                    </Border.Background>
+                                </Border>
+
+                                <Border
+                                    x:Name="sheenClip"
+                                    ClipToBounds="True"
+                                    CornerRadius="4"
+                                    IsHitTestVisible="False"
+                                    Opacity="0">
+                                    <Border
+                                        x:Name="sheen"
+                                        Width="16"
+                                        HorizontalAlignment="Left">
+                                        <Border.Background>
+                                            <LinearGradientBrush po:Freeze="True" StartPoint="0,0" EndPoint="1,0">
+                                                <GradientStop Offset="0" Color="#00FFFFFF" />
+                                                <GradientStop Offset="0.5" Color="#A6FFFFFF" />
+                                                <GradientStop Offset="1" Color="#00FFFFFF" />
+                                            </LinearGradientBrush>
+                                        </Border.Background>
+                                        <Border.LayoutTransform>
+                                            <SkewTransform AngleX="-20" />
+                                        </Border.LayoutTransform>
+                                        <Border.RenderTransform>
+                                            <TranslateTransform X="-24" />
+                                        </Border.RenderTransform>
+                                    </Border>
+                                </Border>
+
+                                <Border
+                                    x:Name="holoEdge"
+                                    BorderThickness="1"
+                                    CornerRadius="4"
+                                    IsHitTestVisible="False"
+                                    Opacity="0.55"
+                                    SnapsToDevicePixels="True">
+                                    <Border.BorderBrush>
+                                        <LinearGradientBrush po:Freeze="True" StartPoint="0,1" EndPoint="1,0">
+                                            <GradientStop Offset="0" Color="#5FE6D8" />
+                                            <GradientStop Offset="0.5" Color="#A97BFF" />
+                                            <GradientStop Offset="1" Color="#FF8AD2" />
+                                        </LinearGradientBrush>
+                                    </Border.BorderBrush>
+                                </Border>
+
+                                <TextBlock
+                                    x:Name="buttonText"
+                                    Margin="0,2,0,0"
+                                    Padding="6,4"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    Foreground="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=Foreground}"
+                                    Text="{TemplateBinding Content}" />
+                            </Grid>
+
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="buttonBorder" Property="Background" Value="#3D3852" />
+                                    <Setter TargetName="holoEdge" Property="Opacity" Value="1" />
+                                </Trigger>
+
+                                <Trigger Property="IsChecked" Value="True">
+                                    <Setter TargetName="holoFill" Property="Opacity" Value="1" />
+                                    <Setter TargetName="holoEdge" Property="Opacity" Value="1" />
+                                    <Setter TargetName="buttonText" Property="Foreground" Value="#1B1030" />
+                                    <Setter TargetName="buttonBorder" Property="Effect">
+                                        <Setter.Value>
+                                            <DropShadowEffect
+                                                po:Freeze="True"
+                                                BlurRadius="11"
+                                                RenderingBias="Performance"
+                                                ShadowDepth="0"
+                                                Color="#8FD6FF" />
+                                        </Setter.Value>
+                                    </Setter>
+                                    <Trigger.EnterActions>
+                                        <BeginStoryboard>
+                                            <Storyboard FillBehavior="Stop">
+                                                <DoubleAnimation
+                                                    Storyboard.TargetName="sheenClip"
+                                                    Storyboard.TargetProperty="Opacity"
+                                                    From="0"
+                                                    To="1"
+                                                    Duration="0:0:0.15" />
+                                                <DoubleAnimation
+                                                    BeginTime="0:0:0.15"
+                                                    Storyboard.TargetName="sheen"
+                                                    Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)"
+                                                    From="-24"
+                                                    To="90"
+                                                    Duration="0:0:0.7" />
+                                                <DoubleAnimation
+                                                    BeginTime="0:0:0.7"
+                                                    Storyboard.TargetName="sheenClip"
+                                                    Storyboard.TargetProperty="Opacity"
+                                                    To="0"
+                                                    Duration="0:0:0.2" />
+                                            </Storyboard>
+                                        </BeginStoryboard>
+                                    </Trigger.EnterActions>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <Style x:Key="GlowyToggleButtonMediaLink" TargetType="{x:Type ToggleButton}">
+                <Setter Property="Background" Value="#240F53" />
+                <Setter Property="Foreground" Value="#D0D0D0" />
+                <Setter Property="FontSize" Value="{StaticResource FontSizeCaption}" />
+                <Setter Property="Cursor" Value="Hand" />
+                <Setter Property="FontFamily" Value="{StaticResource FontPrimary}" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="{x:Type ToggleButton}">
+                            <Grid>
+                                <Border
+                                    x:Name="buttonBorder"
+                                    Background="{TemplateBinding Background}"
+                                    CornerRadius="4" />
+                                <TextBlock
+                                    x:Name="buttonText"
+                                    Padding="8,2,8,0"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    Foreground="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=Foreground}"
+                                    Text="{TemplateBinding Content}" />
+                            </Grid>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter Property="Background" Value="#14092D" />
+                                </Trigger>
+                                <Trigger Property="IsChecked" Value="True">
+                                    <Setter Property="Background" Value="#26A3FE" />
+                                    <Setter Property="Foreground" Value="#240F53" />
+                                    <Setter TargetName="buttonBorder" Property="Effect">
+                                        <Setter.Value>
+                                            <DropShadowEffect
+                                                po:Freeze="True"
+                                                BlurRadius="5"
+                                                RenderingBias="Performance"
+                                                ShadowDepth="0"
+                                                Color="#B9CAF7" />
+                                        </Setter.Value>
+                                    </Setter>
+                                </Trigger>
+                                <MultiTrigger>
+                                    <MultiTrigger.Conditions>
+                                        <Condition Property="IsMouseOver" Value="True" />
+                                        <Condition Property="IsChecked" Value="True" />
+                                    </MultiTrigger.Conditions>
+                                    <Setter Property="Background" Value="#41AEFC" />
+                                </MultiTrigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <Style
+                x:Key="GlowyToggleButtonMediaLinkWithImage"
+                BasedOn="{StaticResource GlowyToggleButtonMediaLink}"
+                TargetType="{x:Type ToggleButton}">
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="{x:Type ToggleButton}">
+                            <Grid>
+                                <Border
+                                    x:Name="buttonBorder"
+                                    Background="{TemplateBinding Background}"
+                                    CornerRadius="4" />
+
+                                <Image
+                                    x:Name="buttonImage"
+                                    Width="20"
+                                    Height="20"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    RenderOptions.BitmapScalingMode="NearestNeighbor"
+                                    Source="/MagicChatbox;component/Img/Icons/SaveLight.png"
+                                    Stretch="UniformToFill" />
+                            </Grid>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter Property="Background" Value="#14092D" />
+                                </Trigger>
+                                <Trigger Property="IsChecked" Value="True">
+                                    <Setter Property="Background" Value="#26A3FE" />
+                                    <Setter Property="Foreground" Value="#240F53" />
+                                    <Setter TargetName="buttonImage" Property="Source" Value="/MagicChatbox;component/Img/Icons/SaveDark.png" />
+                                    <Setter TargetName="buttonBorder" Property="Effect">
+                                        <Setter.Value>
+                                            <DropShadowEffect
+                                                po:Freeze="True"
+                                                BlurRadius="5"
+                                                RenderingBias="Performance"
+                                                ShadowDepth="0"
+                                                Color="#B9CAF7" />
+                                        </Setter.Value>
+                                    </Setter>
+                                </Trigger>
+                                <MultiTrigger>
+                                    <MultiTrigger.Conditions>
+                                        <Condition Property="IsMouseOver" Value="True" />
+                                        <Condition Property="IsChecked" Value="True" />
+                                    </MultiTrigger.Conditions>
+                                    <Setter Property="Background" Value="#41AEFC" />
+                                </MultiTrigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <Style x:Key="GlowyButtonMediaLinkWithText" TargetType="{x:Type Button}">
+                <Setter Property="Background" Value="#26A3FE" />
+                <Setter Property="Foreground" Value="#240F53" />
+                <Setter Property="FontSize" Value="13" />
+                <Setter Property="Cursor" Value="Hand" />
+                <Setter Property="FontFamily" Value="{StaticResource FontPrimary}" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="{x:Type Button}">
+                            <Grid>
+                                <Border
+                                    x:Name="buttonBorder"
+                                    Background="{TemplateBinding Background}"
+                                    CornerRadius="4"
+                                    Effect="{TemplateBinding Effect}">
+                                    <ContentPresenter
+                                        Margin="0,2,0,0"
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Center"
+                                        Content="{TemplateBinding Content}"
+                                        TextElement.Foreground="{TemplateBinding Foreground}" />
+                                </Border>
+                            </Grid>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter Property="Background" Value="#41AEFC" />
+                                </Trigger>
+                                <Trigger Property="IsPressed" Value="True">
+                                    <Setter Property="Background" Value="#26A3FE" />
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+
+            </Style>
+
+            <Style x:Key="GlowyButtonSoundpadWithText" TargetType="{x:Type Button}">
+                <Setter Property="Background" Value="#AF00FA" />
+                <Setter Property="Foreground" Value="#230E53" />
+                <Setter Property="FontSize" Value="13" />
+                <Setter Property="Height" Value="35" />
+                <Setter Property="Opacity" Value="1" />
+                <Setter Property="Cursor" Value="Hand" />
+                <Setter Property="FontFamily" Value="{StaticResource FontPrimary}" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="{x:Type Button}">
+                            <Grid>
+                                <Border
+                                    x:Name="buttonBorder"
+                                    VerticalAlignment="Center"
+                                    Background="{TemplateBinding Background}"
+                                    CornerRadius="4"
+                                    Effect="{TemplateBinding Effect}">
+                                    <ContentPresenter
+                                        Width="auto"
+                                        Height="20"
+                                        Margin="4,5,4,0"
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Center"
+                                        Content="{TemplateBinding Content}"
+                                        TextElement.Foreground="{TemplateBinding Foreground}" />
+                                </Border>
+                            </Grid>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter Property="Background" Value="#BB35F4" />
+                                </Trigger>
+
+                                <Trigger Property="IsPressed" Value="True">
+                                    <Setter Property="Background" Value="#E135F4" />
+                                </Trigger>
+
+                                <Trigger Property="IsEnabled" Value="False">
+                                    <Setter Property="Opacity" Value="0.5" />
+                                    <Setter Property="Cursor" Value="No" />
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+
+
+
+
+
+
+            <Style TargetType="{x:Type ProgressBar}">
+                <Setter Property="MinHeight" Value="6" />
+                <Setter Property="MaxHeight" Value="6" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="{x:Type ProgressBar}">
+                            <Grid>
+                                <Border
+                                    Background="#7F759A"
+                                    BorderThickness="0"
+                                    CornerRadius="4">
+                                    <Border x:Name="PART_Track" ClipToBounds="True">
+                                        <Rectangle
+                                            x:Name="PART_Indicator"
+                                            HorizontalAlignment="Left"
+                                            Fill="#2D1267"
+                                            RadiusX="4"
+                                            RadiusY="4" />
+                                    </Border>
+                                </Border>
+                            </Grid>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsIndeterminate" Value="True">
+                                    <Setter TargetName="PART_Indicator" Property="Visibility" Value="Hidden" />
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <Style x:Key="MediaPlayerProgress" TargetType="{x:Type ProgressBar}">
+                <Setter Property="MinHeight" Value="6" />
+                <Setter Property="MaxHeight" Value="6" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="{x:Type ProgressBar}">
+                            <Grid>
+                                <Border
+                                    Background="#230E52"
+                                    BorderThickness="0"
+                                    CornerRadius="5">
+                                    <Border x:Name="PART_Track" ClipToBounds="True">
+                                        <Rectangle
+                                            x:Name="PART_Indicator"
+                                            HorizontalAlignment="Left"
+                                            RadiusX="5"
+                                            RadiusY="5">
+                                            <Rectangle.Fill>
+                                                <LinearGradientBrush po:Freeze="True" StartPoint="0.5,0" EndPoint="1.5,1">
+                                                    <GradientStop Color="#FF26A3FE" />
+                                                    <GradientStop Offset="1" Color="#FFA326FE" />
+                                                </LinearGradientBrush>
+                                            </Rectangle.Fill>
+                                        </Rectangle>
+
+                                    </Border>
+                                </Border>
+                            </Grid>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsIndeterminate" Value="True">
+                                    <Setter TargetName="PART_Indicator" Property="Visibility" Value="Hidden" />
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <Style
+                x:Key="Status_Button_style_Shadow"
+                BasedOn="{StaticResource Status_Button_style}"
+                TargetType="{x:Type Button}">
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="{x:Type Button}">
+                            <Border
+                                x:Name="border"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="3"
+                                SnapsToDevicePixels="true">
+                                <Border.Effect>
+                                    <DropShadowEffect
+                                        x:Name="ShadowEffect"
+                                        BlurRadius="11"
+                                        Direction="0"
+                                        Opacity="0"
+                                        RenderingBias="Performance"
+                                        ShadowDepth="0"
+                                        Color="#D596FF" />
+                                </Border.Effect>
+                                <ContentPresenter
+                                    x:Name="contentPresenter"
+                                    Margin="{TemplateBinding Padding}"
+                                    HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                    VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                    Focusable="False"
+                                    RecognizesAccessKey="True"
+                                    SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="local:ButtonProperties.ShadowTrigger" Value="True">
+                                    <Trigger.EnterActions>
+                                        <BeginStoryboard>
+                                            <Storyboard>
+                                                <DoubleAnimation
+                                                    Storyboard.TargetName="ShadowEffect"
+                                                    Storyboard.TargetProperty="Opacity"
+                                                    From="0"
+                                                    To="1"
+                                                    Duration="0:0:0.3" />
+                                            </Storyboard>
+                                        </BeginStoryboard>
+                                    </Trigger.EnterActions>
+                                    <Trigger.ExitActions>
+                                        <BeginStoryboard>
+                                            <Storyboard>
+                                                <DoubleAnimation
+                                                    Storyboard.TargetName="ShadowEffect"
+                                                    Storyboard.TargetProperty="Opacity"
+                                                    From="1"
+                                                    To="0"
+                                                    Duration="0:0:0.5" />
+                                            </Storyboard>
+                                        </BeginStoryboard>
+                                    </Trigger.ExitActions>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+
+
+            <!--
+                Control deck + scrollbar tokens. The accent ramp means exactly one thing across the app:
+                "this is on". Only the master switch wears it, so it never competes with the status rail.
+            -->
+
+            <!--
+                Off track is LIGHTER than the tile, not darker. A dark track measured 1.37:1 against the
+                tile surface, which made the app's primary control the least visible thing in its row.
+            -->
+            <SolidColorBrush
+                x:Key="SwitchTrackOffBrush"
+                po:Freeze="True"
+                Color="#FF584B8C" />
+            <SolidColorBrush
+                x:Key="SwitchEdgeOffBrush"
+                po:Freeze="True"
+                Color="#FF7A6BB5" />
+            <SolidColorBrush
+                x:Key="SwitchThumbOffBrush"
+                po:Freeze="True"
+                Color="#FFE3DCF5" />
+            <SolidColorBrush
+                x:Key="SwitchThumbOnBrush"
+                po:Freeze="True"
+                Color="#FFFDFBFF" />
+            <SolidColorBrush
+                x:Key="SwitchEdgeOnBrush"
+                po:Freeze="True"
+                Color="#FFCBB0FF" />
+            <LinearGradientBrush x:Key="AccentRampBrush" po:Freeze="True" StartPoint="0,1" EndPoint="1,0">
+                <GradientStop Offset="0" Color="#FF3FE0D2" />
+                <GradientStop Offset="0.35" Color="#FF6E9BFF" />
+                <GradientStop Offset="0.65" Color="#FFB96BFF" />
+                <GradientStop Offset="1" Color="#FFFF6FC7" />
+            </LinearGradientBrush>
+
+            <SolidColorBrush
+                x:Key="ScrollThumbBrush"
+                po:Freeze="True"
+                Color="#8FC0B2F0" />
+            <SolidColorBrush
+                x:Key="ScrollThumbHoverBrush"
+                po:Freeze="True"
+                Color="#E0D6CCFF" />
+            <SolidColorBrush
+                x:Key="ScrollTrackHoverBrush"
+                po:Freeze="True"
+                Color="#1AFFFFFF" />
+            <LinearGradientBrush x:Key="AccentRampVerticalBrush" po:Freeze="True" StartPoint="0,1" EndPoint="0,0">
+                <GradientStop Offset="0" Color="#FF3FE0D2" />
+                <GradientStop Offset="0.5" Color="#FF6E9BFF" />
+                <GradientStop Offset="1" Color="#FFB96BFF" />
+            </LinearGradientBrush>
+
+            <Style x:Key="Switch" TargetType="{x:Type CheckBox}">
+                <Setter Property="Cursor" Value="Hand" />
+                <Setter Property="SnapsToDevicePixels" Value="True" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="CheckBox">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+
+                                <Grid Grid.Column="0">
+                                    <!--  Focus ring sits outside the track so it never overlaps the thumb.  -->
+                                    <Border
+                                        x:Name="focusRing"
+                                        Margin="-2"
+                                        BorderBrush="#FF8FD6FF"
+                                        BorderThickness="1"
+                                        CornerRadius="13"
+                                        Opacity="0"
+                                        SnapsToDevicePixels="True" />
+                                    <Border
+                                        x:Name="track"
+                                        Width="42"
+                                        Height="22"
+                                        Background="{StaticResource SwitchTrackOffBrush}"
+                                        BorderBrush="{StaticResource SwitchEdgeOffBrush}"
+                                        BorderThickness="1"
+                                        CornerRadius="11"
+                                        SnapsToDevicePixels="True" />
+                                    <!--
+                                        The thumb rides inside the track. The old 25px ball overhung a 20px
+                                        rail by 2.5px top and bottom, which is most of what dated it.
+                                    -->
+                                    <Border
+                                        x:Name="knob"
+                                        Width="16"
+                                        Height="16"
+                                        Margin="3,0,0,0"
+                                        HorizontalAlignment="Left"
+                                        VerticalAlignment="Center"
+                                        Background="{StaticResource SwitchThumbOffBrush}"
+                                        CornerRadius="8"
+                                        SnapsToDevicePixels="True">
+                                        <Border.RenderTransform>
+                                            <TranslateTransform X="0" />
+                                        </Border.RenderTransform>
+                                    </Border>
+                                </Grid>
+
+                                <ContentPresenter
+                                    x:Name="content"
+                                    Grid.Column="1"
+                                    Margin="8,0,0,0"
+                                    VerticalAlignment="Center"
+                                    Content="{TemplateBinding Content}" />
+                            </Grid>
+
+                            <ControlTemplate.Triggers>
+                                <!--  Contentless call sites reserve no width.  -->
+                                <Trigger Property="Content" Value="{x:Null}">
+                                    <Setter TargetName="content" Property="Visibility" Value="Collapsed" />
+                                </Trigger>
+
+                                <Trigger Property="IsChecked" Value="True">
+                                    <!--
+                                        The explicit setter is the resting truth. Tiles are torn down and
+                                        re-added on every reorder and hide, and a position that exists only
+                                        as an animation clock parks the thumb on the wrong side.
+                                    -->
+                                    <Setter TargetName="knob" Property="RenderTransform">
+                                        <Setter.Value>
+                                            <TranslateTransform X="20" />
+                                        </Setter.Value>
+                                    </Setter>
+                                    <Setter TargetName="track" Property="Background" Value="{StaticResource AccentRampBrush}" />
+                                    <Setter TargetName="track" Property="BorderBrush" Value="{StaticResource SwitchEdgeOnBrush}" />
+                                    <Setter TargetName="knob" Property="Background" Value="{StaticResource SwitchThumbOnBrush}" />
+                                    <Setter TargetName="track" Property="Effect">
+                                        <Setter.Value>
+                                            <DropShadowEffect
+                                                po:Freeze="True"
+                                                BlurRadius="12"
+                                                Opacity="0.55"
+                                                RenderingBias="Performance"
+                                                ShadowDepth="0"
+                                                Color="#8FD6FF" />
+                                        </Setter.Value>
+                                    </Setter>
+                                    <Trigger.EnterActions>
+                                        <BeginStoryboard>
+                                            <Storyboard>
+                                                <DoubleAnimation
+                                                    Storyboard.TargetName="knob"
+                                                    Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)"
+                                                    To="20"
+                                                    Duration="0:0:0.16">
+                                                    <DoubleAnimation.EasingFunction>
+                                                        <CubicEase EasingMode="EaseOut" />
+                                                    </DoubleAnimation.EasingFunction>
+                                                </DoubleAnimation>
+                                            </Storyboard>
+                                        </BeginStoryboard>
+                                    </Trigger.EnterActions>
+                                </Trigger>
+
+                                <Trigger Property="IsChecked" Value="False">
+                                    <Setter TargetName="knob" Property="RenderTransform">
+                                        <Setter.Value>
+                                            <TranslateTransform X="0" />
+                                        </Setter.Value>
+                                    </Setter>
+                                    <Trigger.EnterActions>
+                                        <BeginStoryboard>
+                                            <Storyboard>
+                                                <DoubleAnimation
+                                                    Storyboard.TargetName="knob"
+                                                    Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)"
+                                                    To="0"
+                                                    Duration="0:0:0.16">
+                                                    <DoubleAnimation.EasingFunction>
+                                                        <CubicEase EasingMode="EaseOut" />
+                                                    </DoubleAnimation.EasingFunction>
+                                                </DoubleAnimation>
+                                            </Storyboard>
+                                        </BeginStoryboard>
+                                    </Trigger.EnterActions>
+                                </Trigger>
+
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="track" Property="BorderBrush" Value="#FFB9A6EE" />
+                                </Trigger>
+                                <Trigger Property="IsPressed" Value="True">
+                                    <Setter TargetName="knob" Property="Opacity" Value="0.85" />
+                                </Trigger>
+                                <Trigger Property="IsKeyboardFocusWithin" Value="True">
+                                    <Setter TargetName="focusRing" Property="Opacity" Value="1" />
+                                </Trigger>
+                                <Trigger Property="IsEnabled" Value="False">
+                                    <Setter Property="Opacity" Value="0.4" />
+                                    <Setter Property="Cursor" Value="Arrow" />
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <Style x:Key="ScrollThumbs" TargetType="{x:Type Thumb}">
+                <Setter Property="Padding" Value="2,6" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="{x:Type Thumb}">
+                            <Grid x:Name="Grid">
+                                <!--  Full-width invisible hit area: the visible hairline is far too thin to grab.  -->
+                                <Rectangle
+                                    HorizontalAlignment="Stretch"
+                                    VerticalAlignment="Stretch"
+                                    Fill="Transparent" />
+                                <Border
+                                    x:Name="Rectangle1"
+                                    Margin="{TemplateBinding Padding}"
+                                    HorizontalAlignment="Stretch"
+                                    VerticalAlignment="Stretch"
+                                    Background="{TemplateBinding Background}"
+                                    CornerRadius="3"
+                                    Cursor="Hand" />
+                            </Grid>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <Style x:Key="{x:Type ScrollBar}" TargetType="{x:Type ScrollBar}">
+                <Setter Property="Stylus.IsFlicksEnabled" Value="false" />
+                <Setter Property="Foreground" Value="{StaticResource ScrollThumbBrush}" />
+                <Setter Property="Background" Value="Transparent" />
+                <Setter Property="Width" Value="8" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="{x:Type ScrollBar}">
+                            <!--
+                                Layout width stays 8 so nothing in the app reflows; the bar is thinner
+                                visually, not structurally. Width lives on the setter only, so the
+                                horizontal orientation trigger can actually override it.
+                            -->
+                            <Grid
+                                x:Name="GridRoot"
+                                Width="8"
+                                Background="{TemplateBinding Background}">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="0.00001*" />
+                                </Grid.RowDefinitions>
+                                <Track
+                                    x:Name="PART_Track"
+                                    Grid.Row="0"
+                                    Focusable="false"
+                                    IsDirectionReversed="true">
+                                    <Track.Thumb>
+                                        <Thumb
+                                            x:Name="Thumb"
+                                            Background="{TemplateBinding Foreground}"
+                                            Style="{DynamicResource ScrollThumbs}" />
+                                    </Track.Thumb>
+                                    <Track.IncreaseRepeatButton>
+                                        <RepeatButton
+                                            x:Name="PageUp"
+                                            Command="ScrollBar.PageDownCommand"
+                                            Focusable="false"
+                                            Opacity="0" />
+                                    </Track.IncreaseRepeatButton>
+                                    <Track.DecreaseRepeatButton>
+                                        <RepeatButton
+                                            x:Name="PageDown"
+                                            Command="ScrollBar.PageUpCommand"
+                                            Focusable="false"
+                                            Opacity="0" />
+                                    </Track.DecreaseRepeatButton>
+                                </Track>
+                            </Grid>
+                            <ControlTemplate.Triggers>
+                                <!--  The whole rail reacts, not just the 4px thumb.  -->
+                                <Trigger Property="IsMouseOver" Value="true">
+                                    <Setter TargetName="GridRoot" Property="Background" Value="{StaticResource ScrollTrackHoverBrush}" />
+                                    <Setter TargetName="Thumb" Property="Background" Value="{StaticResource ScrollThumbHoverBrush}" />
+                                </Trigger>
+                                <Trigger SourceName="Thumb" Property="IsDragging" Value="true">
+                                    <Setter TargetName="Thumb" Property="Background" Value="{StaticResource AccentRampVerticalBrush}" />
+                                </Trigger>
+
+                                <!--
+                                    The thumb's padding is what makes it a hairline, so it has to
+                                    follow the orientation: thin across the rail, generous along it.
+                                    Applied per orientation rather than inside the hover triggers,
+                                    which previously assumed vertical and squashed a horizontal bar
+                                    out of existence.
+                                -->
+                                <MultiTrigger>
+                                    <MultiTrigger.Conditions>
+                                        <Condition Property="Orientation" Value="Vertical" />
+                                        <Condition Property="IsMouseOver" Value="true" />
+                                    </MultiTrigger.Conditions>
+                                    <Setter TargetName="Thumb" Property="Padding" Value="1,6" />
+                                </MultiTrigger>
+                                <MultiTrigger>
+                                    <MultiTrigger.Conditions>
+                                        <Condition Property="Orientation" Value="Horizontal" />
+                                        <Condition Property="IsMouseOver" Value="true" />
+                                    </MultiTrigger.Conditions>
+                                    <Setter TargetName="Thumb" Property="Padding" Value="6,1" />
+                                </MultiTrigger>
+                                <Trigger Property="IsEnabled" Value="false">
+                                    <Setter TargetName="Thumb" Property="Visibility" Value="Collapsed" />
+                                </Trigger>
+                                <!--
+                                    Rotating the root AND the track cancels out and collapses the
+                                    thumb to a dot. Track already flips its own axis from the
+                                    ScrollBar's Orientation, so the horizontal case only needs the
+                                    sizing swapped and the reversal undone - no transforms at all.
+                                -->
+                                <Trigger Property="Orientation" Value="Horizontal">
+                                    <Setter TargetName="GridRoot" Property="Width" Value="Auto" />
+                                    <Setter TargetName="GridRoot" Property="Height" Value="8" />
+                                    <Setter TargetName="PART_Track" Property="IsDirectionReversed" Value="false" />
+                                    <Setter TargetName="Thumb" Property="Padding" Value="6,2" />
+                                    <Setter Property="Width" Value="Auto" />
+                                    <Setter Property="Height" Value="8" />
+                                    <Setter TargetName="PageDown" Property="Command" Value="ScrollBar.PageLeftCommand" />
+                                    <Setter TargetName="PageUp" Property="Command" Value="ScrollBar.PageRightCommand" />
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <local:CountToVisibilityConverter x:Key="CountToVisibilityConverter" />
+            <local:CharacterCountToBoolConverter x:Key="CharacterCountToBoolConverter" />
+            <local:BoolToBlurEffectConverter x:Key="BoolToBlurEffectConverter" />
+            <local:BlurRadiusToEffectConverter x:Key="BlurRadiusToEffectConverter" />
+            <local:InverseBoolToVisibilityConverter x:Key="InverseBoolToVisibilityConverter" />
+            <local:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter" />
+            <local:InverseBoolToHiddenConverter x:Key="InverseBoolToHiddenConverter" />
+            <local:InvertBooleanConverter x:Key="InvertBooleanConverter" />
+            <local:BoolToOpacityConverter x:Key="BoolToOpacityConverter" />
+            <local:EnumDescriptionConverter x:Key="EnumDescriptionConverter" />
+            <local:TwitchAnnouncementColorToBrushConverter x:Key="TwitchAnnouncementColorToBrushConverter" />
+            <local:IndexToVisibilityConverter x:Key="IndexToVisibilityConverter" />
+            <local:ColumnWidthConverter x:Key="ColumnWidthConverter" />
+            <local:MaskedWeatherCityConverter x:Key="MaskedWeatherCityConverter" />
+
+            <Style x:Key="OptionSectionWithResetStyle" TargetType="{x:Type ContentControl}">
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="{x:Type ContentControl}">
+                            <Grid>
+                                <ContentPresenter
+                                    Content="{TemplateBinding Content}"
+                                    ContentStringFormat="{TemplateBinding ContentStringFormat}"
+                                    ContentTemplate="{TemplateBinding ContentTemplate}" />
+                                <!--  Spans the section header exactly - every section starts with a
+                                      5px top margin and a 30px header toggle - so the button can
+                                      centre against the title rather than hang from the top edge.  -->
+                                <Grid
+                                    Height="30"
+                                    Margin="0,5,8,0"
+                                    HorizontalAlignment="Right"
+                                    VerticalAlignment="Top"
+                                    Panel.ZIndex="1">
+                                    <Button
+                                        VerticalAlignment="Center"
+                                        Command="{Binding DataContext.ResetSectionCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                        CommandParameter="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}"
+                                        Content="Reset"
+                                        Style="{StaticResource SectionResetButtonStyle}" />
+                                </Grid>
+                            </Grid>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+
+            <Style x:Key="TrackerPanelCard" TargetType="Border">
+                <Setter Property="CornerRadius" Value="12" />
+                <Setter Property="BorderThickness" Value="0" />
+                <Setter Property="BorderBrush" Value="Transparent" />
+                <Setter Property="Background" Value="Transparent" />
+            </Style>
+            <Style x:Key="TrackerSubCard" TargetType="Border">
+                <Setter Property="CornerRadius" Value="10" />
+                <Setter Property="BorderThickness" Value="0" />
+                <Setter Property="BorderBrush" Value="Transparent" />
+                <Setter Property="Background" Value="Transparent" />
+                <Setter Property="Padding" Value="12" />
+            </Style>
+            <Style x:Key="TrackerLabelText" TargetType="TextBlock">
+                <Setter Property="FontFamily" Value="/Fonts/#Albert Sans" />
+                <Setter Property="FontSize" Value="12" />
+                <Setter Property="Foreground" Value="#C9C1DE" />
+            </Style>
+            <Style x:Key="TrackerBatteryValueText" TargetType="TextBlock">
+                <Setter Property="FontSize" Value="18" />
+                <Setter Property="FontWeight" Value="Bold" />
+                <Setter Property="Foreground" Value="#2FD1C5" />
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding IsCharging}" Value="True">
+                        <Setter Property="Foreground" Value="#FFD06A" />
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding IsLowBattery}" Value="True">
+                        <Setter Property="Foreground" Value="#FF6B6B" />
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+            <Style x:Key="WeatherOverrideFieldLabel" TargetType="TextBlock">
+                <Setter Property="FontFamily" Value="/Fonts/#Albert Sans" />
+                <Setter Property="FontSize" Value="10" />
+                <Setter Property="Foreground" Value="#FFE9E2F4" />
+                <Setter Property="Opacity" Value="0.75" />
+            </Style>
+            <Style x:Key="WeatherOverrideInput" TargetType="TextBox">
+                <Setter Property="Height" Value="24" />
+                <Setter Property="Padding" Value="4,0,4,0" />
+                <Setter Property="VerticalContentAlignment" Value="Center" />
+                <Setter Property="Background" Value="#6E6489" />
+                <Setter Property="BorderThickness" Value="0" />
+                <Setter Property="FontSize" Value="13" />
+                <Setter Property="Foreground" Value="#FF240E54" />
+            </Style>
+            <Style x:Key="CharacterCountTextStyle" TargetType="TextBlock">
+                <Setter Property="Foreground" Value="#94CCBF" />
+                <Setter Property="Opacity" Value="0.3" />
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding Modules.IntelliChat.Settings.IntelliChatTxt.Length, Converter={StaticResource CharacterCountToBoolConverter}}" Value="True">
+                        <Setter Property="Foreground" Value="PaleVioletRed" />
+                        <Setter Property="Opacity" Value="1" />
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+
+            <Style x:Key="Activatebutton" TargetType="{x:Type Button}">
+                <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisual}" />
+                <Setter Property="Background" Value="{StaticResource Button.Static.Background}" />
+                <Setter Property="BorderBrush" Value="{StaticResource Button.Static.Border}" />
+                <Setter Property="Foreground" Value="{DynamicResource {x:Static SystemColors.ControlTextBrushKey}}" />
+                <Setter Property="BorderThickness" Value="0" />
+
+                <Setter Property="HorizontalContentAlignment" Value="Center" />
+                <Setter Property="VerticalContentAlignment" Value="Center" />
+                <Setter Property="Padding" Value="1" />
+                <Setter Property="Cursor" Value="Hand" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="{x:Type Button}">
+                            <Border
+                                x:Name="border"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="3,0,0,3"
+                                SnapsToDevicePixels="true">
+                                <ContentPresenter
+                                    x:Name="contentPresenter"
+                                    Margin="{TemplateBinding Padding}"
+                                    HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                    VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                    Focusable="False"
+                                    RecognizesAccessKey="True"
+                                    SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsDefaulted" Value="true">
+                                    <Setter TargetName="border" Property="CornerRadius" Value="5,0,0,5" />
+                                    <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource {x:Static SystemColors.HighlightBrushKey}}" />
+                                </Trigger>
+                                <Trigger Property="IsMouseOver" Value="true">
+                                    <Setter TargetName="border" Property="CornerRadius" Value="5,0,0,5" />
+                                    <Setter TargetName="border" Property="Background" Value="#564BA0" />
+                                    <Setter TargetName="border" Property="BorderBrush" Value="#564BA0" />
+                                </Trigger>
+                                <Trigger Property="IsPressed" Value="true">
+                                    <Setter TargetName="border" Property="CornerRadius" Value="5,0,0,5" />
+                                    <Setter TargetName="border" Property="Background" Value="#5D559B" />
+                                    <Setter TargetName="border" Property="BorderBrush" Value="#5D559B" />
+                                </Trigger>
+                                <Trigger Property="IsEnabled" Value="false">
+                                    <Setter TargetName="border" Property="CornerRadius" Value="5,0,0,5" />
+                                    <Setter TargetName="border" Property="Background" Value="{StaticResource Button.Disabled.Background}" />
+                                    <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource Button.Disabled.Border}" />
+                                    <Setter TargetName="contentPresenter" Property="TextElement.Foreground" Value="{StaticResource Button.Disabled.Foreground}" />
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <Style x:Key="Favbutton" TargetType="{x:Type Button}">
+                <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisual}" />
+                <Setter Property="Background" Value="{StaticResource Button.Static.Background}" />
+                <Setter Property="BorderBrush" Value="{StaticResource Button.Static.Border}" />
+                <Setter Property="Foreground" Value="{DynamicResource {x:Static SystemColors.ControlTextBrushKey}}" />
+                <Setter Property="BorderThickness" Value="0" />
+                <Setter Property="HorizontalContentAlignment" Value="Center" />
+                <Setter Property="VerticalContentAlignment" Value="Center" />
+                <Setter Property="Padding" Value="1" />
+                <Setter Property="Cursor" Value="Hand" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="{x:Type Button}">
+                            <Border
+                                x:Name="border"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="0,5,5,0"
+                                SnapsToDevicePixels="true">
+                                <ContentPresenter
+                                    x:Name="contentPresenter"
+                                    Margin="{TemplateBinding Padding}"
+                                    HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                    VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                    Focusable="False"
+                                    RecognizesAccessKey="True"
+                                    SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsDefaulted" Value="true">
+                                    <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource {x:Static SystemColors.HighlightBrushKey}}" />
+                                </Trigger>
+                                <Trigger Property="IsMouseOver" Value="true">
+                                    <Setter TargetName="border" Property="Background" Value="#564BA0" />
+                                    <Setter TargetName="border" Property="BorderBrush" Value="#564BA0" />
+                                </Trigger>
+                                <Trigger Property="IsPressed" Value="true">
+                                    <Setter TargetName="border" Property="Background" Value="#5D559B" />
+                                    <Setter TargetName="border" Property="BorderBrush" Value="#5D559B" />
+                                </Trigger>
+                                <Trigger Property="IsEnabled" Value="false">
+                                    <Setter TargetName="border" Property="Background" Value="{StaticResource Button.Disabled.Background}" />
+                                    <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource Button.Disabled.Border}" />
+                                    <Setter TargetName="contentPresenter" Property="TextElement.Foreground" Value="{StaticResource Button.Disabled.Foreground}" />
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <Style x:Key="Deletebutton" TargetType="{x:Type Button}">
+                <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisual}" />
+                <Setter Property="Background" Value="{StaticResource Button.Static.Background}" />
+                <Setter Property="BorderBrush" Value="{StaticResource Button.Static.Border}" />
+                <Setter Property="Foreground" Value="{DynamicResource {x:Static SystemColors.ControlTextBrushKey}}" />
+                <Setter Property="BorderThickness" Value="0" />
+                <Setter Property="HorizontalContentAlignment" Value="Center" />
+                <Setter Property="VerticalContentAlignment" Value="Center" />
+                <Setter Property="Padding" Value="1" />
+                <Setter Property="Cursor" Value="Hand" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="{x:Type Button}">
+                            <Border
+                                x:Name="border"
+                                Background="{TemplateBinding Background}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="0,4,4,0"
+                                SnapsToDevicePixels="true">
+                                <ContentPresenter
+                                    x:Name="contentPresenter"
+                                    Margin="{TemplateBinding Padding}"
+                                    HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                    VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                    Focusable="False"
+                                    RecognizesAccessKey="True"
+                                    SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="true">
+                                    <Setter TargetName="border" Property="Background" Value="#56477F" />
+
+                                </Trigger>
+                                <Trigger Property="IsPressed" Value="true">
+                                    <Setter TargetName="border" Property="Background" Value="#625191" />
+
+                                </Trigger>
+                                <Trigger Property="IsEnabled" Value="false">
+                                    <Setter TargetName="border" Property="Background" Value="{StaticResource Button.Disabled.Background}" />
+                                    <Setter TargetName="contentPresenter" Property="TextElement.Foreground" Value="{StaticResource Button.Disabled.Foreground}" />
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <Style x:Key="DisconnectPulsoid" TargetType="{x:Type Button}">
+                <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisual}" />
+                <Setter Property="Background" Value="{StaticResource Button.Static.Background}" />
+                <Setter Property="BorderBrush" Value="{StaticResource Button.Static.Border}" />
+                <Setter Property="Foreground" Value="{DynamicResource {x:Static SystemColors.ControlTextBrushKey}}" />
+                <Setter Property="BorderThickness" Value="1" />
+                <Setter Property="HorizontalContentAlignment" Value="Center" />
+                <Setter Property="VerticalContentAlignment" Value="Center" />
+                <Setter Property="Padding" Value="1" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="{x:Type Button}">
+                            <Border
+                                x:Name="border"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="5"
+                                SnapsToDevicePixels="true">
+                                <ContentPresenter
+                                    x:Name="contentPresenter"
+                                    Margin="{TemplateBinding Padding}"
+                                    HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                    VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                    Focusable="False"
+                                    RecognizesAccessKey="True"
+                                    SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsDefaulted" Value="true">
+                                    <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource {x:Static SystemColors.HighlightBrushKey}}" />
+                                </Trigger>
+                                <Trigger Property="IsMouseOver" Value="true">
+                                    <Setter TargetName="border" Property="Background" Value="#A32222" />
+                                    <Setter TargetName="border" Property="BorderBrush" Value="#A32222" />
+                                </Trigger>
+                                <Trigger Property="IsPressed" Value="true">
+                                    <Setter TargetName="border" Property="Background" Value="#BD4444" />
+                                    <Setter TargetName="border" Property="BorderBrush" Value="#BD4444" />
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <Style x:Key="CancelEditbutton" TargetType="{x:Type Button}">
+                <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisual}" />
+                <Setter Property="Background" Value="{StaticResource Button.Static.Background}" />
+                <Setter Property="BorderBrush" Value="{StaticResource Button.Static.Border}" />
+                <Setter Property="Foreground" Value="{DynamicResource {x:Static SystemColors.ControlTextBrushKey}}" />
+                <Setter Property="BorderThickness" Value="1" />
+                <Setter Property="HorizontalContentAlignment" Value="Center" />
+                <Setter Property="VerticalContentAlignment" Value="Center" />
+                <Setter Property="Padding" Value="1" />
+                <Setter Property="Cursor" Value="Hand" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="{x:Type Button}">
+                            <Border
+                                x:Name="border"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="5"
+                                SnapsToDevicePixels="true">
+                                <ContentPresenter
+                                    x:Name="contentPresenter"
+                                    Margin="{TemplateBinding Padding}"
+                                    HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                    VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                    Focusable="False"
+                                    RecognizesAccessKey="True"
+                                    SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsDefaulted" Value="true">
+                                    <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource {x:Static SystemColors.HighlightBrushKey}}" />
+                                </Trigger>
+                                <Trigger Property="IsMouseOver" Value="true">
+                                    <Setter TargetName="border" Property="Background" Value="#7F0000" />
+                                    <Setter TargetName="border" Property="BorderBrush" Value="#7F0000" />
+                                </Trigger>
+                                <Trigger Property="IsPressed" Value="true">
+                                    <Setter TargetName="border" Property="Background" Value="#8C0000" />
+                                    <Setter TargetName="border" Property="BorderBrush" Value="#8C0000" />
+                                </Trigger>
+                                <Trigger Property="IsEnabled" Value="false">
+                                    <Setter TargetName="border" Property="Background" Value="{StaticResource Button.Disabled.Background}" />
+                                    <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource Button.Disabled.Border}" />
+                                    <Setter TargetName="contentPresenter" Property="TextElement.Foreground" Value="{StaticResource Button.Disabled.Foreground}" />
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <Style x:Key="Editbutton" TargetType="{x:Type ToggleButton}">
+                <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisual}" />
+                <Setter Property="Background" Value="{StaticResource Button.Static.Background}" />
+                <Setter Property="BorderBrush" Value="{StaticResource Button.Static.Border}" />
+                <Setter Property="Foreground" Value="{DynamicResource {x:Static SystemColors.ControlTextBrushKey}}" />
+                <Setter Property="BorderThickness" Value="1" />
+                <Setter Property="HorizontalContentAlignment" Value="Center" />
+                <Setter Property="VerticalContentAlignment" Value="Center" />
+                <Setter Property="Padding" Value="1" />
+                <Setter Property="Cursor" Value="Hand" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="{x:Type ToggleButton}">
+                            <Border
+                                x:Name="border"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="5,0,0,5"
+                                SnapsToDevicePixels="true">
+                                <ContentPresenter
+                                    x:Name="contentPresenter"
+                                    Margin="{TemplateBinding Padding}"
+                                    HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                    VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                    Focusable="False"
+                                    RecognizesAccessKey="True"
+                                    SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="true">
+                                    <Setter TargetName="border" Property="Background" Value="#564BA0" />
+                                    <Setter TargetName="border" Property="BorderBrush" Value="#564BA0" />
+                                </Trigger>
+                                <Trigger Property="IsPressed" Value="true">
+                                    <Setter TargetName="border" Property="Background" Value="#5D559B" />
+                                    <Setter TargetName="border" Property="BorderBrush" Value="#5D559B" />
+                                </Trigger>
+                                <Trigger Property="IsChecked" Value="true">
+                                    <Setter TargetName="border" Property="Background" Value="#240F53" />
+                                    <Setter TargetName="border" Property="BorderBrush" Value="#240F53" />
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

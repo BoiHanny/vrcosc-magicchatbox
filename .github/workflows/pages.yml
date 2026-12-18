@@ -1,0 +1,36 @@
+# Publishes the website in site/ to GitHub Pages.
+# Runs on every push to master or Pre-Master, or by hand: Actions -> Deploy website -> Run workflow.
+# The site is served at https://magicchatbox.com/ (Settings -> Pages -> Custom domain).
+
+name: Deploy website
+
+on:
+  push:
+    branches: [master, Pre-Master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v4

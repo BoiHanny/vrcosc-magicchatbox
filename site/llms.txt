@@ -1,0 +1,68 @@
+# MagicChatbox
+
+> MagicChatbox is a free Windows app that writes your VRChat chatbox for you and drives your avatar over OSC. It shows your song, lyrics, the time, a status, your heart rate, your stream and more, and runs reactions when things happen. It needs Windows 11 24H2 or newer (x64). Your settings, history and heart data stay on your PC. The guides below are the full documentation, one page per feature.
+
+## Site
+
+- [Home](https://magicchatbox.com/): What MagicChatbox does, with a live demo of the chatbox, heart rate, reactions and live links.
+- [Features](https://magicchatbox.com/features.html): The chatbox timeline and looks, heart rate, reactions, live links, voice and captions, and what it asks before it reads anything.
+- [Integrations](https://magicchatbox.com/integrations.html): All 23 integrations, each with the line it writes, what it reads and what leaves your PC.
+- [Downloads](https://magicchatbox.com/downloads.html): The Windows download with its size, SHA-256 and signature, plus other files and how to check them.
+
+## Start here
+
+- [Getting started](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Getting-Started-Guide): Download MagicChatbox, open it for the first time, turn on OSC in VRChat and see your first line in the chatbox.
+- [Updates and settings](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Updates-and-Settings-Guide): Keep the app up to date, and find the settings for language, the tray, shortcuts, notifications, privacy, backups and resets.
+- [Troubleshooting](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Troubleshooting-Guide): What to check, in order, when nothing shows or something does not work.
+- [FAQ](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/FAQ-Guide): Quick answers to what people ask most.
+- [Accounts and keys](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Accounts-and-Keys-Guide): How to get the API keys and Client IDs the connected services need.
+
+## Your chatbox
+
+- [Chatbox](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Chatbox-Guide): How the line above your head is built on the Composer timeline, and how to send your own messages.
+- [Status and Away](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Status-and-Away-Guide): Your own status lines in rotating sets, and an away message when you stop moving.
+- [Themes and looks](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Themes-and-Looks-Guide): Frames, decorations, effects and nine built-in themes for the chatbox.
+- [Counters](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Counters-Guide): Running totals such as boops, songs or jumps, with goals and milestones.
+- [Scoreboard](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Scoreboard-Guide): Show your counter totals in the chatbox, pinned, rotating or in the spotlight.
+
+## Heart rate, reactions and your avatar
+
+- [Heart rate](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Heart-Rate-Guide): Pulsoid heart rate in the chatbox and on your avatar: six zones, calories, figures, last hour and tracker battery.
+- [Reactions](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Reactions-Guide): Rules with a trigger, optional checks, actions and limits on how often they run.
+- [Live links](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Live-Links-Guide): Keep an avatar parameter or setting following a live value, such as your voice level.
+- [Avatar Link](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Avatar-Link-Guide): Read your avatar, list its parameters and, if you allow it, change them over OSC.
+
+## Music and sound
+
+- [Music and media](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Music-and-Media-Guide): Show the song Windows says is playing, with controls.
+- [Spotify](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Spotify-Guide): Connect your own Spotify app to show playback, with extras Windows does not know.
+- [Lyrics](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Lyrics-Guide): The line being sung, in time with the song, from your .lrc files or LRCLIB.
+- [Soundpad](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Soundpad-Guide): Show the Soundpad clip that is playing and control Soundpad.
+- [Voicemod](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Voicemod-Guide): Pick voices, play soundboard clips and bleep your mic.
+
+## Info and VR
+
+- [Integrations](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Integrations-Guide): Every integration in one place, and how its tile shows state.
+- [Time and weather](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Time-and-Weather-Guide): Your clock and the local forecast in the chatbox.
+- [PC stats and network speed](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/PC-Stats-Guide): CPU, GPU and memory load, temperatures, and upload and download speed.
+- [VR performance and VR gear battery](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/VR-Guide): SteamVR frame timing and the charge of headset, controllers and trackers.
+- [Window activity](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Window-Activity-Guide): Say which app you are using without giving away what is inside it.
+- [VRChat radar](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/VRChat-Radar-Guide): Your world, who arrives and leaves, and your photos, read from VRChat’s own log.
+- [osu!](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Osu-Guide): Your current map and live score while you play osu!.
+
+## Social and streaming
+
+- [Discord](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Discord-Guide): Who is in your voice call, and your VRChat world on your Discord profile.
+- [Twitch](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Twitch-Guide): Stream status in the chatbox, plus announcements and shoutouts to your Twitch chat.
+- [TikTok Live](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/TikTok-Live-Guide): Follower count and, optionally, your live room’s viewers, likes, comments and gifts.
+- [OBS](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/OBS-Guide): Recording and streaming status in the chatbox, and OBS control from reactions.
+
+## Voice
+
+- [Voice](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Voice-and-AI-Guide): Speech to text, live captions, translation, text to speech, a caption window for OBS and a soundboard, on this PC or through a provider you choose.
+
+## Help and source
+
+- [Wiki home](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki): The index of every guide.
+- [GitHub repository](https://github.com/BoiHanny/vrcosc-magicchatbox): Releases, issues and the license.
+- [Discord](https://discord.gg/magicchatbox): Help and chat.

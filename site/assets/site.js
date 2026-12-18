@@ -1,0 +1,314 @@
+/* MagicChatbox site v5. Vanilla. Everything is readable with JS off; JS only switches what is shown. */
+(function () {
+  'use strict';
+  var d = document, root = d.documentElement;
+  var $ = function (s, c) { return (c || d).querySelector(s); };
+  var $$ = function (s, c) { return Array.prototype.slice.call((c || d).querySelectorAll(s)); };
+  var still = root.classList.contains('rm') || root.classList.contains('paused');
+  var live = $('#live');
+  function say(t) { if (live) { live.textContent = ''; setTimeout(function () { live.textContent = t; }, 30); } }
+
+  /* header turns solid after scroll */
+  var hdr = $('.site-header');
+  if (hdr) {
+    var onScroll = function () { hdr.classList.toggle('scrolled', window.scrollY > 8); };
+    onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
+    var menu = $('.menu', hdr);
+    if (menu) menu.addEventListener('toggle', function () { hdr.classList.toggle('open', menu.open); });
+  }
+
+  /* pause motion: hidden when the system already asks for reduced motion */
+  if (root.classList.contains('rm')) { $$('[data-pause-all]').forEach(function (b) { b.style.display = 'none'; }); }
+  $$('[data-pause-all]').forEach(function (b) {
+    var on = root.classList.contains('paused');
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    b.addEventListener('click', function () {
+      var p = root.classList.toggle('paused');
+      try { localStorage.setItem('mcb-pause', p ? '1' : '0'); } catch (e) { }
+      b.setAttribute('aria-pressed', p ? 'true' : 'false');
+      b.querySelector('.lbl').textContent = p ? 'Resume motion' : 'Pause motion';
+      $$('video[data-loop]').forEach(function (v) { if (p) v.pause(); else if (v.getAttribute('data-vis') === '1') v.play().catch(function () { }); });
+    });
+    if (on) b.querySelector('.lbl').textContent = 'Resume motion';
+  });
+
+  /* generic switcher: [data-group] > .sw buttons[data-t] + [data-p=value] panels */
+  $$('[data-group]').forEach(function (g) {
+    var btns = $$('.sw button[data-t]', g), panels = $$('[data-p]', g).filter(function (p) { return p.closest('[data-group]') === g; });
+    if (!btns.length) return;
+    function show(t, announce) {
+      btns.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-t') === t ? 'true' : 'false'); });
+      panels.forEach(function (p) { p.hidden = p.getAttribute('data-p') !== t; });
+      if (announce) { var b = btns.filter(function (x) { return x.getAttribute('data-t') === t; })[0]; say('Showing ' + b.textContent.trim()); }
+    }
+    btns.forEach(function (b) { b.addEventListener('click', function () { show(b.getAttribute('data-t'), true); }); });
+    var first = btns.filter(function (b) { return b.getAttribute('aria-pressed') === 'true'; })[0] || btns[0];
+    show(first.getAttribute('data-t'), false);
+  });
+
+  /* hash-addressed sections: features tabs and the integrations spotlight */
+  var ALIAS = { counters: 'reactions', away: 'chatbox', look: 'chatbox' };
+  function hashSections(sel, links, markCurrent, def) {
+    var secs = $$(sel); if (!secs.length) return;
+    var ids = secs.map(function (s) { return s.id; });
+    function show(id, announce, scroll) {
+      var want = id; if (ids.indexOf(id) < 0 && ALIAS[id] && ids.indexOf(ALIAS[id]) >= 0) id = ALIAS[id];
+      if (ids.indexOf(id) < 0) id = def || ids[0];
+      secs.forEach(function (s) { s.hidden = s.id !== id; });
+      $$(links).forEach(function (a) { var on = a.getAttribute('href') === '#' + id; if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+      if (announce) { var t = $('[data-name]', $('#' + id)); say('Showing ' + (t ? t.getAttribute('data-name') : id)); }
+      var rl = links === '.rail a' ? $('.rail') : null, cur = rl && $(links + '[aria-current]');
+      if (rl && cur) { var r = rl.getBoundingClientRect(), c = cur.getBoundingClientRect();
+        if (c.bottom > r.bottom - 36) rl.scrollTop += c.bottom - r.bottom + 44; else if (c.top < r.top) rl.scrollTop -= r.top - c.top + 8;
+        if (c.right > r.right - 24) rl.scrollLeft += c.right - r.right + 32; else if (c.left < r.left) rl.scrollLeft -= r.left - c.left + 8; }
+      if (want !== id && d.getElementById(want)) { var el = d.getElementById(want); var dt = el.closest && el.closest('details'); if (dt) dt.open = true; setTimeout(function () { el.scrollIntoView(); }, 0); }
+      else if (scroll) {
+        var sw = $('.spot-wrap'), ph = $('.page-head');
+        if (sw) { if (sw.getBoundingClientRect().top < 0) window.scrollTo({ top: sw.getBoundingClientRect().top + window.scrollY - 70 }); }
+        else if (ph) { var y = ph.getBoundingClientRect().bottom + window.scrollY - 56; if (window.scrollY > y) window.scrollTo({ top: y }); }
+      }
+    }
+    $$(links).forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        var id = a.getAttribute('href').slice(1); e.preventDefault();
+        history.replaceState(null, '', '#' + id); show(id, true, true);
+      });
+    });
+    window.addEventListener('hashchange', function () { show(location.hash.slice(1), true, true); });
+    show(location.hash.slice(1), false, false);
+  }
+  hashSections('.ftab:not([data-keep])', '.jump a', true);
+  hashSections('.spot-sec', '.rail a', true, 'heart-rate');
+
+  /* heart-rate zones (defaults of the app: max 187, starts at 50/60/70/80/90 %) */
+  var STARTS = [94, 112, 131, 150, 168], LO = 62, HI = 197, MAX = 187;
+  var ZN = ['Resting', 'Warm-up', 'Easy', 'Cardio', 'Hard', 'Peak'];
+  function zoneOf(b) { var z = 0; for (var i = 0; i < STARTS.length; i++) if (b >= STARTS[i]) z = i + 1; return z; }
+  function heart(g, bpm, trend, instant) {
+    var z = zoneOf(bpm), pct = Math.round(bpm / MAX * 100);
+    var n = $('[data-bpm]', g);
+    if (n) {
+      var from = +n.firstChild.nodeValue || bpm;
+      if (root.classList.contains('rm') || root.classList.contains('paused') || !window.requestAnimationFrame || instant || from === bpm) n.firstChild.nodeValue = String(bpm);
+      else { var t0 = null, run = function (t) { if (t0 === null) t0 = t; var k = Math.min(1, (t - t0) / 300); n.firstChild.nodeValue = String(Math.round(from + (bpm - from) * k)); if (k < 1) requestAnimationFrame(run); }; requestAnimationFrame(run); }
+    }
+    var zw = $('[data-zone]', g); if (zw) { zw.textContent = ZN[z]; zw.style.color = 'var(--z' + z + ')'; }
+    var pc = $('[data-pct]', g); if (pc) pc.textContent = pct + '% of your max';
+    var nd = $('.zneedle', g); if (nd) nd.style.left = ((bpm - LO) / (HI - LO) * 100) + '%';
+    var set = function (k, v) { var e = $('[data-v="' + k + '"]', g); if (e) e.textContent = v; };
+    set('HR', bpm); set('HRPercent', (bpm / 255).toFixed(2)); set('FullHRPercent', (bpm / 255 * 2 - 1).toFixed(2));
+    set('Hot', z >= 5 ? 'true' : 'false'); set('Sleepy', 'false');
+    set('TrendUp', trend === 'up' ? 'true' : 'false'); set('TrendDown', trend === 'down' ? 'true' : 'false');
+    set('Max', Math.max(178, bpm));
+    $$('.hb', g).forEach(function (h) { h.style.animationDuration = (60 / bpm) + 's'; });
+    var tiles = $$('[data-tile]', g); tiles.forEach(function (t) { t.hidden = t.getAttribute('data-tile') !== String(bpm); });
+    return z;
+  }
+  $$('[data-heart]').forEach(function (g) {
+    var btns = $$('.sw button[data-b]', g);
+    function pick(b, ann) {
+      btns.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      heart(g, +b.getAttribute('data-b'), b.getAttribute('data-trend'));
+      root.style.setProperty('--beat', (60 / +b.getAttribute('data-b')) + 's');
+      if (ann) say('Showing ' + b.textContent.trim());
+    }
+    btns.forEach(function (b) { b.addEventListener('click', function () { pick(b, true); }); });
+    var cur = btns.filter(function (x) { return x.getAttribute('aria-pressed') === 'true'; })[0] || btns[1];
+    pick(cur, false);
+  });
+
+  /* live link curve */
+  $$('[data-curve]').forEach(function (g) {
+    var scope = g.closest('[data-curvegroup]') || d;
+    var path = $('path.ln', g), dot = $('circle.now', g), g2 = $('.guide', g), out = $('[data-out]', scope);
+    var W = 300, H = 170, X0 = 40, Y0 = 20, shape = 'linear', x = 0.675;
+    var F = {
+      linear: function (t) { return t; },
+      slow: function (t) { return t * t; },
+      fast: function (t) { return 1 - (1 - t) * (1 - t); },
+      s: function (t) { return t * t * (3 - 2 * t); }
+    };
+    function P(t, v) { return [X0 + t * W, Y0 + H - v * H]; }
+    function draw() {
+      var pts = [], i; for (i = 0; i <= 28; i++) { var t = i / 28, p = P(t, F[shape](t)); pts.push((i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)); }
+      path.setAttribute('d', pts.join(''));
+      var v = F[shape](x), p2 = P(x, v);
+      dot.setAttribute('cx', p2[0]); dot.setAttribute('cy', p2[1]);
+      g2.setAttribute('x1', p2[0]); g2.setAttribute('x2', p2[0]); g2.setAttribute('y1', Y0 + H); g2.setAttribute('y2', p2[1]);
+      if (out) out.textContent = v.toFixed(3);
+      var lk = $('[data-llink]', scope);
+      if (lk) {
+        $('.mv', lk).style.left = (x * 100) + '%'; $('[data-lv]', lk).textContent = v.toFixed(2);
+        var lo = parseFloat($('[data-tlo]', g).textContent), hi = parseFloat($('[data-thi]', g).textContent), li = $('[data-lin]', lk);
+        li.textContent = isNaN(lo) || isNaN(hi) ? (x < .34 ? $('[data-tlo]', g).textContent : x > .66 ? $('[data-thi]', g).textContent : 'in between') : String(Math.round(lo + x * (hi - lo)));
+      }
+    }
+    $$('[data-shape] button', scope).forEach(function (b) {
+      b.addEventListener('click', function () {
+        shape = b.getAttribute('data-s');
+        $$('[data-shape] button', scope).forEach(function (x2) { x2.setAttribute('aria-pressed', x2 === b ? 'true' : 'false'); });
+        draw(); say('Showing ' + b.textContent.trim());
+      });
+    });
+    scope.addEventListener('mcb-recipe', function (e) {
+      var r = e.detail;
+      $('[data-tlo]', g).textContent = r.lo; $('[data-thi]', g).textContent = r.hi;
+      $('[data-in]', scope).textContent = r.watch; $('[data-outname]', scope).textContent = r.set; x = r.x;
+      var lw = $('[data-lw]', scope), ls = $('[data-ls]', scope); if (lw) lw.textContent = r.watch; if (ls) ls.textContent = r.set; draw();
+    });
+    draw();
+    /* the dot drifts along the curve like a live heart rate, only while visible and when motion is allowed */
+    if (!still && 'IntersectionObserver' in window) {
+      var tm = null, t0 = 0;
+      var tick = function () { t0 += 0.07; x = Math.min(0.97, Math.max(0.03, base + 0.3 * Math.sin(t0) + 0.06 * Math.sin(t0 * 2.7))); draw(); };
+      var base = 0.5;
+      scope.addEventListener('mcb-recipe', function (e) { base = e.detail.x; });
+      new IntersectionObserver(function (es) {
+        es.forEach(function (en) { if (en.isIntersecting && !tm) tm = setInterval(tick, 110); else if (!en.isIntersecting && tm) { clearInterval(tm); tm = null; } });
+      }).observe(g);
+    }
+  });
+  $$('[data-recipe]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var scope = b.closest('[data-curvegroup]'); if (!scope) return;
+      $$('[data-recipe]', scope).forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      scope.dispatchEvent(new CustomEvent('mcb-recipe', { detail: { lo: b.getAttribute('data-lo'), hi: b.getAttribute('data-hi'), watch: b.getAttribute('data-watch'), set: b.getAttribute('data-set'), x: parseFloat(b.getAttribute('data-x')) } }));
+      say('Showing ' + b.textContent.trim());
+    });
+  });
+
+  /* hero: four moments; each one lights its sources and types its lines into the chatbox */
+  var mx = $('[data-mx]');
+  if (mx) {
+    var M = [
+      [['time', '05:42 PM'], ['status', 'Come say hi, I don\u2019t bite'], ['music', '\u266a Neon Afterglow - The Synthetic Hearts']],
+      [['heart', '\u2665 152 bpm Cardio \u00b7 212 kcal'], ['music', '\u266a Run It Back - Night Lanes'], ['time', '06:10 PM']],
+      [['stream', '\u25cf Live on Twitch \u00b7 38 watching'], ['game', 'osu! \u00b7 98.4% \u00b7 412x combo'], ['pc', 'CPU 31% \u00b7 GPU 64%']],
+      [['status', 'AFK, grabbing water'], ['time', 'Away for 4 min'], ['weather', '\u2601 7\u00b0C, light rain']]
+    ];
+    var box = $('[data-mxlines]', mx), bub = $('[data-mxbub]', mx), tabs = $$('.mxtabs button', mx), cur = 0, timer = null, typ = null, auto = !still;
+    var label = function () { var u = $('[data-user]'); var parts = (u && !u.hidden ? [u.textContent] : []).concat(M[cur].map(function (x) { return x[1]; })); bub.setAttribute('aria-label', 'Example chatbox: ' + parts.join(', ')); };
+    var show = function (i, animate) {
+      cur = i; if (typ) cancelAnimationFrame(typ);
+      tabs.forEach(function (t, j) { t.setAttribute('aria-pressed', String(j === i)); });
+      $$('.mxsrc li', mx).forEach(function (li) { li.classList.toggle('on', M[i].some(function (x) { return x[0] === li.getAttribute('data-src'); })); });
+      box.innerHTML = ''; var spans = M[i].map(function (x) { var s = d.createElement('span'); s.className = 'ln'; s.setAttribute('data-k', x[0]); box.appendChild(s); return s; });
+      label();
+      if (!animate) { spans.forEach(function (s, j) { s.textContent = M[i][j][1]; }); return; }
+      mx.classList.remove('pulse'); void mx.offsetWidth; mx.classList.add('pulse');
+      var texts = M[i].map(function (x) { return x[1]; }), total = texts.join('').length, t0 = null;
+      var step = function (t) { if (t0 === null) t0 = t; var n = Math.floor(Math.min(1, (t - t0) / 900) * total), used = 0;
+        spans.forEach(function (s, j) { s.textContent = texts[j].slice(0, Math.max(0, n - used)); used += texts[j].length; });
+        if (n < total) typ = requestAnimationFrame(step); };
+      typ = requestAnimationFrame(step);
+    };
+    var loop = function () { clearTimeout(timer); if (auto) timer = setTimeout(function () { show((cur + 1) % M.length, true); loop(); }, 4200); };
+    tabs.forEach(function (t, j) { t.addEventListener('click', function () { auto = false; clearTimeout(timer); show(j, !still); say(t.textContent + ': ' + M[j].map(function (x) { return x[1]; }).join(', ')); }); });
+    mx.addEventListener('mcb-user', label);
+    if (auto && 'IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) loop(); else clearTimeout(timer); }); }).observe(mx);
+    }
+  }
+
+
+  /* heart: go for a run drives bpm, zone, bar, kcal and the avatar values */
+  $$('[data-heart]').forEach(function (g) {
+    var rb = $('[data-run]', g); if (!rb) return;
+    var lbl = $('.lbl', rb), kc = $('[data-kcal]', g), kw = $('[data-kcalw]', g), raf = null, lastZ = -1;
+    function stop() { if (raf) cancelAnimationFrame(raf); raf = null; rb.setAttribute('aria-pressed', 'false'); lbl.textContent = 'Go for a run'; }
+    function frame(bpm, kcal) {
+      var z = heart(g, bpm, 'up', true); kc.textContent = String(Math.round(kcal)); if (kw) kw.hidden = false;
+      root.style.setProperty('--beat', (60 / bpm) + 's');
+      if (z !== lastZ) { lastZ = z; say('Zone: ' + ZN[z]); }
+      $$('.sw button[data-b]', g).forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
+    }
+    $$('.sw button[data-b]', g).forEach(function (x) { x.addEventListener('click', function () { if (raf) stop(); if (kw) kw.hidden = true; }); });
+    rb.addEventListener('click', function () {
+      if (raf) { stop(); return; }
+      if (still) { frame(172, 84); return; }
+      rb.setAttribute('aria-pressed', 'true'); lbl.textContent = 'Stop'; lastZ = -1;
+      var T = 7000, t0 = null, tl = 0, kcal = 0, bpm = 72;
+      frame(72, 0);
+      var step = function (t) {
+        if (t0 === null) { t0 = t; tl = t; }
+        var k = Math.min(1, (t - t0) / T); bpm = Math.round(72 + 100 * k * k * (3 - 2 * k));
+        kcal += Math.max(0, bpm - 60) * 0.14 * (t - tl) / 1000; tl = t;
+        frame(bpm, kcal);
+        if (k < 1) raf = requestAnimationFrame(step); else stop();
+      };
+      raf = requestAnimationFrame(step);
+    });
+  });
+
+  /* hero try-it: your line joins the bubble; the closing bubble echoes it */
+  var tf = $('[data-try]');
+  if (tf) {
+    var inp = $('input', tf), cnt = $('[data-tcount]', tf), ub = $('[data-user]'), hb = $('[data-hbub]'), cb = $('[data-cbub]'), echo = $('[data-echo]');
+    var restTxt = echo ? echo.textContent : '', hbLabel = hb ? hb.getAttribute('aria-label') : '', cbLabel = cb ? cb.getAttribute('aria-label') : '';
+    var apply = function () {
+      var ch = Array.prototype.slice.call(inp.value), t;
+      if (ch.length > 144) { ch = ch.slice(0, 144); inp.value = ch.join(''); }
+      t = inp.value.replace(/\s+/g, ' ').trim();
+      cnt.textContent = ch.length + '/144'; cnt.classList.toggle('full', ch.length >= 130);
+      if (ub) { ub.textContent = t; ub.hidden = !t; if (mx) mx.dispatchEvent(new CustomEvent('mcb-user')); }
+      if (echo) echo.textContent = t || restTxt;
+      if (cb) cb.setAttribute('aria-label', t ? 'Example chatbox: ' + t + ', heart 124 bpm Easy, song Neon Afterglow - The Synthetic Hearts' : cbLabel);
+      try { sessionStorage.setItem('mcb-try', inp.value); } catch (e) { }
+    };
+    tf.addEventListener('submit', function (e) { e.preventDefault(); });
+    inp.addEventListener('input', apply);
+    try { var sv = sessionStorage.getItem('mcb-try'); if (sv) { inp.value = sv; apply(); } } catch (e) { }
+  }
+
+  /* reactions sentence builder: every slot cycles real triggers, conditions and actions */
+  $$('[data-build]').forEach(function (b) {
+    var L = {
+      when: ['my heart rate enters Cardio', 'a hotkey is pressed', 'somebody boops me', 'a raid arrives', 'the app starts'],
+      cond: ['Live is on', 'I’m in VR', 'my heart rate is more than 120', 'nothing else'],
+      a1: ['say a line', 'flip Blush', 'set a parameter', 'add to a counter'],
+      a2: ['play a sound', 'post a Twitch announcement', 'switch an OBS scene', 'lower one app’s volume'],
+      rate: ['every 10 s', 'every 30 s', '5 times a minute', 'once per instance']
+    };
+    var NAME = { when: 'When', cond: 'Only if', a1: 'Then', a2: 'And then', rate: 'At most' }, idx = { when: 0, cond: 0, a1: 0, a2: 0, rate: 1 };
+    var slots = $$('[data-slot]', b);
+    function paint(s, flip) {
+      var k = s.getAttribute('data-slot'), v = L[k][idx[k]];
+      s.textContent = v; s.setAttribute('aria-label', NAME[k] + ': ' + v + '. Press to change.');
+      if (flip) { s.classList.remove('flip'); void s.offsetWidth; s.classList.add('flip'); }
+      sum();
+    }
+    function sum() {
+      var rs = $('[data-rsum]'); if (!rs) return;
+      var t = { when: L.when[idx.when], cond: idx.cond === 3 ? 'Nothing extra' : L.cond[idx.cond], act: L.a1[idx.a1] + ' and ' + L.a2[idx.a2], rate: 'at most ' + L.rate[idx.rate] };
+      Object.keys(t).forEach(function (k) { var e = $('[data-r="' + k + '"]', rs); if (e) e.textContent = t[k]; });
+    }
+    slots.forEach(function (s) {
+      paint(s, false);
+      s.addEventListener('click', function () { var k = s.getAttribute('data-slot'); idx[k] = (idx[k] + 1) % L[k].length; paint(s, !still); say(NAME[k] + ': ' + L[k][idx[k]]); });
+    });
+  });
+
+  /* step progress: dots fill as each step is read */
+  $$('[data-steps]').forEach(function (ol) {
+    var items = $$(':scope > li', ol), n = items.length; if (!n) return;
+    var p = d.createElement('div'), dots = [], lab = d.createElement('span'), seen = 0;
+    p.className = 'prog'; p.setAttribute('aria-hidden', 'true');
+    items.forEach(function () { var i = d.createElement('i'); dots.push(i); p.appendChild(i); });
+    p.appendChild(lab); ol.parentNode.insertBefore(p, ol);
+    function paint() { dots.forEach(function (x, i) { x.classList.toggle('on', i < seen); }); lab.textContent = seen >= n ? 'All ' + n + ' steps' : 'Step ' + Math.max(1, seen) + ' of ' + n; }
+    if (still || !('IntersectionObserver' in window)) { seen = n; paint(); return; }
+    paint();
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { var i = items.indexOf(e.target); if (i + 1 > seen) { seen = i + 1; paint(); } io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -30% 0px' });
+    items.forEach(function (it) { io.observe(it); });
+  });
+
+  /* looped media only plays when visible, and never under reduced motion */
+  $$('video[data-loop]').forEach(function (v) {
+    if (still) { v.removeAttribute('autoplay'); v.pause(); return; }
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) { es.forEach(function (e) { v.setAttribute('data-vis', e.isIntersecting ? '1' : '0'); if (e.isIntersecting && !root.classList.contains('paused')) v.play().catch(function () { }); else v.pause(); }); }).observe(v);
+    }
+  });
+})();
