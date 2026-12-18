@@ -1105,3 +1105,28 @@ p.cta{max-width:none}
 @media(max-width:25rem){.hdr .brand span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
 .stage img.cut{background:var(--panel)}
 .fold ol[data-steps]{max-width:none}
+
+/* adults page */
+.prose{max-width:46rem}
+.prose p,.prose ul,.prose ol{margin:0 0 1rem}
+.prose ul,.prose ol{padding-left:1.3rem}
+.prose li{margin:.45rem 0}
+.prose h3{margin:1.8rem 0 .5rem;font:650 1.2rem var(--disp);font-stretch:100%;color:var(--text)}
+.sec-head+.prose,.prose+.reach,.prose+.inst,.reach+.prose,.inst+.prose{margin-top:0}
+.sec-head+.reach,.prose+.reach{margin-top:1.6rem}
+.inst{display:grid;gap:1rem;grid-template-columns:repeat(2,minmax(0,1fr));margin:0 0 1.4rem}
+.inst>div{padding:1.2rem 1.4rem;background:var(--raised);border:1px solid var(--line);border-radius:18px}
+.inst dt{margin:0 0 .4rem;font:600 .8rem var(--ui);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.inst dd{margin:0}
+.meta-line{margin:1rem 0 0;color:var(--muted);font-size:.95rem}
+.reach h3 .tag{margin-left:.5rem}
+@media(max-width:48rem){.inst{grid-template-columns:1fr}}
+.gate{display:none;position:fixed;inset:0;z-index:1000;place-items:center;padding:1rem;background:rgb(8 8 10/.985);overflow:auto}
+html.gated .gate{display:grid}
+html.gated{overflow:hidden}
+.gate-card{width:min(32rem,100%);padding:clamp(1.4rem,4vw,2.2rem);background:var(--panel);border:1px solid var(--edge);border-radius:18px;box-shadow:0 24px 48px -12px rgb(0 0 0/.6)}
+.gate-card h2{margin:0 0 .8rem;font-size:clamp(1.5rem,1.2rem + 1vw,2rem)}
+.gate-card p{margin:0 0 1.2rem}
+.gate-btns{display:flex;flex-wrap:wrap;gap:.7rem}
+.gate-card .gate-fine{margin:1.2rem 0 0;color:var(--muted);font-size:.9rem}
+#top-h:focus{outline:none}
