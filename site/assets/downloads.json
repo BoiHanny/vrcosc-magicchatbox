@@ -1,5 +1,5 @@
 {
-  "_note": "Machine-readable copy of the downloads page. Sizes in bytes, hashes are SHA-256 as reported by GitHub for each asset.",
+  "_note": "A static snapshot of the downloads page (it may lag behind the newest release). The pages themselves refresh from the GitHub releases API in the browser. Sizes in bytes, hashes are SHA-256 as reported by GitHub for each asset. For the latest files use releasesIndex.",
   "repo": "BoiHanny/vrcosc-magicchatbox",
   "releasesIndex": "https://github.com/BoiHanny/vrcosc-magicchatbox/releases",
   "downloads": [

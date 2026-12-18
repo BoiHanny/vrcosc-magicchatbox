@@ -8,6 +8,7 @@
 - [Features](https://magicchatbox.com/features.html): The chatbox timeline and looks, heart rate, reactions, live links, voice and captions, and what it asks before it reads anything.
 - [Integrations](https://magicchatbox.com/integrations.html): All 23 integrations, each with the line it writes, what it reads and what leaves your PC.
 - [Downloads](https://magicchatbox.com/downloads.html): The Windows download with its size, SHA-256 and signature, plus other files and how to check them.
+- [Trust and security](https://magicchatbox.com/trust.html): Why MagicChatbox 1.1 is closed-source, how it is built and kept current, how the signed releases (publisher MagicChatbox) are checked, and what is planned next.
 
 ## Start here
 

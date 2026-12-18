@@ -754,3 +754,34 @@ details.fold>summary{font-size:1.05rem}
 .site-footer .fguides b{color:var(--text)}
 .site-footer .fguides{margin:.4rem 0 1.2rem}
 .home .site-footer .fguides{margin:.2rem 0 .8rem}
+
+/* trust page and home teaser */
+.tr-jump{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.6rem 0 0;padding:0;list-style:none}
+.tr-jump a{display:inline-flex;align-items:center;min-height:44px;padding:0 1rem;border-radius:999px;border:1px solid var(--line-strong);color:var(--body);font:600 .95rem var(--ui);text-decoration:none}
+.tr-jump a:hover{background:var(--raised);color:var(--text)}
+.tr-sec .tr-short{color:var(--text);font-size:1.12rem;line-height:1.5}
+.tr-panel p:last-child,.tr-panel .caps:last-child{margin-bottom:0}
+.tr-panel .caps.tr-one,.tr-caps{columns:1;margin:.4rem 0 1.1rem}
+.tr-caps{margin:0}
+.tr-caps li{padding-block:.55rem .55rem 1.05rem;font-size:1rem}
+.tr-caps li::before{top:1.15em}
+.tr-h{font:650 clamp(1.3rem,1.1rem + .8vw,1.7rem) var(--disp);margin:clamp(2rem,4vw,3rem) 0 0}
+.tr-steps{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:1.4rem}
+@media(max-width:62rem){.tr-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:40rem){.tr-steps{grid-template-columns:minmax(0,1fr)}}
+.tr-now{margin:1.6rem 0 1.2rem;padding:clamp(1rem,2vw,1.4rem);background:var(--raised);border:1px solid var(--line);border-radius:14px}
+.tr-now-h{margin:0;font:600 .78rem/1.2 var(--ui);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.tr-now .facts{margin-top:.8rem}
+.tr-now .fine{margin:.9rem 0 0;max-width:none}
+.tr-warn{padding:.9rem 1.1rem;border-left:3px solid var(--blush);background:var(--raised);border-radius:0 10px 10px 0}
+.tr-faq{max-width:52rem}
+.tr-faq details:last-child{border-bottom:1px solid var(--line)}
+.tr-links{display:flex;flex-wrap:wrap;gap:.7rem;margin:2.2rem 0 0;padding:0;list-style:none}
+.tr-sec h2 .tag{margin-left:.4rem}
+.tr-sec .eyebrow .tag{margin-left:.6rem;letter-spacing:0;text-transform:none;color:var(--body)}
+.nav a{white-space:nowrap}
+@media(max-width:66rem){.nav a{padding:0 .55rem}.nav a.btn{padding:0 .9rem}.nav .ibtn{width:40px}}
+.tr-steps em.k{font-style:normal;font-weight:600;color:var(--text)}
+
+.ca-badge{display:inline-flex;align-items:center;min-height:34px;padding:0 .9rem;border-radius:999px;border:1px solid var(--line-strong);background:var(--raised);color:var(--text);font:600 .92rem var(--ui);text-decoration:none}
+.ca-badge:hover{background:var(--edge)}
