@@ -52,7 +52,6 @@ Pick what you use and turn it on. Each integration says what it writes, what it 
 <td align="center"><a href="https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Music-and-Media-Guide"><img src="docs/images/readme/icons/media-link.png" width="42" height="42" alt=""><br><sub><b>Media link</b></sub></a></td>
 <td align="center"><a href="https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Discord-Guide"><img src="docs/images/readme/icons/discord.png" width="42" height="42" alt=""><br><sub><b>Discord</b></sub></a></td>
 <td align="center"><a href="https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Twitch-Guide"><img src="docs/images/readme/icons/twitch.png" width="42" height="42" alt=""><br><sub><b>Twitch</b></sub></a></td>
-<td align="center"><a href="https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/TikTok-Live-Guide"><img src="docs/images/readme/icons/tiktok.png" width="42" height="42" alt=""><br><sub><b>TikTok Live</b></sub></a></td>
 </tr>
 <tr>
 <td align="center"><a href="https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/OBS-Guide"><img src="docs/images/readme/icons/obs.png" width="42" height="42" alt=""><br><sub><b>OBS</b></sub></a></td>
