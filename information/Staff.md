@@ -5,8 +5,7 @@
 ```mermaid
 graph TB;
     A["**FOUNDER**<br>BoiHanny"]:::black --> B["**CHIEF ADMINISTRATOR**<br>Lyrikidionisos"]:::darkred4;
-    B --> C1["**ADMINISTRATOR**<br>ItsByMe"]:::brightred;
-    C1 --> G["**STAFF OF MCB**"]:::staff;
+    B --> G["**STAFF OF MCB**"]:::staff;
     G --> D["**DEVELOPER**"]:::developer;
     G --> E["**MODERATION**"]:::moderation;
     D --> D1["**ʜᴇᴀᴅ ᴏғ ᴅᴇᴠᴇʟᴏᴘᴍᴇɴᴛ**<br>Franxx"]:::developerText;
@@ -65,7 +64,6 @@ graph TB;
     classDef developerText color:#00bcd4,font-weight:bold;
     classDef moderationText color:#388e3c,font-weight:bold;
     classDef staff fill:#808080,stroke:#505050,stroke-width:2px,color:#000000,font-weight:bold;
-    classDef brightred fill:#b13838,stroke:#990000,stroke-width:2px,color:#ffffff,font-weight:bold;
 ```
 
 _We are planning to fill the capacity this year!_
@@ -79,6 +77,3 @@ _We are planning to fill the capacity this year!_
 ### ◥◣ 𝗔𝗗𝗠𝗜𝗡𝗜𝗦𝗧𝗥𝗔𝗧𝗢𝗥 • Lyrikidionisos 𝑎𝑘𝑎. 𝐸𝑡ℎ𝑎𝑛
 
   - I have two years of specialized experience in legal matters and five years of experience as an administrator, with a focus on Java, Lua, Python, and server management across multiple networks. In addition, I hold a degree in Business Development and have three years of professional experience in this field. I am certified at C1 level in International Business English and bring advanced expertise in cybersecurity, cloud computing, network architecture, as well as strong skills in personnel management.
- 
-### ◥◣ 𝗔𝗗𝗠𝗜𝗡𝗜𝗦𝗧𝗥𝗔𝗧𝗢𝗥 • ItsByMe 
-  - Hi, for the past three years, I’ve been working on the technical side of things, helping to bring this amazing program to life. You’ll often find me online in public lobbies, where I love interacting with the community. I’m fluent in English and have extensive experience with Unity, Blender, and C#.
