@@ -165,6 +165,12 @@ Get-FileHash .\MagicChatbox-1.1.0-preview.4-win-x64.exe -Algorithm SHA256
 
 </details>
 
+Every new release is signed with our own code signing certificate, and we had to prove who we are to get it. The signing key lives on a hardware key, not on a file on a server. We are accountable: the company that issued the certificate sets rules we have to follow, and if we break them or ship something that does not belong in the app, it can revoke the certificate and Windows can then stop trusting those versions. [Why and how to check it](https://magicchatbox.com/trust.html)
+
+### Signed through SSL.com
+
+Our code signing certificate is issued by [SSL.com](https://www.ssl.com/products/software-integrity/code-signing/), a certificate authority ("Code signing by SSL.com"). They do not review or endorse MagicChatbox; they vouch only that the publisher name was checked. We agreed to: prove who we are (identity verified), keep the signing key on hardware (as the [Code Signing Baseline Requirements](https://cabforum.org/working-groups/code-signing/requirements/) demand), sign no malware and nothing that is misused, report a key compromise, cooperate with SSL.com, and accept revocation if we break the rules. Read the rules: [Certificate Policy and Certification Practice Statement](https://legal.ssl.com/documents/SSLcom-CP-CPS.pdf) (code signing and revocation sections), the [subscriber agreement](https://legal.ssl.com/documents/SSLcom-Subscriber-Agreement.pdf), the [SSL.com repository](https://www.ssl.com/repository/) and how to [report a problem certificate](https://www.ssl.com/revoke/).
+
 Windows may show **Windows protected your PC**. Use **More info → Run anyway** only after you confirm the valid signature and matching checksum. If Smart App Control blocks the EXE and **Run anyway** is unavailable, ask for help. [MagicChatbox Discord](https://discord.gg/magicchatbox)
 
 ## Updates
@@ -182,6 +188,20 @@ Settings, backups, and logs live in `%APPDATA%\MagicChatbox` by default. Windows
 ## Support
 
 Include your MagicChatbox and Windows versions, the steps you took, and what went wrong. Use **Help → Create support report** to select diagnostics, then **Open report in browser** to review them before sharing. For reports with personal data, use a private Discord ticket. [Discord](https://discord.gg/magicchatbox) · [GitHub Issues](https://github.com/BoiHanny/vrcosc-magicchatbox/issues/new/choose) · [Support guide](Support.md) · [Security reporting](.github/SECURITY.md)
+
+## Why closed source
+
+These days anyone can copy an app, rename it and hand it out. In VRChat a chatbox is seen by everyone in the room, so a copy built to spam it, or a fork that drifts off on its own, lands in front of people who never chose it. MagicChatbox 1.1 is closed source so the one with our name on it is really ours. Other projects have closed their code for similar reasons, and not everyone agrees it is the right call. We chose it for the copies and the spam.
+
+The real question is whether we put in the effort to build software you can trust. We are accountable for what we roll out. We write the code ourselves and avoid third-party packages where we can (the ones we use are listed in the [third-party notices](THIRD-PARTY-NOTICES.md)). We stay on the latest .NET and keep Avalonia and every package we use up to date with security fixes. The Terms of Service say what the app reads, sends and keeps. The licence does not allow taking the 1.1 program apart. [More on the trust page](https://magicchatbox.com/trust.html)
+
+### Want to build on where we started?
+
+The old 0.9.x code (not the 1.1 preview) is still readable in the [archive folder](archive/0.9.x) of this repository, frozen at 0.9.226 and no longer maintained. It stays under its own [licence of 22 March 2025](archive/0.9.x/License.md), which lets you read, run, change and build on it, for example for your own experiments, with conditions: keep the old licence and its Terms with it, say it is based on MagicChatbox and link back, and leave the protected parts the licence names as they are. Read it before you start. It gives you nothing in the 1.1 program.
+
+## What's next
+
+Plans, not promises: we want to build an SDK so people can make their own MagicChatbox plugins that hook into the core (reactions, live links, automations and fast OSC output to VRChat avatars), and we might make the implementations of our integrations public. We are also building more products for the VRChat space.
 
 ## License and terms
 
