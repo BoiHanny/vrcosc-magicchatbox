@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<defs>
+<linearGradient id="face" x1=".1" y1=".94" x2=".88" y2=".06"><stop offset="0" stop-color="#180B35"/><stop offset=".49" stop-color="#1D1D63"/><stop offset=".76" stop-color="#2D347E"/><stop offset="1" stop-color="#5131A5"/></linearGradient>
+<linearGradient id="rim" x1=".05" y1=".95" x2=".92" y2=".06"><stop offset="0" stop-color="#9D39FF"/><stop offset=".45" stop-color="#495CFF"/><stop offset=".78" stop-color="#18DBFF"/><stop offset="1" stop-color="#A5F8FF"/></linearGradient>
+<linearGradient id="gloss" x1=".48" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#89E8FF" stop-opacity=".82"/><stop offset=".53" stop-color="#DCE9FA" stop-opacity=".82"/><stop offset="1" stop-color="#89E8FF" stop-opacity="0"/></linearGradient>
+<linearGradient id="motion" x1=".04" y1=".53" x2=".97" y2=".47"><stop offset="0" stop-color="#AA52FF"/><stop offset=".39" stop-color="#D756FF"/><stop offset="1" stop-color="#FF63C1"/></linearGradient>
+</defs>
+<path d="M 5.5 15 L 3 19 V 29 L 5.5 33 M 42.5 15 L 45 19 V 29 L 42.5 33" fill="none" stroke="#0A092D" stroke-width="4.25" stroke-linecap="round"/>
+<path d="M 5.5 15 L 3 19 V 29 L 5.5 33 M 42.5 15 L 45 19 V 29 L 42.5 33" fill="none" stroke="url(#motion)" stroke-width="2.25" stroke-linecap="round"/>
+<path d="M 15 9 L 17 4 H 31 L 33 9 Z M 16 39 H 32 L 30 44 H 18 Z M 40 18 H 44 V 30 H 40 Z M 8 18 H 4 V 29 H 8 Z" fill="#180D43" stroke="url(#rim)" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M 15 9 H 33 Q 36 9 38 12 L 41 16 V 32 L 37 37 Q 35 40 32 40 H 16 Q 12 40 10 37 L 7 32 V 16 L 11 11 Q 12 9 15 9 Z" fill="url(#face)" stroke="#0A092D" stroke-width="4.5"/>
+<path d="M 15 9 H 33 Q 36 9 38 12 L 41 16 V 32 L 37 37 Q 35 40 32 40 H 16 Q 12 40 10 37 L 7 32 V 16 L 11 11 Q 12 9 15 9 Z" fill="none" stroke="url(#rim)" stroke-width="1.8"/>
+<path d="M 11 16 Q 12 11 16 11 H 31 Q 34 11 36 13 H 17 Q 14 13 11 16 Z" fill="url(#gloss)"/>
+<path d="M 19 14.1 H 29 C 32.2 14.1 34.2 16.15 34.2 19.4 V 24.7 C 34.2 27.9 32.2 30 29 30 H 19 C 15.8 30 13.8 27.9 13.8 24.7 V 19.4 C 13.8 16.15 15.8 14.1 19 14.1 Z" fill="#100928" stroke="url(#rim)" stroke-width="1.55"/>
+<path d="M 17 23 H 20 L 22.5 18.5 L 25 26 L 27.5 21.5 H 31" fill="none" stroke="#FF68E3" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 19 33 H 22 V 35 H 19 Z M 26 33 H 29 V 35 H 26 Z" fill="#21ECFD"/>
+<path d="M 42 3 Q 42.6 6.4 46 7 Q 42.6 7.6 42 11 Q 41.4 7.6 38 7 Q 41.4 6.4 42 3 Z" fill="#DCE9FA" stroke="#0A092D" stroke-width="1.35" stroke-linejoin="round"/>
+</svg>

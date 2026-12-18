@@ -12,6 +12,7 @@
   function unlock(region){
     try{localStorage.setItem(K,'1')}catch(e){}
     swap();
+    if(region&&!root.classList.contains('rm')){region.classList.add('reveal-in');setTimeout(function(){region.classList.remove('reveal-in')},900)}
     root.classList.add('adult-on');
     var live=d.getElementById('live');if(live)live.textContent='Adult integration shown.';
     var f=region&&region.querySelector('[data-adult-focus]');if(f)f.focus({preventScroll:true});

@@ -391,18 +391,47 @@
   var d = document, mq = window.matchMedia && matchMedia('(hover:hover) and (pointer:fine) and (min-width:64rem)');
   if (!mq) return;
   var hdr = d.querySelector('.site-header'); if (!hdr) return;
-  var CARD = { 'index.html': 'index', 'features.html': 'features', 'integrations.html': 'integrations', 'roadmap.html': 'roadmap', 'how-we-build.html': 'how-we-build', 'trust.html': 'trust', 'community.html': 'community', 'contact.html': 'contact', 'downloads.html': 'downloads', 'privacy.html': 'privacy', 'adults.html': 'adults' };
-  function img(card) { var i = d.createElement('img'); i.alt = ''; i.decoding = 'async'; i.width = 640; i.height = 336; i.src = 'assets/og/' + card + '-sm.webp'; return i; }
+  var CARD = { 'index.html': 'index', '/': 'index', 'features.html': 'features', 'integrations.html': 'integrations', 'roadmap.html': 'roadmap', 'how-we-build.html': 'how-we-build', 'trust.html': 'trust', 'community.html': 'community', 'contact.html': 'contact', 'downloads.html': 'downloads', 'privacy.html': 'privacy', 'adults.html': 'adults' };
+  function img(card, peekSize) { var i = d.createElement('img'); i.alt = ''; i.decoding = 'async'; i.width = 640; i.height = 336; i.src = 'assets/og/' + card + (peekSize ? '-pk' : '-sm') + '.webp'; return i; }
   function cardOf(a) {
     var h = a.getAttribute('href') || '';
     if (CARD[h]) return CARD[h];
-    if (h.indexOf('github.com/BoiHanny/vrcosc-magicchatbox') < 0 && h.indexOf('discord.gg/') < 0) return '';
+    if (h.indexOf('#') > 0 && CARD[h.split('#')[0]]) return CARD[h.split('#')[0]];
     if (h.indexOf('discord.gg/') >= 0) return 'discord';
+    if (h.indexOf('github.com/BoiHanny/vrcosc-magicchatbox') < 0) return '';
     if (/\/issues\/?$/.test(h)) return 'report';
     if (/\/wiki\/?$/.test(h)) return 'guides';
+    if (/\/License\.md$/.test(h)) return 'license';
+    if (/\/Security\.md$/.test(h)) return 'terms';
+    if (/\/THIRD-PARTY-NOTICES\.md$/.test(h)) return 'third-party';
     if (/vrcosc-magicchatbox\/?$/.test(h)) return 'github';
     return '';
   }
+  window.__mcbCardOf = cardOf;
+
+  /* header icon buttons: a small card popover (the title tooltip is kept for touch and assistive tools) */
+  (function () {
+    var pop = d.createElement('div'); pop.className = 'ibtn-pop'; pop.setAttribute('aria-hidden', 'true');
+    var pimg = {}, lab = d.createElement('p'); pop.appendChild(lab); var wrap = d.createElement('div'); wrap.className = 'ibtn-frame'; pop.insertBefore(wrap, lab);
+    var end = hdr.querySelector('.hdr-end'); if (!end) return; end.appendChild(pop);
+    var NAMES = { github: 'GitHub: releases and source notes', discord: 'Discord: chat with the community', guides: 'Guides: set up every part' };
+    function show(a) {
+      if (!mq.matches) return; var c = cardOf(a); if (!c) return;
+      if (!pimg[c]) { pimg[c] = img(c); wrap.appendChild(pimg[c]); }
+      Object.keys(pimg).forEach(function (k) { pimg[k].classList.toggle('on', k === c); });
+      lab.textContent = NAMES[c] || '';
+      var er = end.getBoundingClientRect(), ar = a.getBoundingClientRect();
+      pop.style.left = Math.max(0, Math.min(ar.left - er.left + ar.width / 2 - 120, er.width - 240)) + 'px';
+      pop.classList.add('on');
+    }
+    function hide() { pop.classList.remove('on'); }
+    Array.prototype.forEach.call(end.querySelectorAll('a.ibtn'), function (a) {
+      if (!cardOf(a)) return;
+      var t = a.getAttribute('title'); if (t) { a.setAttribute('data-tip', t); if (mq.matches) a.removeAttribute('title'); }
+      a.addEventListener('mouseenter', function () { show(a); }); a.addEventListener('mouseleave', hide);
+      a.addEventListener('focus', function () { show(a); }); a.addEventListener('blur', hide);
+    });
+  })();
 
   /* menu previews */
   Array.prototype.forEach.call(hdr.querySelectorAll('.mnav-btn'), function (b) {
@@ -449,7 +478,7 @@
   var pim = {};
   function on(a) {
     if (!mq.matches) return; var c = cardOf(a); if (!c) return;
-    if (!pim[c]) { pim[c] = img(c); peek.appendChild(pim[c]); }
+    if (!pim[c]) { pim[c] = img(c, true); peek.appendChild(pim[c]); }
     Object.keys(pim).forEach(function (k) { pim[k].classList.remove('on'); });
     void pim[c].offsetWidth; pim[c].classList.add('on'); top.classList.add('peeking');
   }
