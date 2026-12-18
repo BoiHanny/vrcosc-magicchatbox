@@ -1,5 +1,4 @@
 ﻿using CommunityToolkit.Mvvm.Messaging;
-using MagicChatboxAPI.Services;
 using Microsoft.Extensions.DependencyInjection;
 using Polly;
 using Polly.Extensions.Http;
@@ -37,9 +36,7 @@ public static class ServiceRegistration
 
         services.AddSingleton<IEncryptionService, DpapiEncryptionService>();
         services.AddSingleton<INavigationService, SafeNavigationService>();
-        services.AddSingleton<IAllowedForUsingService, AllowedForUsingService>();
         services.AddSingleton<IAppInfoService, AppInfoService>();
-        services.AddSingleton<IBanEnforcementService, BanEnforcementService>();
         services.AddSingleton<IEnvironmentService>(environment);
 
         services.AddSingleton<ITrayIconService, TrayIconService>();
@@ -593,13 +590,6 @@ public static class ServiceRegistration
         services.AddHttpClient(Constants.HttpClients.Tts, client =>
         {
             client.Timeout = Constants.DefaultApiTimeout;
-        })
-        .AddPolicyHandler(retryPolicy)
-        .AddPolicyHandler(CreateCircuitBreakerPolicy());
-
-        services.AddHttpClient(Constants.HttpClients.ModerationApi, client =>
-        {
-            client.Timeout = Constants.ModerationApiTimeout;
         })
         .AddPolicyHandler(retryPolicy)
         .AddPolicyHandler(CreateCircuitBreakerPolicy());

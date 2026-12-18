@@ -17,7 +17,6 @@ The new MagicChatbox (1.1 and later) is a different app. It is closed source and
 | Path | What it is |
 | :--- | :--- |
 | [vrcosc-magicchatbox/](vrcosc-magicchatbox/) | The 0.9.x Windows app (WPF) |
-| [MagicChatboxAPI/](MagicChatboxAPI/) | The client of the Monitoring and Ban API used by 0.9.x |
 | [MagicChatbox.Tests/](MagicChatbox.Tests/) | The 0.9.x tests |
 | [vrcosc-magicchatbox.sln](vrcosc-magicchatbox.sln) | The solution that ties the three projects together |
 | [ci/build-and-release.yml](ci/build-and-release.yml) | The old GitHub Actions workflow. It no longer runs: workflows only run from `.github/workflows`. |

@@ -256,9 +256,6 @@
     <PackageReference Include="Microsoft.Extensions.Http" Version="10.0.11" />
   </ItemGroup>
 
-  <ItemGroup>
-    <ProjectReference Include="..\MagicChatboxAPI\MagicChatboxAPI.csproj" />
-  </ItemGroup>
 
   <ItemGroup>
     <Reference Include="CoreOSC">

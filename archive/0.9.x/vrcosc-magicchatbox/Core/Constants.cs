@@ -12,7 +12,6 @@ public static class Constants
 
     public static readonly TimeSpan DefaultApiTimeout = TimeSpan.FromSeconds(15);
     public static readonly TimeSpan WeatherApiTimeout = TimeSpan.FromSeconds(10);
-    public static readonly TimeSpan ModerationApiTimeout = TimeSpan.FromSeconds(10);
 
     public const int ModuleMaxConsecutiveFailures = 3;
     public static readonly TimeSpan ModuleFaultCooldown = TimeSpan.FromSeconds(60);
@@ -98,7 +97,6 @@ public static class Constants
         public const string TikTok = "TikTok";
         public const string Spotify = "Spotify";
         public const string Tts = "TTS";
-        public const string ModerationApi = "ModerationAPI";
     }
 
     public const string UpdateCheckerUserAgent = "vrcosc-magicchatbox-update-checker";
@@ -110,7 +108,6 @@ public static class Constants
 
     public static readonly TimeSpan ManualUpdateCheckTimeout = TimeSpan.FromSeconds(8);
     public static readonly TimeSpan BackgroundCheckInterval = TimeSpan.FromMilliseconds(1000);
-    public static readonly TimeSpan AutoUpdateCheckInterval = TimeSpan.FromMinutes(15);
     public static readonly TimeSpan WeatherCacheExpiry = TimeSpan.FromHours(12);
     public const int UpdateSleepDelayMs = 2000;
     public const int StatusRandomIdMin = 10;

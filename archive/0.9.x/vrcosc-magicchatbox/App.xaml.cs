@@ -1,5 +1,4 @@
-﻿using MagicChatboxAPI.Services;
-using Microsoft.Extensions.DependencyInjection;
+﻿using Microsoft.Extensions.DependencyInjection;
 using NLog;
 using NLog.Common;
 using System;
@@ -425,18 +424,6 @@ namespace vrcosc_magicchatbox
                         "Your permissions are saved. Adjust them anytime in Options → Privacy & Permissions.",
                         ToastType.Success,
                         durationMs: 7000);
-
-                Logging.WriteInfo("[Startup] Initializing user monitoring...");
-                if (consentSvc.IsApproved(PrivacyHook.InternetAccess))
-                {
-                    InitializeUserMonitoring();
-                }
-                consentSvc.ConsentChanged += (_, args) =>
-                {
-                    if (args.Hook == PrivacyHook.InternetAccess && args.NewState == ConsentState.Approved)
-                        InitializeUserMonitoring();
-                };
-                Logging.WriteInfo("[Startup] User monitoring initialized.");
 
                 Logging.WriteInfo("[Startup] Starting background scan loop...");
                 mainWindow.StartBackgroundProcessing();
@@ -1012,21 +999,6 @@ namespace vrcosc_magicchatbox
         private void CurrentDomain_UnhandledException(object sender, UnhandledExceptionEventArgs e)
         {
             Logging.WriteException(ex: e.ExceptionObject as Exception, MSGBox: true, exitapp: true, log: false);
-        }
-
-        private void InitializeUserMonitoring()
-        {
-            var allowedService = Services.GetRequiredService<IAllowedForUsingService>();
-            allowedService.BanDetected += (sender, args) =>
-            {
-                Dispatcher.BeginInvoke(() =>
-                {
-                    Services.GetRequiredService<IBanEnforcementService>().ProcessBan(args.UserId, args.Reason);
-                });
-            };
-            _ = Task.Delay(TimeSpan.FromSeconds(5)).ContinueWith(
-                _ => allowedService.StartUserMonitoring(Core.Constants.AutoUpdateCheckInterval),
-                TaskScheduler.Default);
         }
 
         private async Task RunOptionalStartupTaskAsync(
