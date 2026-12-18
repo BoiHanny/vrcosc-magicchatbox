@@ -11,7 +11,7 @@
   }
   if(root.classList.contains('gated')){lock(true);yes.focus()}
   yes.addEventListener('click',function(){
-    try{sessionStorage.setItem('mcb-18','1')}catch(e){}
+    try{localStorage.setItem('mcb-18','1')}catch(e){}
     root.classList.remove('gated');
     lock(false);
     var h=document.getElementById('top-h');if(h)h.focus({preventScroll:true});

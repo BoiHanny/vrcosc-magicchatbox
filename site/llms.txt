@@ -1,6 +1,6 @@
 # MagicChatbox
 
-> MagicChatbox is a free Windows app that is more than a chatbox: it drives your avatar parameters over OSC, sends your heart rate to the chatbox and your avatar, adds voice captions and translation, plugs into streaming tools and shows your hardware. Every part has its own switch, so you can use only the one you want. It needs Windows 11 24H2 or newer (x64). Your settings, history and heart data stay on your PC. MagicChatbox 1.1 is closed source and signed by MagicChatbox.
+> MagicChatbox is a free Windows app: a chatbox for VRChat and more. It drives your avatar parameters over OSC, sends your heart rate to the chatbox and your avatar, adds voice captions and translation, plugs into streaming tools and shows your hardware. Every part has its own switch, so you can use only the one you want. It needs Windows 11 24H2 or newer (x64). Your settings, history and heart data stay on your PC. MagicChatbox 1.1 is closed source and signed by MagicChatbox.
 
 ## Site
 

@@ -1130,3 +1130,17 @@ html.gated{overflow:hidden}
 .gate-btns{display:flex;flex-wrap:wrap;gap:.7rem}
 .gate-card .gate-fine{margin:1.2rem 0 0;color:var(--muted);font-size:.9rem}
 #top-h:focus{outline:none}
+
+/* adult integration tiles (unlocked once, remembered on this device) */
+.gimg.ico{aspect-ratio:auto;display:grid;place-items:center;min-height:7rem;padding:1.2rem}
+.gimg.ico::after{display:none}
+.gimg.ico img{width:42px;height:42px;object-fit:contain}
+.gl-lg{display:inline-grid;place-items:center;width:48px;height:48px;border-radius:12px;background:var(--panel);color:var(--body)}
+.gl-lg svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.adult-ask{margin:.8rem 0 0;padding:.9rem 1rem;border:1px solid var(--line-strong);border-radius:12px;background:var(--night)}
+.adult-ask[hidden],[data-adult-js][hidden]{display:none}
+.adult-ask p{margin:0 0 .8rem;font-size:.95rem}
+.adult-ask .gate-btns{display:flex;flex-wrap:wrap;gap:.6rem}
+.gcard .adult-act{padding-inline:.2rem}
+.spot-sec .adult-act{margin-top:1rem}
+.adult-links{margin:.9rem 0 0;font-size:.95rem}

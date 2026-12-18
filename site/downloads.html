@@ -65,8 +65,8 @@
 <div class="dls">
 <section class="dl rec" id="windows" aria-labelledby="windows-h"><div class="dlbody">
 <span class="chip"><span class="dot" aria-hidden="true"></span>Recommended</span>
-<h2 id="windows-h">MagicChatbox 1.1 for Windows</h2>
-<p>One EXE with .NET included. Run it from its own writable folder, next to a 0.9.x install if you like.</p>
+<h2 id="windows-h">MagicChatbox 1.1 (preview 4) for Windows</h2>
+<p>One EXE with .NET included. Keep it in its own writable folder. It can sit next to a 0.9.x install.</p>
 <p><a class="btn btn-primary btn-lg" href="https://github.com/BoiHanny/vrcosc-magicchatbox/releases/download/native-v1.1.0-preview.4/MagicChatbox-1.1.0-preview.4-win-x64.exe" data-rel="latest" data-asset="exe" data-field="url" target="_blank" rel="noopener noreferrer">Download for Windows (EXE)</a></p>
 <p class="fine">Version 1.1, for Windows 11 24H2 or newer (x64). No account needed.</p>
 <p class="fine">New here? <a class="textlink" href="https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Getting-Started-Guide" target="_blank" rel="noopener noreferrer">Read the getting-started guide</a> or <a class="textlink" href="https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Troubleshooting-Guide" target="_blank" rel="noopener noreferrer">the troubleshooting guide</a>.</p>
@@ -96,17 +96,17 @@
 </dl>
 </details>
 <details class="fold" id="setup"><summary>Windows Setup (shortcuts and automatic updates)<svg class="chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></summary>
-<p>The same release also has a Setup file. Use the EXE above unless you know you want it.</p>
+<p>The same release also includes a Setup file. Most people should use the EXE above.</p>
 <dl class="facts">
 <dt>File</dt><dd><a href="https://github.com/BoiHanny/vrcosc-magicchatbox/releases/download/native-v1.1.0-preview.4/MagicChatbox.Desktop-1.1.0-preview.4-win-x64-Setup.exe" data-rel="latest" data-asset="setup" data-field="url" target="_blank" rel="noopener noreferrer"><span data-rel="latest" data-asset="setup" data-field="file">MagicChatbox.Desktop-1.1.0-preview.4-win-x64-Setup.exe</span></a></dd>
 <dt>Size</dt><dd data-rel="latest" data-asset="setup" data-field="size">103.1 MiB (108,078,888 bytes)</dd>
 <dt>SHA-256</dt><dd class="hash" data-rel="latest" data-asset="setup" data-field="sha256">79d7ec84c3474eebbe54219ce3f40287f8dc0f643ac1eec6122f54937691532f</dd>
 </dl>
-<p class="fine">Setup has no checksum file. Compare its SHA-256 above.</p>
+<p class="fine">Setup has no .sha256 file. Compare its SHA-256 with the value above.</p>
 <p class="fine">Already on an earlier 1.1 build? Update in the app under Options, Updates.</p>
 </details>
 <details class="fold caution" id="upgrade"><summary>Upgrade ZIP for 0.9.x users only<svg class="chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></summary>
-<p class="notice"><strong>Only if you already use 0.9.x.</strong> Back up your data first. New users: use the EXE above.</p>
+<p class="notice"><strong>Only if you already use 0.9.x.</strong> Back up your data before you start. New users should use the EXE above.</p>
 <p><a class="btn btn-quiet" href="https://github.com/BoiHanny/vrcosc-magicchatbox/releases/download/v1.1.0-preview.4/MagicChatbox-1.1.0-preview.4-win-x64.zip" data-rel="latest" data-asset="upgrade" data-field="url" target="_blank" rel="noopener noreferrer">Download <span data-rel="latest" data-asset="upgrade" data-field="file">MagicChatbox-1.1.0-preview.4-win-x64.zip</span></a></p>
 <dl class="facts">
 <dt>Version</dt><dd><span data-rel="latest" data-asset="upgrade" data-field="version">1.1.0-preview.4</span> (<span data-rel="latest" data-asset="upgrade" data-field="date">16 December 2026</span>)</dd>
@@ -138,11 +138,11 @@ The result should match the value above, which also matches the <code>.sha256</c
 <li>For the EXE, right-click it, open <strong>Properties, Digital Signatures</strong> and look for a valid <strong>MagicChatbox</strong> signature.</li>
 </ol>
 <p>Windows may show <strong>Windows protected your PC</strong>. Use <strong>More info, Run anyway</strong> only after you confirm a valid signature and a matching checksum. If Smart App Control blocks the EXE and Run anyway is not offered, <a href="https://discord.gg/magicchatbox" target="_blank" rel="noopener noreferrer">ask in Discord</a>.</p>
-<p class="fine">Updates download, verify their signature and checksum, and wait for your restart.</p><p class="fine">The classic 0.9.x release notes say it is not signed with a Microsoft certificate, so Windows may warn. Check its SHA-256. Hashes above are the ones GitHub reports for each file.</p>
+<p class="fine">Updates are downloaded and verified, then applied when you restart.</p><p class="fine">The classic 0.9.x release notes state that it is not signed with a Microsoft certificate, so Windows may show a warning. Check its SHA-256. The hashes above are the ones GitHub reports for each file.</p>
 </details>
 <details class="fold" id="start" open><summary>Up and running in three steps<svg class="chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></summary>
 <ol data-steps>
-<li><strong>Download and open.</strong> <a href="#windows">Download the EXE</a>, check it as described above and put it in its own writable folder. The .NET runtime is included. On <strong>Your privacy</strong>, review the permissions and accept the Terms of Service and Software License to continue.</li>
+<li><strong>Download and open.</strong> <a href="#windows">Download the EXE</a>, check it as described above and put it in its own writable folder. The .NET runtime is included. On <strong>Your privacy</strong>, review the permissions and accept the Software License and Terms of Service to continue.</li>
 <li><strong>Turn on OSC in VRChat.</strong> Open <strong>Action Menu, Options, OSC</strong> and turn on <strong>Enabled</strong>. In MagicChatbox, the <strong>VRChat connection</strong> guide checks what arrives.</li>
 <li><strong>Switch on Chatbox.</strong> Use the switch at the top of MagicChatbox. Open <strong>Status</strong>, pick or write a line and click <strong>Show now</strong>. Check <strong>Live</strong> for your output, then open <strong>Composer</strong> to change what goes into it.</li>
 </ol>
@@ -151,7 +151,7 @@ The result should match the value above, which also matches the <code>.sha256</c
 <ul>
 <li><a href="https://github.com/BoiHanny/vrcosc-magicchatbox/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a> for bug reports and requests.</li>
 <li><a href="https://discord.gg/magicchatbox" target="_blank" rel="noopener noreferrer">Discord</a> for questions and private tickets.</li>
-<li><a href="https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Troubleshooting-Guide" target="_blank" rel="noopener noreferrer">Troubleshooting guide</a> for nothing showing, or something not working.</li>
+<li><a href="https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Troubleshooting-Guide" target="_blank" rel="noopener noreferrer">Troubleshooting guide</a> if nothing shows up or a feature does not work.</li>
 <li><a href="https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Getting-Started-Guide" target="_blank" rel="noopener noreferrer">Getting started guide</a>, with the first-run steps.</li>
 <li><a href="https://github.com/BoiHanny/vrcosc-magicchatbox/wiki" target="_blank" rel="noopener noreferrer">Wiki</a> for every guide.</li>
 </ul>
@@ -160,7 +160,7 @@ The result should match the value above, which also matches the <code>.sha256</c
 <details class="fold" id="more"><summary>More<svg class="chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></summary>
 <ul>
 <li><a href="https://github.com/BoiHanny/vrcosc-magicchatbox/releases" target="_blank" rel="noopener noreferrer">All releases on GitHub</a></li>
-<li><a href="trust.html">Trust and security</a>: why it is closed source, and how to check the signature.</li>
+<li><a href="trust.html">Trust and security</a>: our closed-source model, and how to check the signature.</li>
 <li><a href="https://github.com/BoiHanny/vrcosc-magicchatbox/blob/master/License.md" target="_blank" rel="noopener noreferrer">Software License</a> and <a href="https://github.com/BoiHanny/vrcosc-magicchatbox/blob/master/Security.md" target="_blank" rel="noopener noreferrer">Terms of Service</a>. You accept them on first start in the app.</li>
 <li>Settings, backups and logs live in your Windows user profile, not next to the EXE.</li>
 </ul>
@@ -173,7 +173,7 @@ The result should match the value above, which also matches the <code>.sha256</c
 <footer class="site-footer" id="site-footer">
 <div class="wrap">
 <div class="ft-top">
-<div class="ft-brand"><p class="fbrand"><img src="assets/img/logo-128.png" width="40" height="40" alt="" loading="lazy"><span><b>MagicChatbox</b></span></p><p>More than a chatbox for VRChat. Free for Windows.</p></div>
+<div class="ft-brand"><p class="fbrand"><img src="assets/img/logo-128.png" width="40" height="40" alt="" loading="lazy"><span><b>MagicChatbox</b></span></p><p>A chatbox for VRChat and more. Free for Windows.</p></div>
 <nav class="ft-cols" aria-label="Footer">
 <div><h2>Product</h2><ul><li><a href="features.html">Features</a></li><li><a href="integrations.html">Integrations</a></li><li><a href="roadmap.html">Roadmap</a></li><li><a href="downloads.html">Downloads</a></li></ul></div>
 <div><h2>Company</h2><ul><li><a href="how-we-build.html">How we build</a></li><li><a href="trust.html">Trust &amp; security</a></li><li><a href="community.html">Community</a></li><li><a href="contact.html">Contact</a></li><li><a href="adults.html">Adult integrations (18+)</a></li></ul></div>
