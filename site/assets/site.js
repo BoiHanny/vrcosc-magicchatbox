@@ -223,13 +223,13 @@
   var mx = $('[data-mx]');
   if (mx) {
     var M = [
-      [['time', '05:42 PM'], ['status', 'Come say hi, I don\u2019t bite'], ['music', '\u266a Neon Afterglow - The Synthetic Hearts']],
+      [['time', '05:42 PM'], ['status', 'Come say hi, I don\u2019t bite'], ['music', '\u266a Afterglow - MagicChatbox']],
       [['heart', '\u2665 152 bpm Cardio \u00b7 212 kcal'], ['music', '\u266a Midnight Bloom - Luna Bay'], ['time', '06:10 PM']],
       [['stream', '\u25cf Live on Twitch \u00b7 38 watching'], ['game', 'osu! \u00b7 98.4% \u00b7 412x combo'], ['pc', 'CPU 31% \u00b7 GPU 64%']],
       [['status', 'AFK, grabbing water'], ['time', 'Away for 4 min'], ['weather', '\u2601 7\u00b0C, light rain']]
     ];
     var box = $('[data-mxlines]', mx), bub = $('[data-mxbub]', mx), tabs = $$('.mxtabs button', mx), cur = 0, typ = null;
-    var label = function () { var u = $('[data-user]'); var parts = (u && !u.hidden ? [u.textContent] : []).concat(M[cur].map(function (x) { return x[1]; })); bub.setAttribute('aria-label', 'Example chatbox: ' + parts.join(', ')); };
+    var label = function () { var u = $('[data-user]'); var parts = (u && !u.hidden ? [u.textContent] : []).concat(M[cur].map(function (x) { return x[1]; })); bub.setAttribute('aria-label', 'VRChat chatbox: ' + parts.join(', ')); };
     var show = function (i, animate) {
       cur = i; if (typ) cancelAnimationFrame(typ);
       tabs.forEach(function (t, j) { t.setAttribute('aria-pressed', String(j === i)); });
@@ -241,10 +241,41 @@
       var texts = M[i].map(function (x) { return x[1]; }), total = texts.join('').length, t0 = null;
       var step = function (t) { if (t0 === null) t0 = t; var n = Math.floor(Math.min(1, (t - t0) / 900) * total), used = 0;
         spans.forEach(function (s, j) { s.textContent = texts[j].slice(0, Math.max(0, n - used)); used += texts[j].length; });
-        if (n < total) typ = requestAnimationFrame(step); };
+        if (n < total) typ = requestAnimationFrame(step); else typ = null; };
       typ = requestAnimationFrame(step);
     };
-    tabs.forEach(function (t, j) { t.addEventListener('click', function () { show(j, !still); say(t.textContent + ': ' + M[j].map(function (x) { return x[1]; }).join(', ')); }); });
+    var momentTimer, visible = false;
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    function canPlay() {
+      return visible && !mx.hidden && !d.hidden && !reduced.matches && !root.classList.contains('paused');
+    }
+    function scheduleMoment() {
+      clearTimeout(momentTimer);
+      if (!canPlay()) {
+        if (typ) { cancelAnimationFrame(typ); typ = null; show(cur, false); }
+        mx.classList.remove('pulse');
+        return;
+      }
+      momentTimer = setTimeout(function () {
+        if (canPlay()) show((cur + 1) % M.length, true);
+        scheduleMoment();
+      }, 5200);
+    }
+    tabs.forEach(function (t, j) {
+      t.addEventListener('click', function () {
+        show(j, canPlay());
+        scheduleMoment();
+        say(t.textContent + ': ' + M[j].map(function (x) { return x[1]; }).join(', '));
+      });
+    });
+    new IntersectionObserver(function (entries) {
+      visible = entries[entries.length - 1].isIntersecting;
+      scheduleMoment();
+    }).observe(mx);
+    new MutationObserver(scheduleMoment).observe(root, { attributes:true, attributeFilter:['class'] });
+    new MutationObserver(scheduleMoment).observe(mx, { attributes:true, attributeFilter:['hidden'] });
+    d.addEventListener('visibilitychange', scheduleMoment);
+    reduced.addEventListener('change', scheduleMoment);
     mx.addEventListener('mcb-user', label);
 
   }
@@ -290,7 +321,7 @@
       cnt.textContent = ch.length + '/144'; cnt.classList.toggle('full', ch.length >= 130);
       if (ub) { ub.textContent = t; ub.hidden = !t; if (mx) mx.dispatchEvent(new CustomEvent('mcb-user')); }
       if (echo) echo.textContent = t || restTxt;
-      if (cb) cb.setAttribute('aria-label', t ? 'Example chatbox: ' + t + ', heart 124 bpm Easy, song Neon Afterglow - The Synthetic Hearts' : cbLabel);
+      if (cb) cb.setAttribute('aria-label', t ? 'VRChat chatbox: ' + t + ', heart 124 bpm Easy, song Afterglow - MagicChatbox' : cbLabel);
       try { sessionStorage.setItem('mcb-try', inp.value); } catch (e) { }
     };
     tf.addEventListener('submit', function (e) { e.preventDefault(); });

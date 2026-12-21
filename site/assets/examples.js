@@ -47,7 +47,7 @@
     const titles=['Parameter trigger','Live Link','Avatar switch'];
     const copy=[
       'A parameter is a value on your avatar. Avatar Link reads when its nose contact switches on. A Reaction uses that change as a trigger to count one boop.',
-      'A Live Link keeps one value following another. Move the sample mic level to see the glow parameter follow your voice.',
+      'A Live Link keeps one value following another. Move the mic level to see the glow parameter follow your voice.',
       'Allow Avatar Link to change parameters, then pick a switch your avatar supports. Here the switch lowers the ears.'
     ];
     stage.innerHTML='<div class="face">'+avatar(0)+'</div><div class="driver"></div>';
@@ -103,7 +103,7 @@
     </div>
     <div class="cpu-test">
       <div class="halo-cat">${avatar(0)}</div>
-      <div><label>CPU load <output></output><input type="range" min="0" max="100" value="${cpu}" aria-label="Sample CPU load"></label>
+      <div><label>CPU load <output></output><input type="range" min="0" max="100" value="${cpu}" aria-label="CPU load"></label>
       <small></small></div>
     </div>`;
     const control=stage.querySelector('input');
@@ -146,8 +146,8 @@
       q('.gesture-hint').textContent=wrist?'Turn your wrist towards you. Aim and press the trigger to '+(open?'close':'open')+' the Orb.':'The bubble floats above the taskbar. Click it to '+(open?'close':'open')+' the Orb.';
       const names=['Media','Soundboard','Avatar','Status','Voice'];
       q('.mini-title small').textContent=names[i];
-      q('.track-info strong').textContent=[['Midnight Bloom','Neon Afterglow'][track],'Chime','Ears down','Back after this track','Live captions'][i];
-      q('.track-info small').textContent=[(playing?'Playing':'Paused')+' · '+['Luna Bay','Synthetic Hearts'][track],sound?'Playing':'Starred clip',ears?'On':'Off',away?'Away':'Available',listening?'Listening…':'Ready'][i];
+      q('.track-info strong').textContent=[['Midnight Bloom','Afterglow'][track],'Chime','Ears down','Back after this track','Live captions'][i];
+      q('.track-info small').textContent=[(playing?'Playing':'Paused')+' · '+['Luna Bay','MagicChatbox'][track],sound?'Playing':'Starred clip',ears?'On':'Off',away?'Away':'Available',listening?'Listening…':'Ready'][i];
       q('.album').dataset.art=i===0?'track'+track:'icon';
       q('.album').textContent=['','♫','✧','☾','≋'][i];
       const action=[playing?'Pause':'Play',sound?'Stop clip':'Play clip',ears?'Raise ears':'Lower ears',away?'Return':'Set away',listening?'Stop listening':'Start listening'][i];
@@ -167,7 +167,7 @@
       draw();
     };
     desktop.onclick=()=>{wrist=false;draw()};watch.onclick=()=>{wrist=true;draw()};toggle.onclick=()=>{open=!open;draw()};draw();
-    return 'Minimize MagicChatbox to a floating bubble or use the Orb on your SteamVR wrist. Control music, play starred clips, change avatar switches and dictate without leaving your game. This demo is silent.';
+    return 'Minimize MagicChatbox to a floating bubble or use the Orb on your SteamVR wrist. Control music, play starred clips, change avatar switches and dictate without leaving your game.';
   }
   const scenes = {
     avatar:['How your avatar connects',['Trigger','Live Link','Switch'],avatarDemo],

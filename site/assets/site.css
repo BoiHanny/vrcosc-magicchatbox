@@ -1278,11 +1278,35 @@ html.rm .ibtn-pop,html.rm .ibtn-frame img,html.rm .reveal-in>*,html.rm .mnav-fra
 
 .showcase{padding:clamp(.85rem,2vw,1.5rem);border-radius:20px;border:1px solid var(--edge);background:radial-gradient(100% 70% at 50% 0%,#2b1c25,transparent),var(--raised);min-width:0}
 .showcase [hidden]{display:none}
-.show-choices{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding-bottom:1rem;border-bottom:1px solid var(--edge)}
-.show-choices button{color:var(--body);font:600 .94rem var(--ui);min-height:42px;padding:0 .7rem;border-radius:10px;display:flex;align-items:center;gap:7px;background:var(--panel);border:1px solid var(--edge);cursor:pointer}
-.show-choices svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
-.show-choices button:hover,.show-choices [aria-pressed=true]{color:var(--sel-text);background:var(--sel-bg);border-color:var(--sel-line)}
+.showcase{container-type:inline-size}
+.show-choices{display:flex;align-items:center;justify-content:center;gap:2px;margin:auto;width:fit-content;max-width:100%;padding:4px;background:rgb(8 7 11/.56);box-shadow:inset 0 0 0 1px var(--edge);border-radius:999px}
+.show-choices button{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:34px;padding:0 9px;border:0;border-radius:999px;font:550 .82rem var(--ui);color:var(--body);background:none;cursor:pointer;white-space:nowrap;transition:background .18s,color .18s}
+.show-choices button:hover{color:var(--text);background:var(--panel)}
+.show-choices button[aria-pressed=true]{color:var(--sel-text);background:var(--sel-bg);box-shadow:inset 0 0 0 1px var(--sel-line)}
+.show-choices svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
 .show-choices [aria-pressed=true] svg{color:var(--blush)}
+@container (max-width:680px){.show-choices svg{display:none}}
+@container (max-width:560px){
+ .show-choices{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));width:100%;max-width:420px;border-radius:21px}
+ .show-choices button{grid-column:span 3;padding:0;font-size:clamp(.75rem,3.8cqi,.86rem)}
+ .show-choices button:nth-child(n+5){grid-column:span 4}
+}
+.showcase .mx .mxtabs{gap:4px;flex-wrap:nowrap}
+.showcase .mx .mxtabs button{min-height:34px;font-size:clamp(.74rem,3.6cqi,.88rem);padding:4px clamp(4px,2cqi,12px)}
+.showcase .mx .ln{min-height:1.3em}
+@container (max-width:560px){
+ .showcase .mxsrc{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+ .showcase .mxsrc li:not(.on){display:none}
+ .showcase .mxsrc li{justify-content:center;min-height:40px;padding:4px;gap:4px;font-size:.76rem}
+ .showcase .mxsrc li svg{width:14px;height:14px}
+ .showcase .mxflow{display:flex;height:14px}
+ .showcase .mxbub{min-height:9rem;display:grid;align-content:center}
+}
+@container (max-width:350px){
+ .showcase .mxsrc li{flex-direction:column;min-height:50px}
+ .showcase .mxbub{min-height:9.25rem;display:grid;align-content:center}
+ .showcase .mxbub p{font-size:.95rem}
+}
 .showcase .mx,.show-demo{background:none;border:none;padding:1rem 0 0;min-height:340px;align-content:center}
 .showcase .mxtabs{justify-content:center}
 .show-demo{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;text-align:center;color:var(--text)}
@@ -1310,27 +1334,18 @@ html.rm .ibtn-pop,html.rm .ibtn-frame img,html.rm .reveal-in>*,html.rm .mnav-fra
  @keyframes sample-in{from{opacity:.55;transform:translateY(4px)}}
 }
 @media(max-width:40rem){
- .show-choices button{font-size:.84rem;padding:0 .5rem;gap:4px}
- .show-choices svg{width:15px}
  .showcase .mxtabs button{padding:.45rem .55rem}
  .showcase .mx,.show-demo{min-height:315px}
  .show-bottom{font-size:.82rem}
  .scene{padding:9px}
 }
 
-.show-choices button{flex:1 0 21%;justify-content:center;white-space:nowrap}
-@media(min-width:62.01rem) and (max-width:76rem){
- .show-choices button{font-size:.87rem;padding:0 .45rem}
-}
 @media(max-width:40rem){
  .home .hero h1{font-size:clamp(1.8rem,8vw,2.2rem);margin-bottom:.75rem}
  .home .hero .lead{margin-bottom:1rem;font-size:1rem;line-height:1.45}
  .home .hero .cta{gap:.85rem;font-size:.95rem;align-items:center}
  .home .hero .cta .btn{padding:.75rem 1rem;font-size:.97rem;min-height:44px}
  .home .hero .split{row-gap:1.2rem}
- .show-choices{gap:4px;padding-bottom:.65rem}
- .show-choices svg{display:none}
- .show-choices button{font-size:.83rem;padding:0 .28rem;min-height:44px}
  .showcase .mx,.show-demo{padding-top:.75rem;gap:10px;min-height:0}
  .scene{min-height:175px}
  .show-bottom{padding-top:.55rem}
