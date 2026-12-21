@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<defs><linearGradient id="Face" x1="10%" y1="0%" x2="86%" y2="100%"><stop offset="0" stop-color="#261C4C"/><stop offset=".55" stop-color="#111128"/><stop offset="1" stop-color="#141329"/></linearGradient><linearGradient id="StreamDeck" x1="16%" y1="8%" x2="88%" y2="96%"><stop offset="0" stop-color="#6FF3FF"/><stop offset="1" stop-color="#3B6CFF"/></linearGradient></defs>
+<path fill="url(#Face)" stroke="url(#StreamDeck)" stroke-width="1.7" stroke-linecap="butt" stroke-linejoin="miter" d="M 13 3.5 H 35 Q 44.5 3.5 44.5 13 V 35 Q 44.5 44.5 35 44.5 H 13 Q 3.5 44.5 3.5 35 V 13 Q 3.5 3.5 13 3.5 Z"/>
+<path fill="url(#StreamDeck)" d="M 14 12 H 20 V 18 H 14 Z M 23 12 H 29 V 18 H 23 Z M 32 12 H 38 V 18 H 32 Z M 14 21 H 20 V 27 H 14 Z M 23 21 H 29 V 27 H 23 Z M 32 21 H 38 V 27 H 32 Z M 14 30 H 20 V 36 H 14 Z M 23 30 H 29 V 36 H 23 Z M 32 30 H 38 V 36 H 32 Z"/>
+<path fill="#F8B6FF" d="M 23 21 H 29 V 27 H 23 Z M 32 30 H 38 V 36 H 32 Z"/>
+<path fill="none" stroke="url(#StreamDeck)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" d="M 10 14 V 34 M 10 34 L 8 38 H 34"/>
+<path fill="none" stroke="#DCE9FA" stroke-linecap="round" stroke-linejoin="round" d="M 8 12 Q 9 8 14 7.5 H 22 M 35 41 H 32"/>
+</svg>

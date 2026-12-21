@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<defs><linearGradient id="Face" x1="10%" y1="0%" x2="86%" y2="100%"><stop offset="0" stop-color="#261C4C"/><stop offset=".55" stop-color="#111128"/><stop offset="1" stop-color="#141329"/></linearGradient><linearGradient id="CalendarCountdown" x1="16%" y1="8%" x2="88%" y2="96%"><stop offset="0" stop-color="#FFE6A0"/><stop offset="1" stop-color="#F38B32"/></linearGradient></defs>
+<path fill="url(#Face)" stroke="url(#CalendarCountdown)" stroke-width="1.7" stroke-linecap="butt" stroke-linejoin="miter" d="M 13 3.5 H 35 Q 44.5 3.5 44.5 13 V 35 Q 44.5 44.5 35 44.5 H 13 Q 3.5 44.5 3.5 35 V 13 Q 3.5 3.5 13 3.5 Z"/>
+<path fill="url(#CalendarCountdown)" d="M 13 13 H 35 Q 38 13 38 16 V 35 Q 38 38 35 38 H 13 Q 10 38 10 35 V 16 Q 10 13 13 13 Z"/>
+<path fill="#231737" d="M 13 22 H 35 V 34 H 13 Z"/>
+<path fill="none" stroke="#FFF4CD" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" d="M 17 10 V 16 M 31 10 V 16 M 18 27 H 21 M 26 27 H 30 M 18 31 H 21"/>
+<path fill="#FFCE70" d="M 39 31 L 40 34 L 43 35 L 40 36 L 39 39 L 38 36 L 35 35 L 38 34 Z"/>
+<path fill="none" stroke="#DCE9FA" stroke-linecap="round" stroke-linejoin="round" d="M 8 12 Q 9 8 14 7.5 H 22 M 35 41 H 32"/>
+</svg>

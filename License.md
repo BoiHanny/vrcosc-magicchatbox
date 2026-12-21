@@ -1,7 +1,7 @@
 ![image](https://github.com/user-attachments/assets/c8252476-933e-4cec-8ee5-1753849d5d18)
 > [!WARNING]  
 > **MagicChatbox Software License Agreement (SLA)**  
-> *Effective as of Day 18 | Month 12 | Year 2026*
+> *Effective as of Day 20 | Month 12 | Year 2026*
 
 # MagicChatbox Software License Agreement (SLA)
 
@@ -9,7 +9,7 @@
 > ### IMPORTANT
 > This Software License Agreement (the "Agreement") is a proprietary, closed-source license for the MagicChatbox software. It is **not** an open source license and it is **not** a source-available license. The Software is provided as compiled programs only: no source code is provided or licensed. This Agreement gives you a limited right to install and use the Software. It does not give you the right to modify it, to take it apart or to pass it on, except as stated below. Use of the Software is also subject to the Terms of Service (TOS).
 
-**Scope:** This Agreement says what you may do with the Software itself: you may install and use it, what you may not do with it, and how it is protected. It does **not** cover your conduct while you run it. For the usage rules, and for what the Software reads, sends and keeps, see the [MagicChatbox Terms of Service (TOS)](https://github.com/BoiHanny/vrcosc-magicchatbox/blob/master/Security.md).
+**Scope:** This Agreement says what you may do with the Software itself: you may install and use it, what you may not do with it, and how it is protected. It does **not** cover your conduct while you run it. For the usage rules, and for what the Software reads, sends and keeps, see the [MagicChatbox Terms of Service (TOS)](https://github.com/BoiHanny/vrcosc-magicchatbox/blob/Pre-Master/Security.md).
 
 ---
 
@@ -27,7 +27,7 @@
 - **Third-Party Services:** Online services and programs on your PC that the Software can connect to, such as the Pulsoid heart rate streaming service (see section 9 of the TOS).
 - **Earlier Versions:** The earlier app in every version, and every other version of MagicChatbox published before native version 1.1.0-preview.1. The source code of these versions was published under the Earlier License.
 - **Earlier License:** The MagicChatbox Software License Agreement (SLA) effective as of 22 March 2025, a custom, source-available license under which the Earlier Versions were published.
-- **TOS:** The MagicChatbox Terms of Service, currently located at [`Security.md`](https://github.com/BoiHanny/vrcosc-magicchatbox/blob/master/Security.md), which is incorporated by reference into this Agreement.
+- **TOS:** The MagicChatbox Terms of Service, currently located at [`Security.md`](https://github.com/BoiHanny/vrcosc-magicchatbox/blob/Pre-Master/Security.md), which is incorporated by reference into this Agreement.
 
 ---
 
@@ -98,7 +98,7 @@ The Software contains a client for the Licensor's account check service, which t
 ## 8. Updates, Versions and Changes
 
 - **Updates:** Updates that the Licensee installs are part of the Software and are covered by this Agreement, unless they come with a newer version of it. The Licensor may stop supporting a version (section 1.10 of the TOS).
-- **Version:** This Agreement is version 2026.12.18, from its effective date, and is accepted together with the TOS.
+- **Version:** This Agreement is version 2026.12.20, from its effective date, and is accepted together with the TOS.
 - **Changes:** This Agreement may be updated at any time, and significant changes will be announced, as the TOS says of itself (section 14.1 of the TOS). When the version changes, the Software makes the new Agreement available to read when it next starts and asks the Licensee to accept it, together with the TOS, before it continues (section 14.2 of the TOS). If the Licensee does not accept it, the Software closes and the Licensee must stop using it. By continuing to use the Software after a change, the Licensee agrees to the revised Agreement (section 14.1 of the TOS).
 - **No Duty to Continue:** The Licensor does not have to make any version available, or to keep it available.
 
@@ -145,4 +145,4 @@ By downloading, installing or using the Software, the Licensee acknowledges that
 
 © 2026 MagicChatbox. All rights reserved.
 
-*Note: The [MagicChatbox Terms of Service](https://github.com/BoiHanny/vrcosc-magicchatbox/blob/master/Security.md) form an integral part of this Agreement and are accepted together with it.*
+*Note: The [MagicChatbox Terms of Service](https://github.com/BoiHanny/vrcosc-magicchatbox/blob/Pre-Master/Security.md) form an integral part of this Agreement and are accepted together with it.*

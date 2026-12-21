@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<defs><linearGradient id="Face" x1="10%" y1="0%" x2="86%" y2="100%"><stop offset="0" stop-color="#261C4C"/><stop offset=".55" stop-color="#111128"/><stop offset="1" stop-color="#141329"/></linearGradient><linearGradient id="StreamerBot" x1="16%" y1="8%" x2="88%" y2="96%"><stop offset="0" stop-color="#CDAAFF"/><stop offset="1" stop-color="#8842F4"/></linearGradient></defs>
+<path fill="url(#Face)" stroke="url(#StreamerBot)" stroke-width="1.7" stroke-linecap="butt" stroke-linejoin="miter" d="M 13 3.5 H 35 Q 44.5 3.5 44.5 13 V 35 Q 44.5 44.5 35 44.5 H 13 Q 3.5 44.5 3.5 35 V 13 Q 3.5 3.5 13 3.5 Z"/>
+<path fill="none" stroke="url(#StreamerBot)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" d="M 15 17 V 34 M 15 24 H 31 M 31 24 V 13 M 31 24 V 35"/>
+<path fill="url(#StreamerBot)" d="M 10 11 H 20 V 20 H 10 Z M 10 29 H 20 V 38 H 10 Z M 26 10 H 36 V 19 H 26 Z M 26 30 H 36 V 39 H 26 Z"/>
+<path fill="#FFF4FF" d="M 20 21 H 26 V 27 H 20 Z"/>
+<path fill="none" stroke="#DCE9FA" stroke-linecap="round" stroke-linejoin="round" d="M 8 12 Q 9 8 14 7.5 H 22 M 35 41 H 32"/>
+</svg>

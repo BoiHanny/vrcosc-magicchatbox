@@ -45,6 +45,50 @@
   });
 
   /* hash-addressed sections: features tabs and the integrations spotlight */
+  function sectionPicker(nav, label) {
+    if (!nav) return;
+    var links = $$('a[href^="#"]', nav);
+    var bar = d.createElement('div');
+    bar.className = 'section-picker';
+    bar.innerHTML = '<button type="button" aria-label="Previous '+label+'">‹</button><label>'+label+'<select></select></label><button type="button" aria-label="Next '+label+'">›</button>';
+    var select = bar.querySelector('select'), group = select;
+    nav.querySelectorAll('h3,a[href^="#"]').forEach(function (item) {
+      if (item.tagName === 'H3') {
+        group = d.createElement('optgroup');
+        group.label = item.textContent;
+        select.appendChild(group);
+      } else group.appendChild(new Option(item.textContent.trim(), item.hash));
+    });
+    function go(index) {
+      var link = links[(index + links.length) % links.length];
+      select.value = link.hash;
+      link.click();
+      if (nav.classList.contains('rail')) {
+        var top = nav.closest('.spot-wrap').getBoundingClientRect().top;
+        if (top < 56) window.scrollBy(0, top - 56);
+      }
+    }
+    select.onchange = function () { go(select.selectedIndex); };
+    bar.firstChild.onclick = function () { go(select.selectedIndex - 1); };
+    bar.lastChild.onclick = function () { go(select.selectedIndex + 1); };
+    nav.before(bar);
+    nav.classList.add('has-picker');
+    function sync() {
+      var active = nav.querySelector('a[aria-current]');
+      if (!active) return;
+      select.value = active.hash;
+      if (!nav.classList.contains('rail')) return;
+      var label = select.parentElement, icon = active.querySelector('img');
+      var old = label.querySelector('img');
+      if (old) old.remove();
+      label.classList.toggle('with-icon', !!icon);
+      if (icon) label.appendChild(icon.cloneNode(false));
+    }
+    new MutationObserver(sync).observe(nav, {subtree:true, attributes:true, attributeFilter:['aria-current']});
+    sync();
+  }
+  sectionPicker($('.rail'), 'Integration');
+  sectionPicker($('.jump'), 'Feature');
   var ALIAS = { counters: 'reactions', away: 'chatbox', look: 'chatbox' };
   function hashSections(sel, links, markCurrent, def) {
     var secs = $$(sel); if (!secs.length) return;
@@ -56,7 +100,7 @@
       $$(links).forEach(function (a) { var on = a.getAttribute('href') === '#' + id; if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
       if (announce) { var t = $('[data-name]', $('#' + id)); say('Showing ' + (t ? t.getAttribute('data-name') : id)); }
       var rl = links === '.rail a' ? $('.rail') : null, cur = rl && $(links + '[aria-current]');
-      if (rl && cur) { var r = rl.getBoundingClientRect(), c = cur.getBoundingClientRect();
+      if (rl && cur && rl.clientHeight) { var r = rl.getBoundingClientRect(), c = cur.getBoundingClientRect();
         if (c.bottom > r.bottom - 36) rl.scrollTop += c.bottom - r.bottom + 44; else if (c.top < r.top) rl.scrollTop -= r.top - c.top + 8;
         if (c.right > r.right - 24) rl.scrollLeft += c.right - r.right + 32; else if (c.left < r.left) rl.scrollLeft -= r.left - c.left + 8; }
       if (want !== id && d.getElementById(want)) { var el = d.getElementById(want); var dt = el.closest && el.closest('details'); if (dt) dt.open = true; setTimeout(function () { el.scrollIntoView(); }, 0); }
@@ -69,7 +113,7 @@
     $$(links).forEach(function (a) {
       a.addEventListener('click', function (e) {
         var id = a.getAttribute('href').slice(1); e.preventDefault();
-        history.replaceState(null, '', '#' + id); show(id, true, true);
+        if (location.hash !== '#' + id) history.pushState(null, '', '#' + id); show(id, true, true);
       });
     });
     window.addEventListener('hashchange', function () { show(location.hash.slice(1), true, true); });
@@ -180,11 +224,11 @@
   if (mx) {
     var M = [
       [['time', '05:42 PM'], ['status', 'Come say hi, I don\u2019t bite'], ['music', '\u266a Neon Afterglow - The Synthetic Hearts']],
-      [['heart', '\u2665 152 bpm Cardio \u00b7 212 kcal'], ['music', '\u266a Run It Back - Night Lanes'], ['time', '06:10 PM']],
+      [['heart', '\u2665 152 bpm Cardio \u00b7 212 kcal'], ['music', '\u266a Midnight Bloom - Luna Bay'], ['time', '06:10 PM']],
       [['stream', '\u25cf Live on Twitch \u00b7 38 watching'], ['game', 'osu! \u00b7 98.4% \u00b7 412x combo'], ['pc', 'CPU 31% \u00b7 GPU 64%']],
       [['status', 'AFK, grabbing water'], ['time', 'Away for 4 min'], ['weather', '\u2601 7\u00b0C, light rain']]
     ];
-    var box = $('[data-mxlines]', mx), bub = $('[data-mxbub]', mx), tabs = $$('.mxtabs button', mx), cur = 0, timer = null, typ = null, auto = !still;
+    var box = $('[data-mxlines]', mx), bub = $('[data-mxbub]', mx), tabs = $$('.mxtabs button', mx), cur = 0, typ = null;
     var label = function () { var u = $('[data-user]'); var parts = (u && !u.hidden ? [u.textContent] : []).concat(M[cur].map(function (x) { return x[1]; })); bub.setAttribute('aria-label', 'Example chatbox: ' + parts.join(', ')); };
     var show = function (i, animate) {
       cur = i; if (typ) cancelAnimationFrame(typ);
@@ -200,20 +244,16 @@
         if (n < total) typ = requestAnimationFrame(step); };
       typ = requestAnimationFrame(step);
     };
-    var loop = function () { clearTimeout(timer); if (auto) timer = setTimeout(function () { show((cur + 1) % M.length, true); loop(); }, 4200); };
-    tabs.forEach(function (t, j) { t.addEventListener('click', function () { auto = false; clearTimeout(timer); show(j, !still); say(t.textContent + ': ' + M[j].map(function (x) { return x[1]; }).join(', ')); }); });
+    tabs.forEach(function (t, j) { t.addEventListener('click', function () { show(j, !still); say(t.textContent + ': ' + M[j].map(function (x) { return x[1]; }).join(', ')); }); });
     mx.addEventListener('mcb-user', label);
-    if (auto && 'IntersectionObserver' in window) {
-      new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) loop(); else clearTimeout(timer); }); }).observe(mx);
-    }
+
   }
 
 
-  /* heart: go for a run drives bpm, zone, bar, kcal and the avatar values */
   $$('[data-heart]').forEach(function (g) {
     var rb = $('[data-run]', g); if (!rb) return;
     var lbl = $('.lbl', rb), kc = $('[data-kcal]', g), kw = $('[data-kcalw]', g), raf = null, lastZ = -1;
-    function stop() { if (raf) cancelAnimationFrame(raf); raf = null; rb.setAttribute('aria-pressed', 'false'); lbl.textContent = 'Go for a run'; }
+    function stop() { if (raf) cancelAnimationFrame(raf); raf = null; rb.setAttribute('aria-pressed', 'false'); lbl.textContent = 'Go for a dance'; }
     function frame(bpm, kcal) {
       var z = heart(g, bpm, 'up', true); kc.textContent = String(Math.round(kcal)); if (kw) kw.hidden = false;
       root.style.setProperty('--beat', (60 / bpm) + 's');
@@ -485,4 +525,36 @@
     a.addEventListener('mouseenter', function () { on(a); }); a.addEventListener('mouseleave', off);
     a.addEventListener('focus', function () { on(a); }); a.addEventListener('blur', off);
   });
+})();
+
+(function () {
+  var sample = document.getElementById('caption-sample');
+  if (!sample) return;
+  sample.addEventListener('input', function () {
+    document.querySelectorAll('.stream-themes .cs').forEach(function (caption) {
+      caption.textContent = sample.value || sample.defaultValue;
+    });
+  });
+})();
+
+(function () {
+  const tour = document.querySelector('.bubble-tour');
+  if (!tour) return;
+  const image = tour.querySelector('img');
+  const status = tour.querySelector('[role=status]');
+  const gestures = tour.querySelectorAll('[data-bubble]');
+  const notes = {
+    floating: status.textContent,
+    hover: 'Hover to see your current line and the two messages before it.',
+    talk: 'Hold the Orb to speak. In this example, release to send or slide off to cancel.',
+    panel: 'Click the Orb to open the panel. Here Media is selected. Use the bottom bar to switch cards.'
+  };
+  gestures.forEach(button => button.addEventListener('click', () => {
+    const key = button.dataset.bubble;
+    gestures.forEach(item => item.setAttribute('aria-pressed',String(item === button)));
+    image.src = 'assets/img/orb-' + (key === 'panel' ? 'media' : key) + '.png';
+    image.parentElement.href = image.src;
+    image.alt = notes[key];
+    status.textContent = notes[key];
+  }));
 })();

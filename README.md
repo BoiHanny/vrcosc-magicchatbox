@@ -34,6 +34,7 @@ Save the lines you like and let them rotate, with live values inside them. Lay e
 | **Music and lyrics** | Spotify or any Windows player, with the line being sung. [Guide](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Music-and-Media-Guide) |
 | **Reactions and counters** | Write a line, move your avatar or count something when things happen. [Guide](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Reactions-Guide) |
 | **Live links** | Tie one value to another and shape the curve. [Guide](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Live-Links-Guide) |
+| **Orb · Preview 5** | Keep everyday controls on your [desktop](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Desktop-Orb-Guide) or [SteamVR wrist](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/SteamVR-Wrist-Orb-Guide). |
 | **Voice and captions** | Speak and your words appear above your head, or have messages read aloud. [Guide](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Voice-and-AI-Guide) |
 | **Looks** | Sixteen app looks and themes for the chatbox itself. [Guide](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Themes-and-Looks-Guide) |
 
@@ -172,7 +173,7 @@ We still want to serve the community that grew around MagicChatbox. So the earli
 
 Start with the [archive README](archive/0.9.x/README.md).
 
-MagicChatbox 1.1 is developed separately and is not in this repository. Its Software License Agreement and Terms of Service (version 2026.12.18) are [License.md](License.md) and [Security.md](Security.md).
+MagicChatbox 1.1 is developed separately and is not in this repository. Its Software License Agreement and Terms of Service (version 2026.12.20) are [License.md](License.md) and [Security.md](Security.md).
 
 <br>
 

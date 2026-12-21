@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<defs><linearGradient id="Face" x1="10%" y1="0%" x2="86%" y2="100%"><stop offset="0" stop-color="#261C4C"/><stop offset=".55" stop-color="#111128"/><stop offset="1" stop-color="#141329"/></linearGradient><linearGradient id="WindowsAudio" x1="16%" y1="8%" x2="88%" y2="96%"><stop offset="0" stop-color="#BFB9FF"/><stop offset="1" stop-color="#7D5BFA"/></linearGradient></defs>
+<path fill="url(#Face)" stroke="url(#WindowsAudio)" stroke-width="1.7" stroke-linecap="butt" stroke-linejoin="miter" d="M 13 3.5 H 35 Q 44.5 3.5 44.5 13 V 35 Q 44.5 44.5 35 44.5 H 13 Q 3.5 44.5 3.5 35 V 13 Q 3.5 3.5 13 3.5 Z"/>
+<path fill="url(#WindowsAudio)" d="M 10 16 H 16 L 24 10 V 38 L 16 32 H 10 Q 8 32 8 30 V 18 Q 8 16 10 16 Z"/>
+<path fill="none" stroke="#DBCBFF" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round" d="M 29 19 Q 35 24 29 29 M 34 15 Q 44 24 34 33"/>
+<path fill="none" stroke="#F9F4FF" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" d="M 12 20 V 28"/>
+<path fill="none" stroke="#DCE9FA" stroke-linecap="round" stroke-linejoin="round" d="M 8 12 Q 9 8 14 7.5 H 22 M 35 41 H 32"/>
+</svg>

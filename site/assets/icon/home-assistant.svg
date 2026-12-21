@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+<defs><linearGradient id="Face" x1="10%" y1="0%" x2="86%" y2="100%"><stop offset="0" stop-color="#261C4C"/><stop offset=".55" stop-color="#111128"/><stop offset="1" stop-color="#141329"/></linearGradient><linearGradient id="HomeAssistant" x1="16%" y1="8%" x2="88%" y2="96%"><stop offset="0" stop-color="#97F9FF"/><stop offset="1" stop-color="#128FD5"/></linearGradient></defs>
+<path fill="url(#Face)" stroke="url(#HomeAssistant)" stroke-width="1.7" stroke-linecap="butt" stroke-linejoin="miter" d="M 13 3.5 H 35 Q 44.5 3.5 44.5 13 V 35 Q 44.5 44.5 35 44.5 H 13 Q 3.5 44.5 3.5 35 V 13 Q 3.5 3.5 13 3.5 Z"/>
+<path fill="url(#HomeAssistant)" d="M 8 24 L 24 10 L 40 24 H 36 V 37 H 12 V 24 Z"/>
+<path fill="none" stroke="#E0FDFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M 24 34 V 20 M 24 30 L 18 25 M 24 30 L 30 25"/>
+<path fill="#E0FDFF" d="M 24 17 L 27 20 L 24 23 L 21 20 Z M 18 22 L 21 25 L 18 28 L 15 25 Z M 30 22 L 33 25 L 30 28 L 27 25 Z"/>
+<path fill="none" stroke="#DCE9FA" stroke-linecap="round" stroke-linejoin="round" d="M 8 12 Q 9 8 14 7.5 H 22 M 35 41 H 32"/>
+</svg>
