@@ -569,23 +569,36 @@
 })();
 
 (function () {
-  const tour = document.querySelector('.bubble-tour');
-  if (!tour) return;
-  const image = tour.querySelector('img');
-  const status = tour.querySelector('[role=status]');
-  const gestures = tour.querySelectorAll('[data-bubble]');
-  const notes = {
-    floating: status.textContent,
-    hover: 'Hover to see your current line and the two messages before it.',
-    talk: 'Hold the Orb to speak. In this example, release to send or slide off to cancel.',
-    panel: 'Click the Orb to open the panel. Here Media is selected. Use the bottom bar to switch cards.'
-  };
-  gestures.forEach(button => button.addEventListener('click', () => {
-    const key = button.dataset.bubble;
-    gestures.forEach(item => item.setAttribute('aria-pressed',String(item === button)));
-    image.src = 'assets/img/orb-' + (key === 'panel' ? 'media' : key) + '.png';
-    image.parentElement.href = image.src;
-    image.alt = notes[key];
-    status.textContent = notes[key];
-  }));
+  document.querySelectorAll('.bubble-tour').forEach(tour => {
+    const image = tour.querySelector('img');
+    const status = tour.querySelector('[role=status]');
+    const gestures = tour.querySelectorAll('[data-bubble]');
+    const notes = {
+      floating: status.textContent,
+      hover: 'Hover to see your current line and the two messages before it.',
+      talk: 'Hold the Orb to speak. In this example, release to send or slide off to cancel.',
+      voice: status.textContent,
+      panel: 'Choose Control, then Media to change tracks. Select Playing now to jump to another page.',
+      all: 'Choose All to browse the cards. Open a card once or choose Add to keep it on the bar.',
+      wrist: 'On your wrist, select the gear and then the page title. Choose Placement to adjust the angle or Look and size to change the glass.'
+    };
+    gestures.forEach(button => button.addEventListener('click', () => {
+      const key = button.dataset.bubble;
+      gestures.forEach(item => item.setAttribute('aria-pressed',String(item === button)));
+      const file = {voice:'voice-orb',panel:'orb-media',wrist:'watch-jump'}[key] || 'orb-' + key;
+      image.src = 'assets/img/' + file + '.png';
+      tour.classList.toggle('show-panel',key === 'panel');
+      image.parentElement.href = image.src;
+      image.alt = {
+        floating: 'Floating Orb above the Windows clock',
+        hover: 'The current line and two recent messages beside the Orb',
+        talk: 'Hold to talk with a live transcript and slide-off instruction',
+        voice: 'Voice selected below the microphone, recent lines and soundboard',
+        panel: 'Control selected below Media playback buttons and the pinned cards',
+        all: 'All cards with Open, Add and Remove actions',
+        wrist: 'Nine wrist settings pages including Placement, Look and size and Eye alignment'
+      }[key];
+      status.textContent = notes[key];
+    }));
+  });
 })();

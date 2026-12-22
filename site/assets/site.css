@@ -1356,6 +1356,8 @@ html.rm .ibtn-pop,html.rm .ibtn-frame img,html.rm .reveal-in>*,html.rm .mnav-fra
 .bubble-tour .mxtabs{margin:1rem 0}
 .bubble-scene{cursor:zoom-in;border-radius:16px;display:grid;place-items:center;aspect-ratio:2/1;background:var(--raised);overflow:hidden}
 .bubble-scene img{display:block;width:100%;height:100%;object-fit:contain;min-height:0}
+.bubble-tour:is(.show-panel,.panel-tour) .bubble-scene{aspect-ratio:640/576;max-width:640px;margin-inline:auto;background:radial-gradient(ellipse at top,#39345c,transparent 85%),var(--raised)}
+.bubble-tour .bubble-scene{grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr)}
 .bubble-tour [role=status]{font-size:.96rem;margin:.75rem 0}
 
 @media(max-width:40rem){

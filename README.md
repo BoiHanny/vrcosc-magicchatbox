@@ -25,10 +25,11 @@ In SteamVR, turn your wrist toward you to reveal the Orb. Point with the opposit
 
 <br clear="right">
 
-<p align="center">
-<a href="https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Desktop-Orb-Guide"><img src="site/assets/img/orb-media.png" width="48%" alt="Music controls in the Orb with previous, pause, stop and next"></a>
-<a href="https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/SteamVR-Wrist-Orb-Guide"><img src="site/assets/img/voice-orb.png" width="48%" alt="Voice controls with dictation, recent replies and a soundboard"></a>
-</p>
+Use the switch below the panel to move between **Voice** and **Control**. In Control, choose **All** to open a card or pin it to the bar. Select either picture for a closer look.
+
+| Voice · Talk, type and play sounds | Control · Change tracks and open cards |
+| :---: | :---: |
+| [![Voice selected below a live caption, recent lines and sound buttons](site/assets/img/voice-orb.png)](site/assets/img/voice-orb.png) | [![Control selected below Media, with playback buttons and the All menu](site/assets/img/orb-media.png)](site/assets/img/orb-media.png) |
 
 **[Set up the desktop Orb](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Desktop-Orb-Guide)** · **[Set up the SteamVR wrist panel](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/SteamVR-Wrist-Orb-Guide)**
 
