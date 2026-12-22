@@ -20,7 +20,7 @@ MagicChatbox is a free Windows app that runs alongside VRChat. Type a message or
 Mostly fixes: speech that listens better, lyrics that fit, and fewer surprises.
 
 - **Lyrics is switched on for everyone, once.** Switch it off and it stays off.
-- **Listen on the wrist and the Orb sends your words** when you stop talking. To check them first, open the audio settings on the Voice page and set it to **Put in my message first**.
+- **Listen on the wrist and the Orb sends your words** when you stop talking. To check them first, open **More audio options** on the Voice page and set it to **Put in my message first**.
 - **Your own mute always wins.** Automatic unmute is off until you turn it on.
 - **Page titles only show for Microsoft Edge.** Other browsers show only the app name.
 

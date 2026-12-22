@@ -13,7 +13,7 @@
 - [Community](https://magicchatbox.com/community.html): The Discord (about 6,000 members), the four departments and how a report becomes a fix.
 - [Contact](https://magicchatbox.com/contact.html): Who handles what (Moderation, Development, Innovation, Affairs) and how to reach them.
 - [Downloads](https://magicchatbox.com/downloads.html): The Windows download with its size, SHA-256 and signature, plus other files and how to check them.
-- [Privacy](https://magicchatbox.com/privacy.html): What this website stores in your browser and loads (GitHub release list and a few small settings), no cookies or analytics, hosted on GitHub Pages, plus a summary of the account check described in the Terms (version 2026.12.18).
+- [Privacy](https://magicchatbox.com/privacy.html): What this website stores in your browser and loads (GitHub release list and a few small settings), no cookies or analytics, hosted on GitHub Pages, plus a summary of the account check described in the Terms (version 2026.12.20).
 
 ## Guides
 
