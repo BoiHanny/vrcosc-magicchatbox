@@ -578,6 +578,11 @@
       hover: 'Hover to see your current line and the two messages before it.',
       talk: 'Hold the Orb to speak. In this example, release to send or slide off to cancel.',
       voice: status.textContent,
+      mediaVR: status.textContent,
+      lockVR: 'Press the padlock to hide the handle and prevent accidental moves. Press it again to unlock.',
+      placeVR: 'Choose On my head to keep the Orb in view. For a corner shortcut, choose Pin bottom left in Options → Wrist panel on your PC.',
+      roomVR: 'Choose In the world, then turn on Open when I come close under Visibility. Step away to fold the panel.',
+      talkVR: 'Select Voice to speak, replay a line or type with the SteamVR keyboard. Choose Control and move either stick sideways over the card row to browse.',
       panel: 'Choose Control, then Media to change tracks. Select Playing now to jump to another page.',
       all: 'Choose All to browse the cards. Open a card once or choose Add to keep it on the bar.',
       wrist: 'On your wrist, select the gear and then the page title. Choose Placement to adjust the angle or Look and size to change the glass.'
@@ -585,11 +590,16 @@
     gestures.forEach(button => button.addEventListener('click', () => {
       const key = button.dataset.bubble;
       gestures.forEach(item => item.setAttribute('aria-pressed',String(item === button)));
-      const file = {voice:'voice-orb',panel:'orb-media',wrist:'watch-jump'}[key] || 'orb-' + key;
+      const file = {voice:'voice-orb',panel:'orb-media',wrist:'watch-jump',mediaVR:'watch-orb-media',lockVR:'watch-lock',placeVR:'watch-placement',roomVR:'watch-room',talkVR:'watch-voice-orb'}[key] || 'orb-' + key;
       image.src = 'assets/img/' + file + '.png';
       tour.classList.toggle('show-panel',key === 'panel');
       image.parentElement.href = image.src;
       image.alt = {
+        mediaVR: 'Media controls above the VR grip, lock and close buttons',
+        lockVR: 'Locked panel with the grip handle hidden',
+        placeVR: 'Placement choices for wrist, room or head, with Reset Orb position',
+        roomVR: 'Room visibility with Open when I come close enabled',
+        talkVR: 'Wrist Voice controls with keyboard, sounds and recent lines',
         floating: 'Floating Orb above the Windows clock',
         hover: 'The current line and two recent messages beside the Orb',
         talk: 'Hold to talk with a live transcript and slide-off instruction',

@@ -143,7 +143,7 @@
       toggle.setAttribute('aria-label',open?'Close Orb':'Open Orb');
       toggle.setAttribute('aria-expanded',String(open));
       panel.hidden=!open;
-      q('.gesture-hint').textContent=wrist?'Turn your wrist towards you. Aim and press the trigger to '+(open?'close':'open')+' the Orb.':'The bubble floats above the taskbar. Click it to '+(open?'close':'open')+' the Orb.';
+      q('.gesture-hint').textContent=wrist?(open?'Tap the logo to fold the panel. In VR, grip the six dots to move it.':'Turn your wrist towards you. Point and press, or look at the logo with eye tracking.'):'The bubble floats above the taskbar. Click it to '+(open?'close':'open')+' the Orb.';
       const names=['Media','Soundboard','Avatar','Status','Voice'];
       q('.mini-title small').textContent=names[i];
       q('.track-info strong').textContent=[['Midnight Bloom','Afterglow'][track],'Chime','Ears down','Back after this track','Live captions'][i];

@@ -15,25 +15,27 @@ MagicChatbox is a free Windows app that runs alongside VRChat. Type a message or
 
 [See MagicChatbox in action](https://magicchatbox.com/#examples) · [Set up your first chatbox](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Getting-Started-Guide) · [Browse all integrations](https://magicchatbox.com/integrations.html)
 
-## Coming in Preview 5 · Meet the Orb
+## New in Preview 5 · Meet the Orb
 
 <img src="site/assets/img/orb-floating.png" align="right" width="34%" alt="The floating MagicChatbox Orb just above the Windows taskbar">
 
 Want a few big buttons instead of the full window? Turn on **Orb** beside the microphone. Close or minimize MagicChatbox and a little bubble stays on your desktop. Click it for controls, double-click to type or hold to talk. Click the taskbar icon to return to the full app.
 
-In SteamVR, turn your wrist toward you to reveal the Orb. Point with the opposite controller to change tracks, play a sound or send a quick reply. Turn your wrist away to hide it. Eye tracking is optional on supported setups. Gaze stays local and is never saved, logged or sent.
+In SteamVR, wear the Orb like a watch, pin it in the corner of your view or leave it beside your favourite spot in the room. Walk up to open it and step away to fold it. Point with a controller or use optional eye tracking on supported setups. Gaze stays local and is never saved, logged or sent.
 
 <br clear="right">
 
 Use the switch below the panel to move between **Voice** and **Control**. In Control, choose **All** to open a card or pin it to the bar. Select either picture for a closer look.
 
-| Voice · Talk, type and play sounds | Control · Change tracks and open cards |
+| Voice · Talk, type and play sounds | SteamVR · Control music and open cards |
 | :---: | :---: |
-| [![Voice selected below a live caption, recent lines and sound buttons](site/assets/img/voice-orb.png)](site/assets/img/voice-orb.png) | [![Control selected below Media, with playback buttons and the All menu](site/assets/img/orb-media.png)](site/assets/img/orb-media.png) |
+| [![Voice selected below a live caption, recent lines and sound buttons](site/assets/img/voice-orb.png)](site/assets/img/voice-orb.png) | [![Control selected below Media, with playback buttons and the All menu](site/assets/img/watch-orb-media.png)](site/assets/img/watch-orb-media.png) |
 
-**[Set up the desktop Orb](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Desktop-Orb-Guide)** · **[Set up the SteamVR wrist panel](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/SteamVR-Wrist-Orb-Guide)**
+In VR, grip the **six dots** to move the open panel. Grip the **Orb** to save a new position. Use the padlock to keep it there and **×** to fold it. Move either stick sideways over the card row to browse shortcuts.
 
-Preview 5 is in testing. The [download page](https://magicchatbox.com/downloads.html) lists the builds available now.
+**[Choose a spot](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/SteamVR-Wrist-Orb-Guide#choose-where-the-orb-lives)** · **[Set up the desktop Orb](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Desktop-Orb-Guide)** · **[Set up the SteamVR wrist panel](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/SteamVR-Wrist-Orb-Guide)**
+
+[Download Preview 5 for Windows](https://magicchatbox.com/downloads.html) or [read the release notes](https://github.com/BoiHanny/vrcosc-magicchatbox/releases/tag/native-v1.1.0-preview.5).
 
 ## What would you like to do?
 
