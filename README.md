@@ -15,13 +15,22 @@ MagicChatbox is a free Windows app that runs alongside VRChat. Type a message or
 
 [See MagicChatbox in action](https://magicchatbox.com/#examples) · [Set up your first chatbox](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Getting-Started-Guide) · [Browse all integrations](https://magicchatbox.com/integrations.html)
 
-## New in Preview 5 · Meet the Orb
+## New in Preview 6
+
+Mostly fixes: speech that listens better, lyrics that fit, and fewer surprises.
+
+- **Lyrics is switched on for everyone, once.** Switch it off and it stays off.
+- **Listen on the wrist and the Orb sends your words** when you stop talking. To check them first, open the audio settings on the Voice page and set it to **Put in my message first**.
+- **Your own mute always wins.** Automatic unmute is off until you turn it on.
+- **Page titles only show for Microsoft Edge.** Other browsers show only the app name.
+
+## Meet the Orb
 
 <img src="site/assets/img/orb-floating.png" align="right" width="34%" alt="The floating MagicChatbox Orb just above the Windows taskbar">
 
-Want a few big buttons instead of the full window? Turn on **Orb** beside the microphone. Close or minimize MagicChatbox and a little bubble stays on your desktop. Click it for controls, double-click to type or hold to talk. Click the taskbar icon to return to the full app.
+Want a few big buttons instead of the full window? Turn on **Orb** beside the microphone (new profiles start with it on in first setup). Close or minimize MagicChatbox and a little bubble stays on your desktop. Click it for controls, double-click to type or hold to talk. Click the taskbar icon to return to the full app.
 
-In SteamVR, wear the Orb like a watch, pin it in the corner of your view or leave it beside your favourite spot in the room. Walk up to open it and step away to fold it. Point with a controller or use optional eye tracking on supported setups. Gaze stays local and is never saved, logged or sent.
+In SteamVR, wear the Orb like a watch, pin it in the corner of your view or leave it beside your favourite spot in the room. Walk up to open it and step away to fold it. Point with a controller or use optional eye tracking on supported setups. The wrist panel asks before it uses your eyes. Gaze stays local and is never saved, logged or sent.
 
 <br clear="right">
 
@@ -35,7 +44,7 @@ In VR, grip the **six dots** to move the open panel. Grip the **Orb** to save a 
 
 **[Choose a spot](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/SteamVR-Wrist-Orb-Guide#choose-where-the-orb-lives)** · **[Set up the desktop Orb](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Desktop-Orb-Guide)** · **[Set up the SteamVR wrist panel](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/SteamVR-Wrist-Orb-Guide)**
 
-[Download Preview 5 for Windows](https://magicchatbox.com/downloads.html) or [read the release notes](https://github.com/BoiHanny/vrcosc-magicchatbox/releases/tag/native-v1.1.0-preview.5).
+[Download Preview 6 for Windows](https://magicchatbox.com/downloads.html) or [read the release notes](https://github.com/BoiHanny/vrcosc-magicchatbox/releases/tag/native-v1.1.0-preview.6).
 
 ## What would you like to do?
 
@@ -57,7 +66,7 @@ Keep the song title in view while the lyrics change. When you step away, switch 
 
 ### Connect the tools you already use
 
-In Preview 5, the new integrations start hidden. Open **Integrations** and reveal the ones you want. Choose the output for each one separately.
+Since Preview 5, the new integrations start hidden. Open **Integrations** and reveal the ones you want. Choose the output for each one separately.
 
 - **Streaming** — [Twitch](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Twitch-Guide), [YouTube Live](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/YouTube-Live-Guide), [Streamer.bot](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Streamer-bot-Guide), [VTube Studio](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/VTube-Studio-Guide) and [LiveSplit](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/LiveSplit-Guide)
 - **Audio and controls** — [Voicemod](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Voicemod-Guide), [Soundpad](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Soundpad-Guide), [Windows app audio](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Windows-App-Audio-Guide), [MIDI](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/MIDI-Controls-Guide) and [Stream Deck](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Stream-Deck-Guide)
