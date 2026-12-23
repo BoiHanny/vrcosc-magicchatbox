@@ -1,0 +1,79 @@
+/* Integrations: a directory of tools, then one tool at a time. Load after tour.css and shots.css. */
+.tools{padding-bottom:clamp(3rem,6vw,5rem)}
+.tools-head{padding-bottom:1.75rem}
+.tools-head .big-h1{max-width:20ch;margin-bottom:1.25rem}
+
+/* find by name */
+.dir-find{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem;margin:0 0 2.5rem}
+.dir-find[hidden],.dir-group[hidden],.dir li[hidden]{display:none}
+.dir-find label{font-weight:600;color:var(--text)}
+.dir-find input{width:min(24rem,100%);height:48px;padding:0 1rem;border:1px solid var(--line-strong);border-radius:11px;background:var(--raised);color:var(--text);font:400 1.05rem var(--ui);color-scheme:dark}
+.dir-find input::placeholder{color:var(--muted);opacity:1}
+.dir-find p{margin:0;color:var(--body)}
+/* one tool is open: its name leads the page */
+.js .tools:has(>.dir[hidden]) .dir-find{display:none}
+.js .tools:has(>.dir[hidden]) .tools-head{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%)}
+.js .tools:has(>.dir[hidden]){padding-top:1.25rem}
+
+/* the directory: groups with plain rows */
+.dir{columns:3;column-gap:3rem;scroll-margin-top:5rem}
+.dir-group{break-inside:avoid;margin:0 0 2.75rem}
+.dir h2{margin:0 0 .75rem;font:700 1.6rem/1.15 var(--disp);font-stretch:108%;letter-spacing:-.01em}
+.dir ul{list-style:none;margin:0;padding:0}
+.dir li{border-top:1px solid var(--line)}
+.dir li:last-child{border-bottom:1px solid var(--line)}
+.dir a{display:grid;grid-template-columns:36px minmax(0,1fr);gap:.1rem .9rem;padding:.8rem .5rem .85rem 0;color:var(--body);text-decoration:none}
+.dir a>:first-child{grid-row:1/3;width:36px;height:36px;margin-top:.1rem;border-radius:8px}
+.dir a>:first-child img{display:block;width:36px;height:36px;border-radius:8px}
+.dir .gl{display:grid;place-items:center;background:var(--panel);color:var(--text)}
+.dir .gl svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.dir b{font-weight:650;font-size:1.08rem;line-height:1.35;color:var(--text)}
+.dir a>span:last-child{font-size:.96rem;line-height:1.45}
+.dir a:hover{background:var(--raised)}
+.dir a:hover b{text-decoration:underline;text-decoration-color:var(--blush);text-underline-offset:.2em}
+.dir a:focus-visible{outline-offset:-2px}
+
+/* one tool */
+.tool-bar{scroll-margin-top:4.5rem;padding-bottom:.75rem;border-bottom:1px solid var(--line)}
+html:not(.js) .spot-sec{padding-top:3rem;margin-top:3rem;border-top:1px solid var(--line)}
+.tools .spot-head h2{font:750 clamp(2.4rem,1.6rem + 2.4vw,4rem)/1 var(--disp);font-stretch:112%;letter-spacing:-.03em}
+.tools .spot-head h2:focus{outline:none}
+.tools .spot h3{margin:0 0 .6rem;font:600 1.15rem/1.3 var(--ui);color:var(--text)}
+.tools .spot .one{font-size:1.2rem;margin-bottom:1.75rem}
+.tool-main{display:grid;grid-template:"pic say" auto "pic facts" 1fr/minmax(0,2.15fr) minmax(0,1fr);gap:1.75rem 2.5rem;align-items:start}
+.tool-main.no-pic{grid-template:"say facts" auto/minmax(0,1fr) minmax(0,1fr)}
+.tool-say{grid-area:say}
+.tool-say p:not(.bub p){margin:0}
+.js .tool-pic,.tool-pic{position:static;grid-area:pic;min-width:0;margin:0}
+.tool-facts{grid-area:facts}
+.tool-facts ul:not(.chips),.tool-facts ol,.spot .more ul{margin:0;padding-left:1.2rem}
+.tool-facts li:not(.chip){margin:0 0 .5rem}
+.tools .tool-facts *+h3{margin-top:1.75rem}
+.tool-names{margin-top:2.25rem}
+.tools .manifest{margin-top:2.25rem;padding-top:1.4rem;gap:1.2rem 2.5rem}
+.tools .manifest dt{font-size:1.05rem}
+.tools .manifest dd{font-size:1rem;color:var(--body)}
+.tool-shared{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 2.5rem;margin-top:2.25rem;padding-top:1.4rem;border-top:1px solid var(--line)}
+.tool-shared h3{grid-column:1/-1}
+.tool-shared p{margin:0}
+.spot .more{margin-top:1.75rem;border-bottom:1px solid var(--line)}
+.spot .more ul{columns:2;column-gap:2.5rem;padding-bottom:1rem}
+.spot .more li{break-inside:avoid;margin:0 0 .5rem}
+.tool-guide{margin:1.25rem 0 0}
+
+@media(max-width:62rem){
+  .dir{columns:2;column-gap:2.25rem}
+  .tool-main{grid-template:"say" auto "pic" auto "facts" auto/minmax(0,1fr)}
+  .tool-main.no-pic{grid-template:"say" auto "facts" auto/minmax(0,1fr)}
+  .js .tool-pic,.tool-pic{margin-inline:calc(var(--side)*-1)}
+  .tool-pic .pic-crop{border-radius:0}
+  .tool-pic .pic figcaption{padding-inline:var(--side) calc(var(--side) + 6rem)}
+  .tool-pic .pic-link::after{right:var(--side)}
+  .tool-pic .views{padding-inline:var(--side)}
+}
+@media(max-width:40rem){
+  .dir{columns:1}
+  .dir-find{margin-bottom:2rem}
+  .tool-shared{grid-template-columns:minmax(0,1fr);row-gap:.8rem}
+  .spot .more ul{columns:1}
+}
