@@ -581,7 +581,7 @@ html:not(.js) .recipes{display:none}
   .site-footer a,.textlink{display:inline-flex;align-items:center;min-height:44px}
   .closing-line .textlink,.fine .textlink{display:inline;min-height:0}
   .split{gap:1.25rem}
-  #heart .bpmrow{margin-top:.2rem}
+  #heart .bpmrow{margin-top:.8rem}
 }
 .bt.big{grid-column:1/-1}
 .bt.big .ph{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:center;padding:1.2rem 1.4rem}

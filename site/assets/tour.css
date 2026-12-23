@@ -40,7 +40,7 @@
   .js .deck-pics>.views{order:-1;height:3.25rem;padding:0}
   .js .deck .deck-pics:has(>.pic+.pic) .pic-crop img{max-height:calc(var(--pic-h) - 3.25rem)}
 }
-@media(hover:hover) and (pointer:fine){:root{--side:max(4vw - 7.5px,(100vw - 76rem - 15px)/2)}}
+@media(hover:hover) and (pointer:fine) and (min-width:40.01rem){:root{--side:max(4vw - 7.5px,(100vw - 76rem - 15px)/2)}}
 @media(max-width:62rem){
   .topic-head{grid-template-columns:minmax(0,1fr)}
   .deck{margin-right:var(--side)}
