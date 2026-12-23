@@ -255,7 +255,7 @@
   if (mx) {
     var M = [
       [['time', '05:42 PM'], ['status', 'Come say hi, I don\u2019t bite'], ['music', '\u266a Afterglow - MagicChatbox']],
-      [['heart', '\u2665 152 bpm Cardio \u00b7 212 kcal'], ['music', '\u266a Midnight Bloom - Luna Bay'], ['time', '06:10 PM']],
+      [['heart', '\u2665 139 bpm Cardio \u00b7 212 kcal'], ['music', '\u266a Midnight Bloom - Luna Bay'], ['time', '06:10 PM']],
       [['stream', '\u25cf Live on Twitch \u00b7 38 watching'], ['game', 'osu! \u00b7 98.4% \u00b7 412x combo'], ['pc', 'CPU 31% \u00b7 GPU 64%']],
       [['status', 'AFK, grabbing water'], ['time', 'Away for 4 min'], ['weather', '\u2601 7\u00b0C, light rain']]
     ];

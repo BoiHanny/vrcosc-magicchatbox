@@ -40,7 +40,7 @@
   .js .deck-pics>.views{order:-1;height:3.25rem;padding:0}
   .js .deck .deck-pics:has(>.pic+.pic) .pic-crop img{max-height:calc(var(--pic-h) - 3.25rem)}
 }
-@media(hover:hover) and (pointer:fine){:root{--side:max(4vw,(100vw - 76rem - 15px)/2)}}
+@media(hover:hover) and (pointer:fine){:root{--side:max(4vw - 7.5px,(100vw - 76rem - 15px)/2)}}
 @media(max-width:62rem){
   .topic-head{grid-template-columns:minmax(0,1fr)}
   .deck{margin-right:var(--side)}
@@ -64,6 +64,7 @@
 .gal-pick button[aria-current]{opacity:1;box-shadow:0 0 0 3px var(--blush)}
 .gal-pick button:focus-visible{opacity:1;outline:3px solid #fff;outline-offset:3px}
 .gal-pick img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.gal-pick img[src*="lyrics-floating"]{object-fit:contain;object-position:50%}
 @media(min-width:62.01rem){.js .gal .pic-crop{height:clamp(24rem,100vh - 22rem,44rem)}.js .gal .pic-crop img{max-height:clamp(24rem,100vh - 22rem,44rem)}}
 @media(max-width:40rem){.gal-pick button{width:4.6rem;height:3rem}.gal-pick{gap:.5rem}}
 

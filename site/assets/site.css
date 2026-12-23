@@ -579,6 +579,7 @@ details.more{margin-top:1.2rem}
 html:not(.js) .recipes{display:none}
 @media(max-width:40rem){
   .site-footer a,.textlink{display:inline-flex;align-items:center;min-height:44px}
+  .closing-line .textlink,.fine .textlink{display:inline;min-height:0}
   .split{gap:1.25rem}
   #heart .bpmrow{margin-top:.2rem}
 }
@@ -700,12 +701,11 @@ html:not(.js) .slot{pointer-events:none;border-color:var(--line-strong);backgrou
 .spot.textonly .stage::before{content:"Line it writes";font:700 .8rem var(--ui);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .spot.textonly .stage .writes h3{display:none}
 .spot.textonly .stage .bub{font-size:1.3rem;padding:1.2rem 1.5rem;max-width:34rem}
-details.fold{margin-top:2rem}
-details.fold>summary{font-size:1.05rem}
+details.fold{margin-top:0}
+details.fold>summary{padding-block:.8rem;font-size:1.05rem}
 @media(max-width:40rem){
   #heart .heart-col .stage{display:none}
-  .runrow .sw{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:.2rem}
-  .runrow .sw button{flex:none}
+  .runrow .sw{flex-wrap:wrap;overflow-x:visible;padding-bottom:0}
   .rsum>div{grid-template-columns:4.6rem minmax(0,1fr)}
 }
 

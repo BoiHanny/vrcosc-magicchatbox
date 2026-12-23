@@ -9,7 +9,7 @@
 .under .goal-demo:has(.themes9){padding:0;border:0;border-radius:0;background:none}
 .under .themes9{grid-template-columns:repeat(auto-fill,150px);gap:.7rem}
 @media(max-width:62rem){.under .themes9{grid-template-columns:repeat(auto-fill,minmax(min(150px,45%),1fr))}}
-.under .stylepv img{max-width:34rem}
+.under .stylepv img{width:auto;max-width:min(100%,352px)}
 
 /* Shockers and adult integrations: text with a small icon */
 .under .gcards{gap:2rem}

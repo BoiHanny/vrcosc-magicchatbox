@@ -31,7 +31,7 @@
       '<strong>'+['Warm-up','Cardio','Peak'][i]+'</strong>';
   }
   function voice(i) {
-    return waveform(38,14)+'<span>“Meet me by the DJ booth!”</span><strong lang="'+['en','ja','es'][i]+'">'+['Meet me by the DJ booth!','DJブースのそばで会おう！','¡Nos vemos en la cabina del DJ!'][i]+'</strong>';
+    return waveform(38,14)+(i?'<span>“Meet me by the DJ booth!”</span>':'')+'<strong lang="'+['en','ja','es'][i]+'">'+['Meet me by the DJ booth!','DJブースのそばで会おう！','¡Nos vemos en la cabina del DJ!'][i]+'</strong>';
   }
   function stats(i) {
     const sets = [
