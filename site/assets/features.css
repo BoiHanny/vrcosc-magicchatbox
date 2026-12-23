@@ -1,0 +1,27 @@
+/* Features page. Load after site.css, tour.css and shots.css. */
+.under>*{min-width:0}
+.under>div>.goal-demo+*,.under>div>.gcards+*,.under>div>.feat-note+*,.under>div>.show-demo+*{margin-top:1.75rem}
+.under>div>p+h3{margin-top:1.75rem}
+.under .needs+p{margin-top:1.2rem}
+.under .gcard p,.under .feat-note p{margin:0}
+
+/* nine themes at their own size, no box around them */
+.under .goal-demo:has(.themes9){padding:0;border:0;border-radius:0;background:none}
+.under .themes9{grid-template-columns:repeat(auto-fill,150px);gap:.7rem}
+@media(max-width:62rem){.under .themes9{grid-template-columns:repeat(auto-fill,minmax(min(150px,45%),1fr))}}
+.under .stylepv img{max-width:34rem}
+
+/* Shockers and adult integrations: text with a small icon */
+.under .gcards{gap:2rem}
+.under .gcard{height:auto;padding:0;border:0;border-radius:0;background:none}
+.under .gcard .gimg.ico{display:block;justify-self:start;width:42px;margin:0;height:auto;min-height:0;aspect-ratio:auto;padding:0;border:0;background:none}
+.under .gcard .gimg.ico::after{display:none}
+.under .gcard .gimg.ico :is(img,.gl-lg){width:42px;height:42px;margin:0}
+.under .gcard .gimg.ico .gl-lg{display:grid;place-items:center}
+.under .gcard :is(h3,p,.adult-act){margin:0;padding-inline:0}
+
+/* a link inside a sentence keeps the line height */
+.under .in-text{display:inline;min-height:0}
+
+/* only the Live panel of the Composer picture, in the middle */
+.deck .pic-crop[data-crop=live] img[src$="/composer-simple.png"]{--mh:270;clip-path:inset(0 0 0 81.1%);left:calc(50cqw - var(--iw)*(var(--rx) + var(--rw)/2)/var(--nw))}

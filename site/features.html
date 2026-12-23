@@ -29,6 +29,9 @@
 <link rel="canonical" href="https://magicchatbox.com/features.html">
 <link rel="preload" href="assets/fonts/anybody-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/tour.css">
+<link rel="stylesheet" href="assets/shots.css">
+<link rel="stylesheet" href="assets/features.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -37,14 +40,16 @@
 <a class="brand" href="/"><img src="assets/img/logo-128.png" width="30" height="30" alt=""><span>MagicChatbox</span></a>
 <nav class="mnav" aria-label="Main">
 <ul class="mnav-list">
-<li class="mnav-group"><button class="mnav-btn is-current" type="button" aria-expanded="false" aria-controls="m-product"><span>Product</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></button><div class="mnav-panel" id="m-product" hidden><ul><li><a href="features.html" aria-current="page"><b>Features</b><span>Chatbox, avatar, heart rate, Voice &amp; AI, the Orb, streaming and hardware</span></a></li><li><a href="integrations.html"><b>Integrations</b><span>All integrations and what each one reads</span></a></li><li><a href="roadmap.html"><b>Roadmap</b><span>Where we are going. Plans, not promises</span></a></li></ul></div></li>
-<li class="mnav-group"><button class="mnav-btn" type="button" aria-expanded="false" aria-controls="m-company"><span>Company</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></button><div class="mnav-panel" id="m-company" hidden><ul><li><a href="how-we-build.html"><b>How we build</b><span>From idea to a signed release</span></a></li><li><a href="trust.html"><b>Trust &amp; security</b><span>Signing, closed source and what we answer for</span></a></li><li><a href="community.html"><b>Community</b><span>The Discord and the team behind it</span></a></li><li><a href="contact.html"><b>Contact</b><span>Who to talk to, and how to reach them</span></a></li><li><a href="adults.html"><b>Adult integrations (18+)</b><span>For adults only: our stance and how we check</span></a></li></ul></div></li>
+<li><a class="mnav-link" href="tour.html">Tour</a></li>
+<li><a class="mnav-link is-current" href="features.html" aria-current="page">Features</a></li>
+<li><a class="mnav-link" href="integrations.html">Integrations</a></li>
+<li><a class="mnav-link" href="https://github.com/BoiHanny/vrcosc-magicchatbox/wiki" target="_blank" rel="noopener noreferrer">Guides<span class="vh"> (opens in a new tab)</span></a></li>
+<li class="mnav-group"><button class="mnav-btn" type="button" aria-expanded="false" aria-controls="m-more"><span>More</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></button><div class="mnav-panel" id="m-more" hidden><ul><li><a href="roadmap.html"><b>Roadmap</b><span>Where we are going. Plans, not promises</span></a></li><li><a href="how-we-build.html"><b>How we build</b><span>From idea to a signed release</span></a></li><li><a href="trust.html"><b>Trust &amp; security</b><span>Signing, closed source and what we answer for</span></a></li><li><a href="community.html"><b>Community</b><span>The Discord and the team behind it</span></a></li><li><a href="contact.html"><b>Contact</b><span>Who to talk to and how to reach us</span></a></li><li><a href="adults.html"><b>Adult integrations (18+)</b><span>For adults only: our stance and how we check</span></a></li></ul></div></li>
 </ul>
 </nav>
 <div class="hdr-end">
 <a class="ibtn" href="https://github.com/BoiHanny/vrcosc-magicchatbox" aria-label="GitHub (opens in a new tab)" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg></a>
 <a class="ibtn" href="https://discord.gg/magicchatbox" aria-label="Discord (opens in a new tab)" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M5 4h14a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3h-6.5L8 22v-3H5a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3zm4 6.2a1.4 1.6 0 1 0 0 3.2 1.4 1.6 0 0 0 0-3.2zm6 0a1.4 1.6 0 1 0 0 3.2 1.4 1.6 0 0 0 0-3.2z"/></svg></a>
-<a class="ibtn" href="https://github.com/BoiHanny/vrcosc-magicchatbox/wiki" aria-label="Guides (opens in a new tab)" title="Guides" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.25" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M12 10.8v5.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="7.6" r="1.25" fill="currentColor"/></svg></a>
 <a class="btn btn-primary btn-sm" href="downloads.html">Download</a>
 <button class="menu-btn" type="button" aria-expanded="false" aria-controls="drawer"><svg class="bars" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg><span>Menu</span></button>
 <a class="btn btn-quiet btn-sm noscript-all" href="#site-footer">All pages</a>
@@ -52,9 +57,7 @@
 </div>
 <div class="drawer" id="drawer" hidden>
 <div class="wrap">
-<nav aria-label="Product"><p class="grp">Product</p><ul><li><a href="features.html" aria-current="page">Features</a></li><li><a href="integrations.html">Integrations</a></li><li><a href="roadmap.html">Roadmap</a></li><li><a href="downloads.html">Downloads</a></li></ul></nav>
-<nav aria-label="Company"><p class="grp">Company</p><ul><li><a href="how-we-build.html">How we build</a></li><li><a href="trust.html">Trust &amp; security</a></li><li><a href="community.html">Community</a></li><li><a href="contact.html">Contact</a></li><li><a href="adults.html">Adult integrations (18+)</a></li></ul></nav>
-<nav aria-label="Elsewhere"><p class="grp">Elsewhere</p><ul><li><a class="dr-info" href="https://github.com/BoiHanny/vrcosc-magicchatbox/wiki" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.25" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M12 10.8v5.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="7.6" r="1.25" fill="currentColor"/></svg>Guides<span class="vh"> (opens in a new tab)</span></a></li></ul></nav>
+<nav aria-label="Menu"><ul><li><a href="tour.html">Tour</a></li><li><a href="features.html" aria-current="page">Features</a></li><li><a href="integrations.html">Integrations</a></li><li><a href="https://github.com/BoiHanny/vrcosc-magicchatbox/wiki" target="_blank" rel="noopener noreferrer">Guides<span class="vh"> (opens in a new tab)</span></a></li><li><a href="roadmap.html">Roadmap</a></li><li><a href="how-we-build.html">How we build</a></li><li><a href="trust.html">Trust &amp; security</a></li><li><a href="community.html">Community</a></li><li><a href="contact.html">Contact</a></li><li><a href="adults.html">Adult integrations (18+)</a></li><li><a href="downloads.html">All downloads</a></li></ul></nav>
 <div class="dr-row"><a href="https://github.com/BoiHanny/vrcosc-magicchatbox" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>GitHub<span class="vh"> (opens in a new tab)</span></a><a href="https://discord.gg/magicchatbox" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M5 4h14a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3h-6.5L8 22v-3H5a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3zm4 6.2a1.4 1.6 0 1 0 0 3.2 1.4 1.6 0 0 0 0-3.2zm6 0a1.4 1.6 0 1 0 0 3.2 1.4 1.6 0 0 0 0-3.2z"/></svg>Discord<span class="vh"> (opens in a new tab)</span></a></div>
 <a class="btn btn-primary btn-lg" href="downloads.html">Download for Windows</a>
 </div>
@@ -62,204 +65,591 @@
 </header>
 <main id="main">
 <div class="wrap"><section class="page-head" aria-labelledby="top-h">
-<p class="eyebrow">Features</p>
 <h1 id="top-h">Use the part you came for.</h1>
-<p class="lead">MagicChatbox is a set of separate parts. Turn on the ones you want; the rest stay off. Each goal below says what it needs and what it leaves alone.</p>
+<p class="lead">MagicChatbox is a set of separate parts. Turn on the ones you want; the rest stay off. Each part below says what it needs and what it leaves alone.</p>
 </section></div>
-<nav class="jump" aria-label="Goals on this page"><div class="wrap"><ul><li><a href="#chatbox">Chatbox</a></li><li><a href="#avatar">Avatar and parameters</a></li><li><a href="#heart">Heart rate</a></li><li><a href="#voice">Voice &amp; AI</a></li><li><a href="#orb">Orb &amp; VR</a></li><li><a href="#streaming">Streaming</a></li><li><a href="#hardware">Hardware</a></li></ul></div></nav>
-<section class="goal" id="chatbox" aria-labelledby="h-chatbox">
-<div class="wrap"><div class="goal-grid">
-<div class="goal-side">
-<p class="goal-no">Goal 1 of 7</p>
-<h2 id="h-chatbox">Chatbox</h2>
-<p class="promise">One line above your head, laid out your way.</p>
-<p class="blurb">Where MagicChatbox started. Time, status, song and more on one looping timeline, with a room check so it fits.</p>
-<div class="only"><h3>Only this?</h3><p><b>Needs</b>VRChat with OSC turned on.</p><p><b>Leaves alone</b>Heart rate, voice and streaming tools, until you turn them on.</p></div>
-<p class="rg"><a class="textlink" href="https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Chatbox-Guide" target="_blank" rel="noopener noreferrer">Guide<span class="vh"> (opens in a new tab)</span></a></p>
+<nav class="jump" aria-label="Topics on this page"><div class="wrap"><ul><li><a href="#chatbox">Chatbox</a></li><li><a href="#avatar">Avatar and parameters</a></li><li><a href="#heart">Heart rate</a></li><li><a href="#voice">Voice &amp; AI</a></li><li><a href="#orb">Orb &amp; VR</a></li><li><a href="#streaming">Streaming</a></li><li><a href="#hardware">Hardware</a></li></ul></div></nav>
+<section class="topic" id="chatbox" aria-labelledby="h-chatbox" data-album="chatbox" data-album-name="Chatbox" data-guide="https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Chatbox-Guide" data-guide-name="Chatbox guide">
+<div class="topic-head"><h2 id="h-chatbox">Chatbox</h2><p>One line above your head, laid out your way. Where MagicChatbox started. Time, status, song and more on one looping timeline, with a room check so it fits.</p></div>
+<div class="deck">
+<ul class="deck-list">
+<li class="deck-item is-open">
+<h3><button class="deck-btn" type="button" aria-expanded="true" aria-controls="d-chatbox-1">Pick what goes above your head</button></h3>
+<div class="deck-body" id="d-chatbox-1">
+<div class="deck-text"><p>Turn on your song, status and time in Easy mode. Show them together or take turns. Switch off Easy to give each item its own place on the timeline.</p></div>
+<div class="deck-pics">
+<figure class="pic"><a class="pic-link" href="assets/img/composer-simple.png" data-pic="composer-simple"><span class="pic-crop"><img src="assets/img/composer-simple.png" width="1660" height="990" alt="Composer in Easy mode with switches for status, time, song and more, beside the Live panel with a sample line" loading="lazy" decoding="async"></span></a><figcaption>Switch on the lines you want. The panel on the right shows the exact line.</figcaption></figure>
 </div>
-<div class="goal-main">
-<ul class="gcards"><li class="wide"><div class="gcard"><a class="screen-link" href="assets/img/composer-simple.png"><img width="1660" height="990" loading="lazy" src="assets/img/composer-simple.png" alt="Easy Composer with a live dance night preview"></a><h3>Pick what goes above your head</h3><p>Turn on your song, status and time in Easy mode. Show them together or take turns. Switch off Easy to give each item its own place on the timeline.</p></div></li><li><div class="gcard"><div class="gimg fit" style="justify-items:stretch"><div class="roomwrap"><div class="roomrow"><span class="chip">144 characters in a VRChat chatbox</span></div><div><div class="room"><i></i></div><p class="cap">Fits on one row</p></div><div><div class="room w"><i></i></div><p class="cap">Takes 2 rows</p></div><div><div class="room l"><i></i></div><p class="cap">Long: will scroll</p></div></div></div><h3>Room check</h3><p>Counts characters the way VRChat does: 144 characters, 9 lines, and an emoji costs 2. You see whether a line fits before you send it.</p></div></li><li><div class="gcard"><a class="panel-detail" href="assets/img/composer-simple.png"><img width="1660" height="990" loading="lazy" src="assets/img/composer-simple.png" alt="Live panel with Midnight Bloom, Neon Garden and 132 bpm"></a><h3>The Live panel</h3><p>Open the side panel to check the exact line being sent, where it goes and how full it is. Your status set and Away sit under it.</p></div></li><li id="look"><div class="gcard"><div class="gimg vid"><video data-loop muted loop playsinline preload="none" width="494" height="144" poster="assets/media/theme-cycle-bubble-poster.webp" aria-label="The chatbox bubble cycling through themes"><source src="assets/media/theme-cycle-bubble.webm" type="video/webm"><source src="assets/media/theme-cycle-bubble.mp4" type="video/mp4"></video></div><h3>Chatbox themes and sixteen looks</h3><p>Built-in chatbox themes, or build your own from frames and effects. Pick one of sixteen looks for the app, or choose one hue and the rest follows.</p></div></li><li id="away"><div class="gcard"><div class="gimg fit"><img src="assets/cut/ui-away-card.webp" width="495" height="120" alt="The Away card with the Classic message style" loading="lazy" decoding="async"></div><h3>Status sets and Away</h3><p>Named sets of your own lines that rotate in order or shuffled. Away starts when you stop moving or when VRChat says so, with a message that counts the minutes.</p></div></li><li class="wide"><div class="gcard"><a class="draft-detail" href="assets/img/voice-dictate.png"><img width="1660" height="990" loading="lazy" src="assets/img/voice-dictate.png" alt="Dictating a message about meeting by the DJ booth"></a><h3>Speak a draft before sending it</h3><p>Hold the microphone while you talk. Release to check the text, edit it and read the destination above the box. Use the arrow beside Send for one message.</p></div></li></ul><div class="goal-demo"><h3>Nine built-in themes</h3><div class="themes9"><figure><img class="cut" src="assets/cut/theme-default.webp" width="150" height="143" alt="Default chatbox theme" loading="lazy" decoding="async"><figcaption>Default</figcaption></figure><figure><img class="cut" src="assets/cut/theme-neon-card.webp" width="150" height="143" alt="Neon Card chatbox theme" loading="lazy" decoding="async"><figcaption>Neon Card</figcaption></figure><figure><img class="cut" src="assets/cut/theme-terminal.webp" width="150" height="143" alt="Terminal chatbox theme" loading="lazy" decoding="async"><figcaption>Terminal</figcaption></figure><figure><img class="cut" src="assets/cut/theme-cozy-garden.webp" width="150" height="143" alt="Cozy Garden chatbox theme" loading="lazy" decoding="async"><figcaption>Cozy Garden</figcaption></figure><figure><img class="cut" src="assets/cut/theme-now-playing.webp" width="150" height="143" alt="Now Playing chatbox theme" loading="lazy" decoding="async"><figcaption>Now Playing</figcaption></figure><figure><img class="cut" src="assets/cut/theme-retro-blocks.webp" width="150" height="143" alt="Retro Blocks chatbox theme" loading="lazy" decoding="async"><figcaption>Retro Blocks</figcaption></figure><figure><img class="cut" src="assets/cut/theme-marquee-bar.webp" width="150" height="143" alt="Marquee Bar chatbox theme" loading="lazy" decoding="async"><figcaption>Marquee Bar</figcaption></figure><figure><img class="cut" src="assets/cut/theme-quiet.webp" width="150" height="143" alt="Quiet chatbox theme" loading="lazy" decoding="async"><figcaption>Quiet</figcaption></figure><figure><img class="cut" src="assets/cut/theme-starfield.webp" width="150" height="143" alt="Starfield chatbox theme" loading="lazy" decoding="async"><figcaption>Starfield</figcaption></figure></div></div><div class="also"><h3>Also included</h3><ul class="caps"><li>Separate lane choices for Desktop and for VR</li><li>Live: what you change goes out with the next send, with no Save button</li><li>Lane states: included, later, no data, off or needs setup</li><li>Transitions between lines: cut, fade or dip</li><li>A send pace that keeps VRChat happy, and a time for each line</li><li>Three frame borders and text effects</li><li>Build a theme from glyph patterns, spacers and effects</li><li>A calmer-visuals switch, and your own saved looks</li></ul></div><div class="goal-end"><p>You can use the chatbox on its own.</p><a class="btn btn-quiet" href="downloads.html">Download for Windows</a></div>
 </div>
-</div></div>
+</li>
+<li class="deck-item">
+<h3><button class="deck-btn" type="button" aria-expanded="false" aria-controls="d-chatbox-2">Check the exact line</button></h3>
+<div class="deck-body" id="d-chatbox-2">
+<div class="deck-text"><p>Open the side panel to check the exact line being sent, where it goes and how full it is. Your status set and Away sit under it.</p><p>Room check counts characters the way VRChat does: 144 characters, 9 lines, and an emoji costs 2. You see whether a line fits before you send it.</p><div class="roomwrap"><div class="roomrow"><span class="chip">144 characters in a VRChat chatbox</span></div><div><div class="room"><i></i></div><p class="cap">Fits on one row</p></div><div><div class="room w"><i></i></div><p class="cap">Takes 2 rows</p></div><div><div class="room l"><i></i></div><p class="cap">Long: will scroll</p></div></div></div>
+<div class="deck-pics">
+<figure class="pic"><a class="pic-link" href="assets/img/composer-simple.png" data-pic="composer-simple"><span class="pic-crop" data-crop="live"><img src="assets/img/composer-simple.png" width="1660" height="990" alt="Composer in Easy mode with switches for status, time, song and more, beside the Live panel with a sample line" loading="lazy" decoding="async"></span></a><figcaption>Switch on the lines you want. The panel on the right shows the exact line.</figcaption></figure>
+</div>
+</div>
+</li>
+<li class="deck-item" id="away">
+<h3><button class="deck-btn" type="button" aria-expanded="false" aria-controls="d-chatbox-3">Set a status and an away message</button></h3>
+<div class="deck-body" id="d-chatbox-3">
+<div class="deck-text"><p>Named sets of your own lines that rotate in order or shuffled. Away starts when you stop moving or when VRChat says so, with a message that counts the minutes.</p></div>
+<div class="deck-pics">
+<figure class="pic"><a class="pic-link" href="assets/cut/core-away-settings.webp" data-pic="core-away-settings" data-guide="https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Status-and-Away-Guide" data-guide-name="Status and Away guide"><span class="pic-crop"><img src="assets/cut/core-away-settings.webp" width="648" height="597" alt="Away settings: when to go away, the short away line and the idle time" loading="lazy" decoding="async"></span></a><figcaption>Choose when you count as away and what your friends read.</figcaption></figure>
+</div>
+</div>
+</li>
+<li class="deck-item">
+<h3><button class="deck-btn" type="button" aria-expanded="false" aria-controls="d-chatbox-4">Let counters take turns</button></h3>
+<div class="deck-body" id="d-chatbox-4">
+<div class="deck-text"><p>A scoreboard takes turns in your chatbox, pinned, rotating or in the spotlight.</p></div>
+<div class="deck-pics">
+<figure class="pic"><a class="pic-link" href="assets/cut/core-scoreboard-lineup.webp" data-pic="core-scoreboard-lineup" data-guide="https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Scoreboard-Guide" data-guide-name="Scoreboard guide"><span class="pic-crop"><img src="assets/cut/core-scoreboard-lineup.webp" width="648" height="321" alt="Scoreboard lineup with a Jumps counter set to Rotation" loading="lazy" decoding="async"></span></a><figcaption>Pin a counter, let it rotate or give it the spotlight.</figcaption></figure>
+</div>
+</div>
+</li>
+<li class="deck-item" id="look">
+<h3><button class="deck-btn" type="button" aria-expanded="false" aria-controls="d-chatbox-5">Pick one of sixteen looks</button></h3>
+<div class="deck-body" id="d-chatbox-5">
+<div class="deck-text"><p>Built-in chatbox themes, or build your own from frames and effects. Pick one of sixteen looks for the app, or choose one hue and the rest follows.</p></div>
+<div class="deck-pics">
+<figure class="pic"><a class="pic-link" href="assets/cut/core-appearance-looks.webp" data-pic="core-appearance-looks" data-guide="https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Themes-and-Looks-Guide" data-guide-name="Themes and Looks guide"><span class="pic-crop"><img src="assets/cut/core-appearance-looks.webp" width="658" height="411" alt="Sixteen colour looks for the app, from Midnight to Clarity" loading="lazy" decoding="async"></span></a><figcaption>Sixteen looks for the app itself.</figcaption></figure>
+</div>
+</div>
+</li>
+<li class="deck-item">
+<h3><button class="deck-btn" type="button" aria-expanded="false" aria-controls="d-chatbox-6">Add the time and the weather</button></h3>
+<div class="deck-body" id="d-chatbox-6">
+<div class="deck-text"><p>Show your clock in your format. Pick a place and how often to check the weather.</p></div>
+<div class="deck-pics">
+<figure class="pic" data-view="Time"><a class="pic-link" href="assets/cut/int-time-page.webp" data-pic="int-time-page" data-guide="https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Time-and-Weather-Guide" data-guide-name="Time and Weather guide"><span class="pic-crop"><img src="assets/cut/int-time-page.webp" width="652" height="948" alt="Time settings with a sample clock line and format choices" loading="lazy" decoding="async"></span></a><figcaption>Your clock, in your format.</figcaption></figure>
+<figure class="pic" data-view="Weather"><a class="pic-link" href="assets/cut/int-weather-page.webp" data-pic="int-weather-page" data-guide="https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Time-and-Weather-Guide" data-guide-name="Time and Weather guide"><span class="pic-crop"><img src="assets/cut/int-weather-page.webp" width="652" height="852" alt="Weather settings with the place, the update time and the line" loading="lazy" decoding="async"></span></a><figcaption>Pick a place and how often to check the weather.</figcaption></figure>
+</div>
+</div>
+</li>
+</ul>
+</div>
+<div class="under">
+<div>
+<dl class="needs">
+<div><dt>Needs</dt><dd>VRChat with OSC turned on.</dd></div>
+<div><dt>Leaves alone</dt><dd>Heart rate, voice and streaming tools, until you turn them on.</dd></div>
+</dl>
+<p><a class="textlink" href="https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Chatbox-Guide" target="_blank" rel="noopener noreferrer">Chatbox guide<span class="vh"> (opens in a new tab)</span></a></p>
+<p>You can use the chatbox on its own.</p>
+<p><a class="textlink" href="downloads.html">Download for Windows</a></p>
+</div>
+<div>
+<div class="goal-demo"><h3>Nine built-in themes</h3>
+<div class="themes9"><figure><img class="cut" src="assets/cut/theme-default.webp" width="150" height="143" alt="Default chatbox theme" loading="lazy" decoding="async"><figcaption>Default</figcaption></figure><figure><img class="cut" src="assets/cut/theme-neon-card.webp" width="150" height="143" alt="Neon Card chatbox theme" loading="lazy" decoding="async"><figcaption>Neon Card</figcaption></figure><figure><img class="cut" src="assets/cut/theme-terminal.webp" width="150" height="143" alt="Terminal chatbox theme" loading="lazy" decoding="async"><figcaption>Terminal</figcaption></figure><figure><img class="cut" src="assets/cut/theme-cozy-garden.webp" width="150" height="143" alt="Cozy Garden chatbox theme" loading="lazy" decoding="async"><figcaption>Cozy Garden</figcaption></figure><figure><img class="cut" src="assets/cut/theme-now-playing.webp" width="150" height="143" alt="Now Playing chatbox theme" loading="lazy" decoding="async"><figcaption>Now Playing</figcaption></figure><figure><img class="cut" src="assets/cut/theme-retro-blocks.webp" width="150" height="143" alt="Retro Blocks chatbox theme" loading="lazy" decoding="async"><figcaption>Retro Blocks</figcaption></figure><figure><img class="cut" src="assets/cut/theme-marquee-bar.webp" width="150" height="143" alt="Marquee Bar chatbox theme" loading="lazy" decoding="async"><figcaption>Marquee Bar</figcaption></figure><figure><img class="cut" src="assets/cut/theme-quiet.webp" width="150" height="143" alt="Quiet chatbox theme" loading="lazy" decoding="async"><figcaption>Quiet</figcaption></figure><figure><img class="cut" src="assets/cut/theme-starfield.webp" width="150" height="143" alt="Starfield chatbox theme" loading="lazy" decoding="async"><figcaption>Starfield</figcaption></figure></div>
+</div>
+<div class="rows">
+<details><summary>More in Chatbox</summary>
+<h4>Speak a draft before sending it</h4>
+<p>Hold the microphone while you talk. Release to check the text, edit it and read the destination above the box. Use the arrow beside Send for one message.</p>
+<p><a class="textlink" href="#voice">See Voice &amp; AI</a></p>
+<h4>Also included</h4>
+<ul class="caps"><li>Separate lane choices for Desktop and for VR</li><li>Live: what you change goes out with the next send, with no Save button</li><li>Lane states: included, later, no data, off or needs setup</li><li>Transitions between lines: cut, fade or dip</li><li>A send pace that keeps VRChat happy, and a time for each line</li><li>Three frame borders and text effects</li><li>Build a theme from glyph patterns, spacers and effects</li><li>A calmer-visuals switch, and your own saved looks</li></ul>
+</details>
+</div>
+</div>
+</div>
 </section>
-<section class="goal" id="avatar" aria-labelledby="h-avatar">
-<div class="wrap"><div class="goal-grid">
-<div class="goal-side">
-<p class="goal-no">Goal 2 of 7</p>
-<h2 id="h-avatar">Avatar and parameters</h2>
-<p class="promise">Make your avatar react.</p>
-<p class="blurb">Avatar Link reads values from VRChat. Use a nose touch as a trigger to count one boop. For a glow that follows your microphone volume, set up a Live Link and choose a glow parameter your avatar supports.</p>
-<div class="only"><h3>Only this?</h3><p><b>Needs</b>VRChat with OSC on, and an avatar that has parameters.</p><p><b>Leaves alone</b>The chatbox. Reading and writing are separate switches, both off until you allow them.</p></div>
-<p class="rg"><a class="textlink" href="https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Live-Links-Guide">Build a Live Link</a></p>
-<p class="rg"><a class="textlink" href="https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Reactions-Guide" target="_blank" rel="noopener noreferrer">Set up a trigger<span class="vh"> (opens in a new tab)</span></a></p>
+<section class="topic" id="avatar" aria-labelledby="h-avatar" data-album="avatar" data-album-name="Avatar and parameters" data-guide="https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Reactions-Guide" data-guide-name="Reactions guide">
+<div class="topic-head"><h2 id="h-avatar">Avatar and parameters</h2><p>Make your avatar react. Avatar Link reads values from VRChat. Use a nose touch as a trigger to count one boop. For a glow that follows your microphone volume, set up a Live Link and choose a glow parameter your avatar supports.</p></div>
+<div class="deck">
+<ul class="deck-list">
+<li class="deck-item is-open" id="avatar-link">
+<h3><button class="deck-btn" type="button" aria-expanded="true" aria-controls="d-avatar-1">Link your avatar</button></h3>
+<div class="deck-body" id="d-avatar-1">
+<div class="deck-text"><p>Reads your avatar and lists its parameters. Writing to them is a separate switch, and both stay off until you allow them.</p></div>
+<div class="deck-pics">
+<figure class="pic"><a class="pic-link" href="assets/cut/int-avatar-access-page.webp" data-pic="int-avatar-access-page" data-guide="https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Avatar-Link-Guide" data-guide-name="Avatar Link guide"><span class="pic-crop"><img src="assets/cut/int-avatar-access-page.webp" width="652" height="739" alt="Avatar access settings with separate switches for reading and changing" loading="lazy" decoding="async"></span></a><figcaption>Reading and changing your avatar are separate switches.</figcaption></figure>
 </div>
-<div class="goal-main">
-<ul class="gcards"><li id="avatar-link"><div class="gcard"><div class="gimg"><img src="assets/cut/int-avatar-access-page.webp" width="652" height="739" alt="The Avatar link access page: what MagicChatbox may read and write on your avatar" loading="lazy" decoding="async"></div><h3>Avatar link</h3><p>Reads your avatar and lists its parameters. Writing to them is a separate switch, and both stay off until you allow them.</p></div></li><li id="reactions"><div class="gcard"><div class="gimg"><img src="assets/cut/react-editor-review.webp" width="954" height="524" alt="The reaction editor on Review" loading="lazy" decoding="async"></div><h3>Reactions</h3><p>Run an action when something happens: 20 kinds of moment, checks in plain words, and actions across the chatbox, your avatar, sound, your stream and your apps. Simulate before you save: a test run sends nothing to VRChat.</p><p class="eg"><span>In your chatbox</span>Someone boops you: a counter goes up and a sound plays.</p></div></li><li id="live-links"><div class="gcard"><div class="gimg"><img src="assets/cut/livelinks-library.webp" width="946" height="510" alt="The Live links library with four running links and their live bars" loading="lazy" decoding="async"></div><h3>Live links</h3><p>Keep an avatar value following a live value, such as your voice level or heart rate. Smooth or on and off, from instant to slow, with four curve shapes.</p><p class="eg"><span>In your chatbox</span>Your heart rate climbs and your avatar blushes more.</p></div></li><li><div class="gcard"><h3>The Changes page</h3><p>Record, do the thing on your avatar, and see what moved. A quick way to find the parameter you want to drive.</p></div></li><li id="counters"><div class="gcard"><div class="gimg"><img src="assets/cut/counters-page.webp" width="946" height="702" alt="The Counters page: Boops, Jumps with a session goal, and Raids" loading="lazy" decoding="async"></div><h3>Counters and the scoreboard</h3><p>Counters with goals and streaks, such as boops or jumps. A scoreboard takes turns in your chatbox, pinned, rotating or in the spotlight.</p></div></li><li><div class="gcard"><div class="gimg"><img src="assets/cut/livelinks-recipes.webp" width="694" height="534" alt="The starter picker: Glow when I talk, Blush with my heart rate, Wag when I move, On while music plays, On while OBS records" loading="lazy" decoding="async"></div><h3>Starters to begin from</h3><p>Reactions and live links both come with starters to begin from, such as Glow when I talk and Blush with my heart rate.</p></div></li></ul><div class="goal-demo"><h3>Try a live link shape</h3><div data-curvegroup><div class="lbrow"><span>Link</span><div class="recipes" role="group" aria-label="Starter live links"><button class="chip is-btn" type="button" data-recipe data-lo="quiet" data-hi="loud" data-watch="Voice" data-set="Glow" data-x="0.5" aria-pressed="false">Glow when I talk</button><button class="chip is-btn" type="button" data-recipe data-lo="70" data-hi="150" data-watch="Heart rate" data-set="Blush" data-x="0.675" aria-pressed="true">Blush with my heart rate</button><button class="chip is-btn" type="button" data-recipe data-lo="still" data-hi="fast" data-watch="Speed" data-set="TailWag" data-x="0.5" aria-pressed="false">Wag when I move</button></div></div><div class="lbrow"><span>Shape</span><div class="sw" data-shape role="group" aria-label="Pick how it moves"><button type="button" data-s="linear" aria-pressed="true">Straight</button><button type="button" data-s="slow" aria-pressed="false">Slow start</button><button type="button" data-s="fast" aria-pressed="false">Fast start</button><button type="button" data-s="s" aria-pressed="false">Smooth S</button></div></div><div class="llpanel"><svg class="curve" data-curve viewBox="0 0 360 225" role="img" aria-label="Response curve: the watched value from low to high on the bottom, what is sent to the avatar from 0 to 1 on the side"><line class="grid" x1="40" x2="340" y1="20" y2="20"/><line class="grid" x1="40" x2="340" y1="62" y2="62"/><line class="grid" x1="40" x2="340" y1="105" y2="105"/><line class="grid" x1="40" x2="340" y1="148" y2="148"/><line class="grid" x1="40" x2="340" y1="190" y2="190"/><line class="grid" y1="20" y2="190" x1="40" x2="40"/><line class="grid" y1="20" y2="190" x1="190" x2="190"/><line class="grid" y1="20" y2="190" x1="340" x2="340"/><line class="guide" x1="242.5" x2="242.5" y1="190" y2="75.24999999999999"/><path class="ln" d="M40 190L340 20"/><circle class="now" r="6" cx="242.5" cy="75.24999999999999"/><text class="ax" x="30" y="26" text-anchor="end">1</text><text class="ax" x="30" y="194" text-anchor="end">0</text><text class="ax" x="40" y="212" text-anchor="middle" data-tlo>70</text><text class="ax" x="340" y="212" text-anchor="middle" data-thi>150</text></svg><p class="readout"><span>Watches <b data-in>Heart rate</b></span><span>Sets <b data-outname>Blush</b></span><span>Sends <b data-out>0.675</b></span></p></div></div></div><div class="also"><h3>Also included</h3><ul class="caps"><li>Run a reaction only while you wear the avatar you pick</li><li>How often: a cooldown, a maximum per minute, or one time in every N</li><li>A held-back reaction tells you why</li><li>Each action says what it can touch: cosmetic, outward, destructive or physical</li><li>Waits, choices and other reactions, up to 256 steps in one</li><li>Import and export a reaction as a file, with an activity log</li><li>Learn range: move the value from low to high and the range is set for you</li><li>Each live link says if it is running, paused, waiting or needs your OK</li><li>A link that would feed itself is switched off for you</li><li>Drop a counter into any chatbox line or your status rotation</li></ul></div><div class="goal-end"><p>Everything here works without a chatbox line.</p><a class="btn btn-quiet" href="integrations.html">See the integrations</a></div>
 </div>
-</div></div>
+</li>
+<li class="deck-item" id="reactions">
+<h3><button class="deck-btn" type="button" aria-expanded="false" aria-controls="d-avatar-2">Build a reaction</button></h3>
+<div class="deck-body" id="d-avatar-2">
+<div class="deck-text"><p>Run an action when something happens: 20 kinds of moment, checks in plain words, and actions across the chatbox, your avatar, sound, your stream and your apps.</p><p>Simulate before you save: a test run sends nothing to VRChat.</p><p class="eg"><span>In your chatbox</span>Someone boops you: a counter goes up and a sound plays.</p></div>
+<div class="deck-pics">
+<figure class="pic" data-view="Review"><a class="pic-link" href="assets/cut/react-editor-review.webp" data-pic="react-editor-review"><span class="pic-crop"><img src="assets/cut/react-editor-review.webp" width="954" height="524" alt="The reaction editor on Review, with when, only if, then and how often" loading="lazy" decoding="async"></span></a><figcaption>A reaction in plain words: when, only if, then, how often.</figcaption></figure>
+<figure class="pic" data-view="Try it"><a class="pic-link" href="assets/cut/react-try-simulate.webp" data-pic="react-try-simulate"><span class="pic-crop"><img src="assets/cut/react-try-simulate.webp" width="954" height="869" alt="A reaction being simulated, with a list of things to try" loading="lazy" decoding="async"></span></a><figcaption>Try it first. A simulation sends nothing to VRChat.</figcaption></figure>
+</div>
+</div>
+</li>
+<li class="deck-item" id="live-links">
+<h3><button class="deck-btn" type="button" aria-expanded="false" aria-controls="d-avatar-3">Follow a live value</button></h3>
+<div class="deck-body" id="d-avatar-3">
+<div class="deck-text"><p>Keep an avatar value following a live value, such as your voice level or heart rate. Smooth or on and off, from instant to slow, with four curve shapes.</p><p class="eg"><span>In your chatbox</span>Your heart rate climbs and your avatar blushes more.</p></div>
+<div class="deck-pics">
+<figure class="pic" data-view="Library"><a class="pic-link" href="assets/cut/livelinks-library.webp" data-pic="livelinks-library" data-guide="https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Live-Links-Guide" data-guide-name="Live Links guide"><span class="pic-crop"><img src="assets/cut/livelinks-library.webp" width="946" height="510" alt="The Live links library with four links and their live bars" loading="lazy" decoding="async"></span></a><figcaption>Live links keep an avatar value following a live value.</figcaption></figure>
+<figure class="pic" data-view="How it moves"><a class="pic-link" href="assets/cut/livelinks-how-it-moves.webp" data-pic="livelinks-how-it-moves" data-guide="https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Live-Links-Guide" data-guide-name="Live Links guide"><span class="pic-crop"><img src="assets/cut/livelinks-how-it-moves.webp" width="952" height="984" alt="The live link editor with a curve from heart rate to blush" loading="lazy" decoding="async"></span></a><figcaption>Shape how the value moves.</figcaption></figure>
+</div>
+</div>
+</li>
+<li class="deck-item">
+<h3><button class="deck-btn" type="button" aria-expanded="false" aria-controls="d-avatar-4">Start from an example</button></h3>
+<div class="deck-body" id="d-avatar-4">
+<div class="deck-text"><p>Reactions and live links both come with starters to begin from, such as Glow when I talk and Blush with my heart rate.</p></div>
+<div class="deck-pics">
+<figure class="pic"><a class="pic-link" href="assets/cut/livelinks-recipes.webp" data-pic="livelinks-recipes" data-guide="https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Live-Links-Guide" data-guide-name="Live Links guide"><span class="pic-crop"><img src="assets/cut/livelinks-recipes.webp" width="694" height="534" alt="The starter picker with Glow when I talk, Blush with my heart rate and three more" loading="lazy" decoding="async"></span></a><figcaption>Start from an example, such as Glow when I talk.</figcaption></figure>
+</div>
+</div>
+</li>
+<li class="deck-item" id="counters">
+<h3><button class="deck-btn" type="button" aria-expanded="false" aria-controls="d-avatar-5">Count what happens</button></h3>
+<div class="deck-body" id="d-avatar-5">
+<div class="deck-text"><p>Counters with goals and streaks, such as boops or jumps.</p></div>
+<div class="deck-pics">
+<figure class="pic"><a class="pic-link" href="assets/cut/counters-page.webp" data-pic="counters-page" data-guide="https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Counters-Guide" data-guide-name="Counters guide"><span class="pic-crop"><img src="assets/cut/counters-page.webp" width="946" height="702" alt="The Counters page with Boops, Jumps with a session goal, and Raids" loading="lazy" decoding="async"></span></a><figcaption>Boops, jumps and raids, each with its own count.</figcaption></figure>
+</div>
+</div>
+</li>
+</ul>
+</div>
+<div class="under">
+<div>
+<dl class="needs">
+<div><dt>Needs</dt><dd>VRChat with OSC on, and an avatar that has parameters.</dd></div>
+<div><dt>Leaves alone</dt><dd>The chatbox. Reading and writing are separate switches, both off until you allow them.</dd></div>
+</dl>
+<p><a class="textlink" href="https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Live-Links-Guide" target="_blank" rel="noopener noreferrer">Build a Live Link<span class="vh"> (opens in a new tab)</span></a></p>
+<p><a class="textlink" href="https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Reactions-Guide" target="_blank" rel="noopener noreferrer">Set up a trigger<span class="vh"> (opens in a new tab)</span></a></p>
+<p>Everything here works without a chatbox line.</p>
+<p><a class="textlink" href="integrations.html">See the integrations</a></p>
+</div>
+<div>
+<div class="goal-demo"><h3>Try a live link shape</h3>
+<div data-curvegroup><div class="lbrow"><span>Link</span><div class="recipes" role="group" aria-label="Starter live links"><button class="chip is-btn" type="button" data-recipe data-lo="quiet" data-hi="loud" data-watch="Voice" data-set="Glow" data-x="0.5" aria-pressed="false">Glow when I talk</button><button class="chip is-btn" type="button" data-recipe data-lo="70" data-hi="150" data-watch="Heart rate" data-set="Blush" data-x="0.675" aria-pressed="true">Blush with my heart rate</button><button class="chip is-btn" type="button" data-recipe data-lo="still" data-hi="fast" data-watch="Speed" data-set="TailWag" data-x="0.5" aria-pressed="false">Wag when I move</button></div></div><div class="lbrow"><span>Shape</span><div class="sw" data-shape role="group" aria-label="Pick how it moves"><button type="button" data-s="linear" aria-pressed="true">Straight</button><button type="button" data-s="slow" aria-pressed="false">Slow start</button><button type="button" data-s="fast" aria-pressed="false">Fast start</button><button type="button" data-s="s" aria-pressed="false">Smooth S</button></div></div><div class="llpanel"><svg class="curve" data-curve viewBox="0 0 360 225" role="img" aria-label="Response curve: the watched value from low to high on the bottom, what is sent to the avatar from 0 to 1 on the side"><line class="grid" x1="40" x2="340" y1="20" y2="20"/><line class="grid" x1="40" x2="340" y1="62" y2="62"/><line class="grid" x1="40" x2="340" y1="105" y2="105"/><line class="grid" x1="40" x2="340" y1="148" y2="148"/><line class="grid" x1="40" x2="340" y1="190" y2="190"/><line class="grid" y1="20" y2="190" x1="40" x2="40"/><line class="grid" y1="20" y2="190" x1="190" x2="190"/><line class="grid" y1="20" y2="190" x1="340" x2="340"/><line class="guide" x1="242.5" x2="242.5" y1="190" y2="75.24999999999999"/><path class="ln" d="M40 190L340 20"/><circle class="now" r="6" cx="242.5" cy="75.24999999999999"/><text class="ax" x="30" y="26" text-anchor="end">1</text><text class="ax" x="30" y="194" text-anchor="end">0</text><text class="ax" x="40" y="212" text-anchor="middle" data-tlo>70</text><text class="ax" x="340" y="212" text-anchor="middle" data-thi>150</text></svg><p class="readout"><span>Watches <b data-in>Heart rate</b></span><span>Sets <b data-outname>Blush</b></span><span>Sends <b data-out>0.675</b></span></p></div></div>
+</div>
+<div class="rows">
+<details><summary>More in Avatar and parameters</summary>
+<h4>The Changes page</h4>
+<p>Record, do the thing on your avatar, and see what moved. A quick way to find the parameter you want to drive.</p>
+<h4>Also included</h4>
+<ul class="caps"><li>Run a reaction only while you wear the avatar you pick</li><li>How often: a cooldown, a maximum per minute, or one time in every N</li><li>A held-back reaction tells you why</li><li>Each action says what it can touch: cosmetic, outward, destructive or physical</li><li>Waits, choices and other reactions, up to 256 steps in one</li><li>Import and export a reaction as a file, with an activity log</li><li>Learn range: move the value from low to high and the range is set for you</li><li>Each live link says if it is running, paused, waiting or needs your OK</li><li>A link that would feed itself is switched off for you</li><li>Drop a counter into any chatbox line or your status rotation</li></ul>
+</details>
+</div>
+</div>
+</div>
 </section>
-<section class="goal" id="heart" aria-labelledby="h-heart">
-<div class="wrap"><div class="goal-grid">
-<div class="goal-side">
-<p class="goal-no">Goal 3 of 7</p>
-<h2 id="h-heart">Heart rate</h2>
-<p class="promise">Watch your heartbeat follow the music.</p>
-<p class="blurb">Pair a supported monitor with Pulsoid and connect it to MagicChatbox. Turn on Orb to see your pulse privately. Under On your avatar, send each beat to a compatible avatar parameter. Choose separately whether your chatbox shares a number, a colour zone or a graph.</p>
-<a class="pulse-link" href="https://pulsoid.net/" target="_blank" rel="noopener noreferrer"><img src="assets/img/pulsoid.png" width="36" height="36" alt=""><span>Visit Pulsoid ↗</span></a>
-<div class="only"><h3>Already streaming?</h3><p>Use a Pulsoid widget as a browser source in OBS. Pick a separate look for your VRChat chatbox below.</p></div>
-<p class="rg"><a class="textlink" href="https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Heart-Rate-Guide">Connect your monitor</a></p>
+<section class="topic" id="heart" aria-labelledby="h-heart" data-album="heart" data-album-name="Heart rate" data-guide="https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Heart-Rate-Guide" data-guide-name="Heart rate guide">
+<div class="topic-head"><h2 id="h-heart">Heart rate</h2><p>Watch your heartbeat follow the music.</p></div>
+<div class="deck">
+<ul class="deck-list">
+<li class="deck-item is-open">
+<h3><button class="deck-btn" type="button" aria-expanded="true" aria-controls="d-heart-1">Read your session</button></h3>
+<div class="deck-body" id="d-heart-1">
+<div class="deck-text"><p>Average, highest, lowest, calories, beats and time in each zone for this session, this lobby, today, 7 days, 30 days or all time. The history stays on this PC.</p></div>
+<div class="deck-pics">
+<figure class="pic"><a class="pic-link" href="assets/cut/heart-drawer-session.webp" data-pic="heart-drawer-session"><span class="pic-crop"><img src="assets/cut/heart-drawer-session.webp" width="937" height="504" alt="The Heart rate panel with 124 bpm, zones, the last hour, figures and time in each zone" loading="lazy" decoding="async"></span></a><figcaption>Your pulse, zones, calories and the last hour on one card.</figcaption></figure>
 </div>
-<div class="goal-main">
+</div>
+</li>
+<li class="deck-item">
+<h3><button class="deck-btn" type="button" aria-expanded="false" aria-controls="d-heart-2">Set your zones</button></h3>
+<div class="deck-body" id="d-heart-2">
+<div class="deck-text"><p>Set your maximum and the starting point of each zone, and rename all six.</p><p>Calories come from your age and weight. Every field of the body profile is optional, and it stays on this PC.</p></div>
+<div class="deck-pics">
+<figure class="pic"><a class="pic-link" href="assets/cut/heart-settings-zones.webp" data-pic="heart-settings-zones"><span class="pic-crop"><img src="assets/cut/heart-settings-zones.webp" width="652" height="801" alt="Heart rate settings: your maximum and the zone starting points" loading="lazy" decoding="async"></span></a><figcaption>Set your maximum and where each zone starts.</figcaption></figure>
+</div>
+</div>
+</li>
+<li class="deck-item">
+<h3><button class="deck-btn" type="button" aria-expanded="false" aria-controls="d-heart-3">Send each beat to your avatar</button></h3>
+<div class="deck-body" id="d-heart-3">
+<div class="deck-text"><p>Under <b>On your avatar</b>, send each beat to a compatible avatar parameter.</p><p>Each beat, your percent, hot, sleepy and the trend go to your avatar as parameters, and only the ones your avatar has. Other heart-rate kits&rsquo; parameter names work too.</p></div>
+<div class="deck-pics">
+<figure class="pic"><a class="pic-link" href="assets/cut/heart-settings-avatar.webp" data-pic="heart-settings-avatar"><span class="pic-crop"><img src="assets/cut/heart-settings-avatar.webp" width="652" height="946" alt="Heart rate settings for sending beats and extras to your avatar" loading="lazy" decoding="async"></span></a><figcaption>Choose what your avatar receives.</figcaption></figure>
+</div>
+</div>
+</li>
+<li class="deck-item">
+<h3><button class="deck-btn" type="button" aria-expanded="false" aria-controls="d-heart-4">Connect Pulsoid</button></h3>
+<div class="deck-body" id="d-heart-4">
+<div class="deck-text"><p>Pair a supported monitor with Pulsoid and connect it to MagicChatbox. Turn on Orb to see your pulse privately.</p><p><a class="pulse-link" href="https://pulsoid.net/" target="_blank" rel="noopener noreferrer"><img src="assets/img/pulsoid.png" width="36" height="36" alt=""><span>Visit Pulsoid</span><span class="vh"> (opens in a new tab)</span></a></p></div>
+<div class="deck-pics">
+<figure class="pic"><a class="pic-link" href="assets/img/settings-heart-rate.png" data-pic="settings-heart-rate"><span class="pic-crop"><img src="assets/img/settings-heart-rate.png" width="1660" height="990" alt="Heart rate settings on the Connect tab, with an offer from Pulsoid and the Connect with Pulsoid button" loading="lazy" decoding="async"></span></a><figcaption>Connect Pulsoid here.</figcaption></figure>
+</div>
+</div>
+</li>
+</ul>
+</div>
+<div class="under">
+<div>
+<p><b>Needs</b> Pulsoid and a strap or watch that sends to it.</p>
+<div><h3>Already streaming?</h3><p>Use a Pulsoid widget as a browser source in OBS. Pick a separate look for your VRChat chatbox below.</p></div>
+<p><a class="textlink" href="https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Heart-Rate-Guide" target="_blank" rel="noopener noreferrer">Connect your monitor<span class="vh"> (opens in a new tab)</span></a></p>
+<p><a class="textlink" href="integrations.html#heart-rate">Pulsoid on the integrations page</a></p>
+</div>
+<div>
 <div class="goal-demo" data-heart><h3>From warm-up to the last chorus</h3><p>Start dancing or choose a pace to see how MagicChatbox follows your heart rate.</p><div class="runrow"><button class="btn btn-primary" type="button" data-run aria-pressed="false"><span class="lbl">Go for a dance</span></button><div class="sw" role="group" aria-label="Or pick a heart rate to show"><button type="button" data-b="99" data-trend="up" aria-pressed="false">Warm-up 99</button><button type="button" data-b="124" data-trend="up" aria-pressed="true">Easy 124</button><button type="button" data-b="139" data-trend="up" aria-pressed="false">Cardio 139</button><button type="button" data-b="177" data-trend="up" aria-pressed="false">Peak 177</button></div></div>
 <div class="bpmrow"><div class="bpm"><span data-bpm>124</span><small>bpm</small></div><span class="hb big" aria-hidden="true" style="animation-duration:0.484s"></span><p class="zword" data-zone style="color:var(--z2)">Easy</p></div>
 <p class="muted subline"><span data-pct>66% of your max</span><span data-kcalw hidden><b data-kcal>0</b> kcal burned on this run</span></p>
 <div class="zwrap" role="img" aria-label="Six heart-rate zones with the needle at the current heart rate"><div class="zbar"><i style="flex:32;background:var(--z0)"></i><i style="flex:18;background:var(--z1)"></i><i style="flex:19;background:var(--z2)"></i><i style="flex:19;background:var(--z3)"></i><i style="flex:18;background:var(--z4)"></i><i style="flex:29;background:var(--z5)"></i></div><span class="zneedle" style="left:45.9%"></span><div class="zlab"><span style="flex:32">Resting</span><span style="flex:18">Warm-up</span><span style="flex:19">Easy</span><span style="flex:19">Cardio</span><span style="flex:18">Hard</span><span style="flex:29">Peak</span></div></div>
-</div><div class="goal-demo"><h3>Choose your chatbox style</h3><div data-group="hs"><div class="sw" role="group" aria-label="Pick a chatbox heart style"><button type="button" data-t="heart-chatbox-style-number" aria-pressed="false">Just the number</button><button type="button" data-t="heart-chatbox-style-zone" aria-pressed="true">Number and zone</button><button type="button" data-t="heart-chatbox-style-stacked" aria-pressed="false">Stacked</button><button type="button" data-t="heart-chatbox-style-graph" aria-pressed="false">With a mini graph</button><button type="button" data-t="heart-chatbox-style-workout" aria-pressed="false">Workout</button></div><div class="stylepv"><div data-p="heart-chatbox-style-number"><img class="cut strip" src="assets/cut/heart-chatbox-style-number.webp" width="352" height="40" alt="Just the number heart style in the chatbox" loading="lazy" decoding="async"></div><div data-p="heart-chatbox-style-zone"><img class="cut strip" src="assets/cut/heart-chatbox-style-zone.webp" width="352" height="40" alt="Number and zone heart style in the chatbox" loading="lazy" decoding="async"></div><div data-p="heart-chatbox-style-stacked"><img class="cut" src="assets/cut/heart-chatbox-style-stacked.webp" width="352" height="80" alt="Stacked heart style in the chatbox" loading="lazy" decoding="async"></div><div data-p="heart-chatbox-style-graph"><img class="cut" src="assets/cut/heart-chatbox-style-graph.webp" width="352" height="62" alt="With a mini graph heart style in the chatbox" loading="lazy" decoding="async"></div><div data-p="heart-chatbox-style-workout"><img class="cut strip" src="assets/cut/heart-chatbox-style-workout.webp" width="352" height="58" alt="Workout heart style in the chatbox" loading="lazy" decoding="async"></div></div><p class="cap">Pick the heart rate style that fits your chatbox.</p></div></div><ul class="gcards"><li><div class="gcard"><div class="gimg tall"><img src="assets/cut/heart-settings-zones.webp" width="652" height="801" alt="Heart rate settings: your maximum and zone starting points" loading="lazy" decoding="async"></div><h3>Six zones you can rename</h3><p>Set your maximum and the starting point of each zone, and rename all six.</p></div></li><li><div class="gcard"><h3>Three ways to set zones</h3><p>A percent of your max, heart-rate reserve, or numbers you choose yourself.</p></div></li><li><div class="gcard"><h3>Calories from your body</h3><p>Active or total, from your age and weight. The body profile has three steps, every field is optional, and it stays on this PC.</p></div></li><li><div class="gcard"><div class="gimg tall"><img src="assets/cut/heart-settings-avatar.webp" width="652" height="946" alt="Heart rate settings: send to avatar, extras, even out the number and other heart-rate names" loading="lazy" decoding="async"></div><h3>Every beat on your avatar</h3><p>Each beat, your percent, hot, sleepy and the trend go to your avatar as parameters, and only the ones your avatar has. Other heart-rate kits&rsquo; parameter names work too.</p></div></li><li><div class="gcard"><div class="gimg fit"><picture><source media="(max-width:40rem)" srcset="assets/cut/heart-drawer-m.webp" width="472" height="314"><img src="assets/cut/heart-drawer-session.webp" width="936" height="522" alt="The Heart rate drawer with zones, last hour, figures and time in each zone" loading="lazy" decoding="async"></picture></div><h3>Figures by period</h3><p>Average, highest, lowest, calories, beats and time in each zone for this session, this lobby, today, 7 days, 30 days or all time. The history stays on this PC.</p></div></li><li><div class="gcard"><h3>Five chatbox styles</h3><p>Just the number, number and zone, stacked, with a mini graph or workout, or a line you build yourself.</p></div></li></ul><div class="also"><h3>Also included</h3><ul class="caps"><li>Tracker battery, shown on the card and sent to your avatar, with a low-battery state</li><li>Heart moments for reactions: enter a zone, hit a session high, beat your record, burn another 50 kcal</li><li>Steadying: average the last few readings, and send TrendUp and TrendDown</li><li>Drive any avatar parameter from your heart with a live link</li><li>Pulsoid's own 24-hour, 7-day and 30-day statistics</li><li>Calorie formula: average, male or female</li><li>Heart rate to VRChat worlds through MIDI</li><li>Connection, sign-in and paused states on the card</li></ul></div><div class="goal-end"><p>Needs Pulsoid and a strap or watch that sends to it.</p><a class="btn btn-quiet" href="integrations.html#heart-rate">Pulsoid on the integrations page</a></div>
+</div><div class="goal-demo"><h3>Choose your chatbox style</h3><div data-group="hs"><div class="sw" role="group" aria-label="Pick a chatbox heart style"><button type="button" data-t="heart-chatbox-style-number" aria-pressed="false">Just the number</button><button type="button" data-t="heart-chatbox-style-zone" aria-pressed="true">Number and zone</button><button type="button" data-t="heart-chatbox-style-stacked" aria-pressed="false">Stacked</button><button type="button" data-t="heart-chatbox-style-graph" aria-pressed="false">With a mini graph</button><button type="button" data-t="heart-chatbox-style-workout" aria-pressed="false">Workout</button></div><div class="stylepv"><div data-p="heart-chatbox-style-number"><img class="cut strip" src="assets/cut/heart-chatbox-style-number.webp" width="352" height="40" alt="Just the number heart style in the chatbox" loading="lazy" decoding="async"></div><div data-p="heart-chatbox-style-zone"><img class="cut strip" src="assets/cut/heart-chatbox-style-zone.webp" width="352" height="40" alt="Number and zone heart style in the chatbox" loading="lazy" decoding="async"></div><div data-p="heart-chatbox-style-stacked"><img class="cut" src="assets/cut/heart-chatbox-style-stacked.webp" width="352" height="80" alt="Stacked heart style in the chatbox" loading="lazy" decoding="async"></div><div data-p="heart-chatbox-style-graph"><img class="cut" src="assets/cut/heart-chatbox-style-graph.webp" width="352" height="62" alt="With a mini graph heart style in the chatbox" loading="lazy" decoding="async"></div><div data-p="heart-chatbox-style-workout"><img class="cut strip" src="assets/cut/heart-chatbox-style-workout.webp" width="352" height="58" alt="Workout heart style in the chatbox" loading="lazy" decoding="async"></div></div><p class="cap">Pick the heart rate style that fits your chatbox. Choose separately whether your chatbox shares a number, a colour zone or a graph.</p></div></div>
+<div class="rows">
+<details><summary>More in Heart rate</summary>
+<h4>Three ways to set zones</h4><p>A percent of your max, heart-rate reserve, or numbers you choose yourself.</p>
+<h4>Calories from your body</h4><p>Active or total. The body profile has three steps.</p>
+<h4>Five chatbox styles</h4><p>Just the number, number and zone, stacked, with a mini graph or workout, or a line you build yourself.</p>
+<div class="also"><h4>Also included</h4><ul class="caps"><li>Tracker battery, shown on the card and sent to your avatar, with a low-battery state</li><li>Heart moments for reactions: enter a zone, hit a session high, beat your record, burn another 50 kcal</li><li>Steadying: average the last few readings, and send TrendUp and TrendDown</li><li>Drive any avatar parameter from your heart with a live link</li><li>Pulsoid's own 24-hour, 7-day and 30-day statistics</li><li>Calorie formula: average, male or female</li><li>Heart rate to VRChat worlds through MIDI</li><li>Connection, sign-in and paused states on the card</li></ul></div>
+</details>
 </div>
-</div></div>
+</div>
+</div>
 </section>
-<section class="goal" id="voice" aria-labelledby="h-voice">
-<div class="wrap"><div class="goal-grid">
-<div class="goal-side">
-<p class="goal-no">Goal 4 of 7</p>
-<h2 id="h-voice">Voice &amp; AI</h2>
-<p class="promise">Talk, type or switch between the two.</p>
-<p class="blurb">Speak once to draft a message, keep captions running while you play or let a different voice read a translation aloud.</p>
-<div class="only"><h3>Start here</h3><p>Try Windows speech with your microphone. You can check a sentence on your own screen before sharing it.</p></div>
-<p class="rg"><a class="textlink" href="https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Voice-and-AI-Guide">Set up Voice &amp; AI step by step</a></p>
-<p class="rg"><a class="textlink" href="#voice-providers">Compare voice providers</a></p>
+<section class="topic" id="voice" aria-labelledby="h-voice" data-album="voice" data-album-name="Voice &amp; AI" data-guide="https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Voice-and-AI-Guide" data-guide-name="Voice and AI guide">
+<div class="topic-head"><h2 id="h-voice">Voice &amp; AI</h2><p>Talk, type or switch between the two. Speak once to draft a message, keep captions running while you play or let a different voice read a translation aloud.</p></div>
+<div class="deck">
+<ul class="deck-list">
+<li class="deck-item is-open">
+<h3><button class="deck-btn" type="button" aria-expanded="true" aria-controls="d-voice-1">Test your microphone</button></h3>
+<div class="deck-body" id="d-voice-1">
+<div class="deck-text"><p>Open Voice and choose your microphone under <b>Your audio</b>. Press <b>Test microphone</b> and talk at your usual volume.</p><p>Then choose your headphones and play a test sound.</p></div>
+<div class="deck-pics">
+<figure class="pic"><a class="pic-link" href="assets/img/voice-audio.png" data-pic="voice-audio" data-guide="https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Voice-and-AI-Guide#1-check-your-microphone-and-headphones"><span class="pic-crop"><img src="assets/img/voice-audio.png" width="1660" height="990" alt="Voice settings with the microphone, headphones and test buttons" loading="lazy" decoding="async"></span></a><figcaption>Pick your microphone and test it.</figcaption></figure>
 </div>
-<div class="goal-main">
-<div class="voice-show">
-<a href="assets/img/voice-orb.png" aria-label="Enlarge the Voice panel"><img src="assets/img/voice-orb.png" alt="Listening on the Orb with the last caption, recent messages, keyboard and four sound buttons above the Voice and Control switch" width="640" height="576"></a>
-<div><h3>Keep talking from the Orb</h3><p>Click the Desktop Orb or turn your wrist towards you in SteamVR. Open Voice to check what the mic heard, stop listening, type a reply or replay a line. Your voice setup carries over from the app. Listen on the wrist and the Orb sends your words when you stop talking; you can choose to check them first.</p><a class="textlink" href="#orb">See desktop and wrist controls</a></div>
 </div>
-<div class="voice-tour">
-<h3>Try your first sentence</h3>
-<p>Open Voice and choose your microphone under <b>Your audio</b>. Press <b>Test microphone</b> and talk at your usual volume. Choose your headphones and play a test sound.</p>
-<a href="assets/img/voice-audio.png" aria-label="Enlarge microphone setup"><img loading="lazy" src="assets/img/voice-audio.png" alt="Voice settings with the template selector, microphone test, sensitivity and headphones" width="1660" height="990"></a>
-<p>In <b>Chat &amp; Voice</b>, hold the microphone to dictate a draft. Release to edit it. For a conversation, choose a template and check <b>Send to</b> before starting live captions.</p>
+</li>
+<li class="deck-item">
+<h3><button class="deck-btn" type="button" aria-expanded="false" aria-controls="d-voice-2">Dictate, check, then send</button></h3>
+<div class="deck-body" id="d-voice-2">
+<div class="deck-text"><p>In <b>Chat &amp; Voice</b>, hold the microphone to dictate a draft. Release to edit it, then send it when it reads right.</p></div>
+<div class="deck-pics">
+<figure class="pic" data-view="Dictate"><a class="pic-link" href="assets/img/voice-dictate.png" data-pic="voice-dictate" data-guide="https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Voice-and-AI-Guide#dictate-one-message"><span class="pic-crop"><img src="assets/img/voice-dictate.png" width="1660" height="990" alt="Dictating a message about meeting by the DJ booth" loading="lazy" decoding="async"></span></a><figcaption>Hold the microphone and your words land in the box.</figcaption></figure>
+<figure class="pic" data-view="Check the draft"><a class="pic-link" href="assets/img/voice-chat.png" data-pic="voice-chat" data-guide="https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Voice-and-AI-Guide#dictate-one-message"><span class="pic-crop"><img src="assets/img/voice-chat.png" width="1660" height="990" alt="Chat and voice with earlier messages and a draft beside the Send button" loading="lazy" decoding="async"></span></a><figcaption>Check the draft, then send it.</figcaption></figure>
 </div>
-<div class="voice-tour"><h3>From the DJ booth to the dance floor</h3>
-<p>Choose <strong>Speak to chatbox</strong> for live text or <strong>Translate my voice</strong> for a multilingual night. Try “Meet me by the DJ booth” in English and choose Japanese for your friends. Finish connecting the highlighted translation step before going live.</p>
-<div class="voice-pair"><a class="screen-link" href="assets/img/voice-gallery.png"><img width="1660" height="990" loading="lazy" src="assets/img/voice-gallery.png" alt="Choose a voice template">Choose a template ↗</a><a class="screen-link" href="assets/img/voice-translate.png"><img width="1660" height="990" loading="lazy" src="assets/img/voice-translate.png" alt="English to Japanese voice setup">Set up translation ↗</a></div>
-<a class="textlink" href="#streaming">Try eight caption styles for your stream ↓</a></div>
-<details class="settings-photo"><summary>See Chat &amp; Voice, Send to and advanced settings</summary><div class="voice-pair"><a class="screen-link" href="assets/img/voice-chat.png"><img loading="lazy" width="1660" height="990" src="assets/img/voice-chat.png" alt="Review the draft">Review the draft ↗</a><a class="screen-link" href="assets/img/voice-send.png"><img loading="lazy" width="1660" height="990" src="assets/img/voice-send.png" alt="Choose destinations">Choose destinations ↗</a><a class="screen-link" href="assets/img/voice-hear.png"><img loading="lazy" width="1660" height="990" src="assets/img/voice-hear.png" alt="Tune speech recognition">Tune speech recognition ↗</a><a class="screen-link" href="assets/img/voice-improve.png"><img loading="lazy" width="1660" height="990" src="assets/img/voice-improve.png" alt="Browse prompts">Browse prompts ↗</a><a class="screen-link" href="assets/img/voice-realtime.png"><img loading="lazy" width="1660" height="990" src="assets/img/voice-realtime.png" alt="Set up realtime voice">Set up realtime voice ↗</a></div></details>
-<div class="voice-tour" id="voice-providers">
+</div>
+</li>
+<li class="deck-item">
+<h3><button class="deck-btn" type="button" aria-expanded="false" aria-controls="d-voice-3">Start from a template</button></h3>
+<div class="deck-body" id="d-voice-3">
+<div class="deck-text"><p>Choose <b>Speak to chatbox</b> for live text or <b>Translate my voice</b> for a multilingual night.</p><p>A template changes the voice steps. Your microphone and accounts stay as they are.</p></div>
+<div class="deck-pics">
+<figure class="pic"><a class="pic-link" href="assets/img/voice-gallery.png" data-pic="voice-gallery"><span class="pic-crop"><img src="assets/img/voice-gallery.png" width="1660" height="990" alt="Four voice templates: Speak to chatbox, Translate my voice, Speak with a voice and Captions only" loading="lazy" decoding="async"></span></a><figcaption>Start from a template.</figcaption></figure>
+</div>
+</div>
+</li>
+<li class="deck-item">
+<h3><button class="deck-btn" type="button" aria-expanded="false" aria-controls="d-voice-4">Translate as you talk</button></h3>
+<div class="deck-body" id="d-voice-4">
+<div class="deck-text"><p>Try “Meet me by the DJ booth” in English and choose Japanese for your friends.</p><p>Finish connecting the highlighted translation step before going live.</p></div>
+<div class="deck-pics">
+<figure class="pic"><a class="pic-link" href="assets/img/voice-translate.png" data-pic="voice-translate" data-guide="https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Voice-and-AI-Guide#translate-what-you-say"><span class="pic-crop"><img src="assets/img/voice-translate.png" width="1660" height="990" alt="The voice pipeline with Hear me in English and Translate into Japanese" loading="lazy" decoding="async"></span></a><figcaption>Your words go left to right. Here English becomes Japanese.</figcaption></figure>
+</div>
+</div>
+</li>
+<li class="deck-item">
+<h3><button class="deck-btn" type="button" aria-expanded="false" aria-controls="d-voice-5">Pick where your words go</button></h3>
+<div class="deck-body" id="d-voice-5">
+<div class="deck-text"><p>Send your words to the VRChat chatbox, your streams or a caption window, or have them spoken aloud.</p><p>Check <b>Send to</b> before starting live captions.</p></div>
+<div class="deck-pics">
+<figure class="pic"><a class="pic-link" href="assets/img/voice-send.png" data-pic="voice-send" data-guide="https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Voice-and-AI-Guide#3-decide-who-receives-each-result"><span class="pic-crop"><img src="assets/img/voice-send.png" width="1660" height="990" alt="The Send to panel with a column for typed text and a column for voice" loading="lazy" decoding="async"></span></a><figcaption>Typed text and speech each have their own destinations.</figcaption></figure>
+</div>
+</div>
+</li>
+<li class="deck-item">
+<h3><button class="deck-btn" type="button" aria-expanded="false" aria-controls="d-voice-6">On your PC or online</button></h3>
+<div class="deck-body" id="d-voice-6">
+<div class="deck-text"><p>Download a speech model to your PC, or connect an online service.</p></div>
+<div class="deck-pics">
+<figure class="pic" data-view="On your PC"><a class="pic-link" href="assets/img/voice-models.png" data-pic="voice-models" data-guide="https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Voice-and-AI-Guide#local-models"><span class="pic-crop"><img src="assets/img/voice-models.png" width="1660" height="990" alt="Local models with a size and a Download button for each" loading="lazy" decoding="async"></span></a><figcaption>Models that run on your own PC, with their size.</figcaption></figure>
+<figure class="pic" data-view="Online"><a class="pic-link" href="assets/img/voice-accounts.png" data-pic="voice-accounts" data-guide="https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Voice-and-AI-Guide#online-accounts"><span class="pic-crop"><img src="assets/img/voice-accounts.png" width="1660" height="990" alt="Online accounts with a Connect button for each service and the Offline only switch" loading="lazy" decoding="async"></span></a><figcaption>Connect an online service, or switch on Offline only.</figcaption></figure>
+</div>
+</div>
+</li>
+<li class="deck-item">
+<h3><button class="deck-btn" type="button" aria-expanded="false" aria-controls="d-voice-7">Fine-tune it</button></h3>
+<div class="deck-body" id="d-voice-7">
+<div class="deck-text"><p>Correct words it often hears wrong, pick a prompt that rewrites your line, or talk to a live voice model.</p></div>
+<div class="deck-pics">
+<figure class="pic" data-view="Recognition"><a class="pic-link" href="assets/img/voice-hear.png" data-pic="voice-hear" data-guide="https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Voice-and-AI-Guide#2-choose-how-to-turn-speech-into-text"><span class="pic-crop"><img src="assets/img/voice-hear.png" width="1660" height="990" alt="More speech to text settings: language, word corrections and pauses" loading="lazy" decoding="async"></span></a><figcaption>Fine-tune how speech is recognised.</figcaption></figure>
+<figure class="pic" data-view="Prompts"><a class="pic-link" href="assets/img/voice-improve.png" data-pic="voice-improve" data-guide="https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Voice-and-AI-Guide#improve-a-message-with-ai"><span class="pic-crop"><img src="assets/img/voice-improve.png" width="1660" height="990" alt="A list of built-in prompts such as Fix spelling and Make it shorter" loading="lazy" decoding="async"></span></a><figcaption>Built-in prompts that rewrite a line.</figcaption></figure>
+<figure class="pic" data-view="Realtime voice"><a class="pic-link" href="assets/img/voice-realtime.png" data-pic="voice-realtime" data-guide="https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Voice-and-AI-Guide#talk-to-a-live-model"><span class="pic-crop"><img src="assets/img/voice-realtime.png" width="1660" height="990" alt="Realtime voice settings with a cost notice, the provider and the voice" loading="lazy" decoding="async"></span></a><figcaption>A live voice conversation with your own account. The provider can charge you.</figcaption></figure>
+</div>
+</div>
+</li>
+<li class="deck-item">
+<h3><button class="deck-btn" type="button" aria-expanded="false" aria-controls="d-voice-8">Play your soundboard</button></h3>
+<div class="deck-body" id="d-voice-8">
+<div class="deck-text"><p>Keep short clips on boards, play them for yourself or send them to VRChat.</p></div>
+<div class="deck-pics">
+<figure class="pic"><a class="pic-link" href="assets/img/soundboard.png" data-pic="soundboard"><span class="pic-crop"><img src="assets/img/soundboard.png" width="1000" height="430" alt="Soundboard with sample clips, board tabs, search, volume and Stop all" loading="lazy" decoding="async"></span></a><figcaption>Your clips on boards, with shortcut keys.</figcaption></figure>
+</div>
+</div>
+</li>
+</ul>
+</div>
+<div class="under">
+<div>
+<h3>Start here</h3>
+<p>Try Windows speech with your microphone. You can check a sentence on your own screen before sharing it.</p>
+<p><a class="textlink" href="https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Voice-and-AI-Guide">Set up Voice &amp; AI step by step</a></p>
+<dl class="needs">
+<div><dt>Keep talking from the Orb</dt><dd>Click the Desktop Orb or turn your wrist towards you in SteamVR. Open Voice to check what the mic heard, stop listening, type a reply or replay a line. Your voice setup carries over from the app. Listen on the wrist and the Orb sends your words when you stop talking; you can choose to check them first. <a class="textlink in-text" href="#orb">See desktop and wrist controls</a></dd></div>
+<div><dt>Want your captions on stream?</dt><dd><a class="textlink" href="#streaming">Try eight caption styles for your stream</a></dd></div>
+</dl>
+</div>
+<div id="voice-providers">
 <h3>Choose a provider for each step</h3>
 <p>Use just the steps you need. For example, hear English with Whisper, translate to Japanese with DeepL and show the result as text. Leave Speak off for silent captions.</p>
-<details open><summary><strong>Hear</strong> · Turn your microphone into words</summary><p><b>On your PC</b> Windows speech, Whisper, Vosk, SenseVoice, Rumble, Ollama audio</p><p><b>Online</b> OpenAI, Deepgram, AssemblyAI, Azure Speech, Grok by xAI, ElevenLabs</p></details>
-<details><summary><strong>Improve</strong> · Correct, shorten or rewrite</summary><p><b>On your PC</b> Ollama, LM Studio</p><p><b>Online</b> OpenAI, Google Gemini, Anthropic Claude, Grok by xAI, AssemblyAI AI Gateway, OpenAI-compatible services</p></details>
-<details><summary><strong>Translate</strong> · Change language</summary><p><b>On your PC</b> Hy-MT3, or a local model through Use my AI step</p><p><b>Online</b> DeepL, or your connected provider through Use my AI step</p></details>
-<details><summary><strong>Speak</strong> · Read the result aloud</summary><p><b>On your PC</b> Windows voice, Phonon, Qwen speech, Ollama speech</p><p><b>Online</b> Deepgram Aura 2, AssemblyAI, Azure Speech, Grok by xAI, ElevenLabs, Google Gemini, OpenAI, TikTok voice</p></details>
-<details><summary><strong>Realtime voice</strong> · Conversation or live interpretation</summary><p>Talk directly to OpenAI or Grok by xAI with your own account. The provider receives audio and usage charges can apply.</p></details>
+<div class="rows">
+<details open><summary><span><strong>Hear</strong> · Turn your microphone into words</span></summary><p><b>On your PC</b> Windows speech, Whisper, Vosk, SenseVoice, Rumble, Ollama audio</p><p><b>Online</b> OpenAI, Deepgram, AssemblyAI, Azure Speech, Grok by xAI, ElevenLabs</p></details>
+<details><summary><span><strong>Improve</strong> · Correct, shorten or rewrite</span></summary><p><b>On your PC</b> Ollama, LM Studio</p><p><b>Online</b> OpenAI, Google Gemini, Anthropic Claude, Grok by xAI, AssemblyAI AI Gateway, OpenAI-compatible services</p></details>
+<details><summary><span><strong>Translate</strong> · Change language</span></summary><p><b>On your PC</b> Hy-MT3, or a local model through Use my AI step</p><p><b>Online</b> DeepL, or your connected provider through Use my AI step</p></details>
+<details><summary><span><strong>Speak</strong> · Read the result aloud</span></summary><p><b>On your PC</b> Windows voice, Phonon, Qwen speech, Ollama speech</p><p><b>Online</b> Deepgram Aura 2, AssemblyAI, Azure Speech, Grok by xAI, ElevenLabs, Google Gemini, OpenAI, TikTok voice</p></details>
+<details><summary><span><strong>Realtime voice</strong> · Conversation or live interpretation</span></summary><p>Talk directly to OpenAI or Grok by xAI with your own account. The provider receives audio and usage charges can apply.</p></details>
+</div>
 <p>Availability depends on the installed models, language and connection. Online recognition sends audio. Other online steps can receive the words. Choose <b>Offline only</b> to keep processing on your PC.</p>
-<div class="voice-pair"><a href="assets/img/voice-models.png"><img loading="lazy" width="1660" height="990" src="assets/img/voice-models.png" alt="Download speech models by language and size">Local models ↗</a><a href="assets/img/voice-accounts.png"><img loading="lazy" width="1660" height="990" src="assets/img/voice-accounts.png" alt="Connect an online service by task">Online accounts ↗</a></div>
 </div>
-<div class="voice-tour"><h3>Your own soundboard</h3><p>Keep short clips on boards, play them for yourself or send them to VRChat.</p><a class="screen-link" href="assets/img/soundboard.png"><img loading="lazy" width="1000" height="430" src="assets/img/soundboard.png" alt="Soundboard with sample clips: board tabs, search, master volume, Stop all, and tiles with shortcut keys and favourite stars">Soundboard ↗</a></div>
-<div class="goal-end"><p>Want your captions on stream?</p><a class="btn btn-quiet" href="#streaming">Streaming</a></div>
-</div></div></section>
-<section class="goal" id="orb" aria-labelledby="h-orb">
-<div class="wrap"><div class="goal-grid">
-<div class="goal-side">
-<p class="goal-no">Goal 5 of 7</p>
-<h2 id="h-orb">Orb &amp; VR</h2>
-<p class="promise">A click on your desktop. A turn of your wrist.</p>
-<p class="blurb">The Orb puts MagicChatbox controls over your desktop or on your SteamVR wrist. Skip a song, play a favourite soundboard clip, change your status or use Live Link to toggle an avatar switch. Allow parameter changes on your PC first.</p>
-<div class="only"><h3>What you need</h3><p><b>Desktop</b>Turn on Orb in the top bar. New profiles start with it on in first setup. No headset required.</p><p><b>VR</b>Run SteamVR on your PC and allow wrist controls. A controller is enough.</p></div>
-<p class="rg"><a class="textlink" href="https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Desktop-Orb-Guide">Desktop Orb guide</a></p>
-<p class="rg"><a class="textlink" href="https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/SteamVR-Wrist-Orb-Guide">Wrist and eye tracking guide</a></p>
 </div>
-<div class="goal-main">
-<div class="bubble-tour">
-<h3>From a floating bubble to a full panel</h3>
-<p>Turn on <strong>Orb</strong> and minimize MagicChatbox. The little bubble stays above your desktop. Drag it to a convenient corner or lock it in place. In VRChat it can dock beside the game’s own buttons.</p>
-<div class="mxtabs" role="group" aria-label="Desktop Orb example">
-<button type="button" aria-pressed="true" data-bubble="floating">Floating</button>
-<button type="button" aria-pressed="false" data-bubble="hover">Hover</button>
-<button type="button" aria-pressed="false" data-bubble="talk">Hold to talk</button>
-<button type="button" aria-pressed="false" data-bubble="panel">Open panel</button>
+</section>
+<section class="topic" id="orb" aria-labelledby="h-orb" data-album="orb" data-album-name="Orb &amp; VR" data-guide="https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Desktop-Orb-Guide" data-guide-name="Desktop Orb guide">
+<div class="topic-head"><h2 id="h-orb">Orb &amp; VR</h2><p>A click on your desktop. A turn of your wrist. The Orb puts MagicChatbox controls over your desktop or on your SteamVR wrist.</p></div>
+<div class="deck">
+<ul class="deck-list">
+<li class="deck-item is-open">
+<h3><button class="deck-btn" type="button" aria-expanded="true" aria-controls="d-orb-1">On your desktop</button></h3>
+<div class="deck-body" id="d-orb-1">
+<div class="deck-text"><p>Turn on <b>Orb</b>, then minimize or close the window. A little bubble stays above your desktop. Click it for quick controls.</p><p>Drag it to a convenient corner or lock it in place. In VRChat it can dock beside the game’s own buttons.</p><p>Click MagicChatbox in the taskbar to restore the full app.</p></div>
+<div class="deck-pics">
+<figure class="pic" data-view="Hold to talk"><a class="pic-link" href="assets/img/orb-talk.png" data-pic="orb-talk"><span class="pic-crop"><img src="assets/img/orb-talk.png" width="540" height="240" alt="Hold to talk with a live transcript beside the Orb" loading="lazy" decoding="async"></span></a><figcaption>Hold to talk. Release to send, slide off to cancel.</figcaption></figure>
+<figure class="pic" data-view="Hover"><a class="pic-link" href="assets/img/orb-hover.png" data-pic="orb-hover"><span class="pic-crop"><img src="assets/img/orb-hover.png" width="540" height="240" alt="The current line and two recent messages beside the Orb" loading="lazy" decoding="async"></span></a><figcaption>Hover to see your line and the last messages.</figcaption></figure>
+<figure class="pic" data-view="Floating"><a class="pic-link" href="assets/img/orb-floating.png" data-pic="orb-floating"><span class="pic-crop"><img src="assets/img/orb-floating.png" width="540" height="240" alt="The floating Orb above the Windows clock" loading="lazy" decoding="async"></span></a><figcaption>The Orb waits above the clock.</figcaption></figure>
 </div>
-<a class="bubble-scene" href="assets/img/orb-floating.png"><img src="assets/img/orb-floating.png" width="540" height="240" alt="The floating Orb sits above the clock in the bottom right corner of the desktop."></a>
-<p role="status">Find the Orb above the clock. Select a gesture to see what happens.</p>
 </div>
-<div class="bubble-tour panel-tour">
-<h3>One switch for speech and controls</h3>
-<p>Choose <strong>Voice</strong> or <strong>Control</strong> below the panel. On your wrist, point with the opposite hand and squeeze the trigger.</p>
-<div class="mxtabs" role="group" aria-label="Explore the Orb panel">
-<button type="button" aria-pressed="true" data-bubble="voice">Voice</button>
-<button type="button" aria-pressed="false" data-bubble="panel">Control</button>
-<button type="button" aria-pressed="false" data-bubble="all">All cards</button>
-<button type="button" aria-pressed="false" data-bubble="wrist">VR settings</button>
+</li>
+<li class="deck-item">
+<h3><button class="deck-btn" type="button" aria-expanded="false" aria-controls="d-orb-2">Voice and Control</button></h3>
+<div class="deck-body" id="d-orb-2">
+<div class="deck-text"><p>One switch below the panel. <b>Voice</b> shows what the microphone heard, replays a line or plays a sound. <b>Control</b> opens your other cards.</p></div>
+<div class="deck-pics">
+<figure class="pic" data-view="Voice"><a class="pic-link" href="assets/img/voice-orb.png" data-pic="voice-orb"><span class="pic-crop"><img src="assets/img/voice-orb.png" width="640" height="576" alt="The Orb panel on Voice with the last caption, recent lines and sound buttons" loading="lazy" decoding="async"></span></a><figcaption>The Voice side: what the mic heard, recent lines and sounds.</figcaption></figure>
+<figure class="pic" data-view="Control"><a class="pic-link" href="assets/img/orb-media.png" data-pic="orb-media"><span class="pic-crop"><img src="assets/img/orb-media.png" width="640" height="576" alt="The Orb panel on Control with playback buttons" loading="lazy" decoding="async"></span></a><figcaption>The Control side: change the song.</figcaption></figure>
+<figure class="pic" data-view="All cards"><a class="pic-link" href="assets/img/orb-all.png" data-pic="orb-all"><span class="pic-crop"><img src="assets/img/orb-all.png" width="640" height="576" alt="All Orb cards with Open, Add and Remove buttons" loading="lazy" decoding="async"></span></a><figcaption>Choose which cards stay on the bar.</figcaption></figure>
 </div>
-<a class="bubble-scene" href="assets/img/voice-orb.png"><img src="assets/img/voice-orb.png" width="640" height="576" loading="lazy" alt="Voice selected below the microphone, recent lines and soundboard"></a>
-<p role="status">Check what the microphone heard, replay a line or play a sound. Choose Control to reach your other cards.</p>
 </div>
-<div class="bubble-tour panel-tour">
-<h3>Where would you put your Orb?</h3>
-<p>Wear it like a watch, keep it in the corner of your view or let it open as you approach your favourite spot in VR.</p>
-<div class="mxtabs" role="group" aria-label="Explore the SteamVR controls">
-<button type="button" aria-pressed="true" data-bubble="mediaVR">Move</button>
-<button type="button" aria-pressed="false" data-bubble="lockVR">Lock</button>
-<button type="button" aria-pressed="false" data-bubble="placeVR">Pin in view</button>
-<button type="button" aria-pressed="false" data-bubble="roomVR">In the room</button>
-<button type="button" aria-pressed="false" data-bubble="talkVR">Talk</button>
+</li>
+<li class="deck-item">
+<h3><button class="deck-btn" type="button" aria-expanded="false" aria-controls="d-orb-3">On your wrist</button></h3>
+<div class="deck-body" id="d-orb-3">
+<div class="deck-text"><p>Turn your wrist towards you like checking a watch. Point at the Orb with your other controller and press its trigger. Turn your wrist away to hide it.</p><p>Grip the six dots to move just the panel. Grip the Orb to save a new spot. Press × to fold it.</p></div>
+<div class="deck-pics">
+<figure class="pic" data-view="Control"><a class="pic-link" href="assets/img/watch-orb-media.png" data-pic="watch-orb-media" data-guide="https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/SteamVR-Wrist-Orb-Guide" data-guide-name="SteamVR Wrist Orb guide"><span class="pic-crop"><img src="assets/img/watch-orb-media.png" width="640" height="576" alt="Media controls on the wrist panel, with the grip, lock and close buttons below" loading="lazy" decoding="async"></span></a><figcaption>The same controls on your wrist in SteamVR. Grip the six dots to move them.</figcaption></figure>
+<figure class="pic" data-view="Voice"><a class="pic-link" href="assets/img/watch-voice-orb.png" data-pic="watch-voice-orb" data-guide="https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/SteamVR-Wrist-Orb-Guide" data-guide-name="SteamVR Wrist Orb guide"><span class="pic-crop"><img src="assets/img/watch-voice-orb.png" width="640" height="576" alt="The wrist panel on Voice with keyboard, sounds and recent lines" loading="lazy" decoding="async"></span></a><figcaption>Talk, type or replay a line without leaving VR.</figcaption></figure>
 </div>
-<a class="bubble-scene" href="assets/img/watch-orb-media.png"><img src="assets/img/watch-orb-media.png" width="640" height="576" loading="lazy" alt="Media controls above the VR grip, lock and close buttons"></a>
-<p role="status">Grip the six dots to move just the panel. Grip the Orb to save a new spot. Press × to fold it.</p>
-<a class="btn btn-quiet" href="https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/SteamVR-Wrist-Orb-Guide">Set up your VR Orb →</a>
 </div>
-<ul class="gcards">
-
-<li><div class="gcard"><h3>Desktop Orb</h3><p>Minimize or close the window to leave a small Orb on screen. Click it for quick controls. Click MagicChatbox in the taskbar to restore the full app.</p></div></li>
-<li><div class="gcard"><h3>SteamVR wrist panel</h3><p>Turn your wrist towards you like checking a watch. Point at the Orb with your other controller and press its trigger. Turn your wrist away to hide it.</p></div></li>
-<li><div class="gcard"><h3>Optional eye tracking</h3><p>On supported connections, look at the Orb to open it and highlight controls with your eyes. Try Check eye tracking to see whether SteamVR receives input. The wrist panel asks before it uses your eyes. MagicChatbox never saves, logs or sends your gaze.</p></div></li>
-<li><div class="gcard"><h3>System Stats at a glance</h3><p>Choose PC load, temperatures, video memory or VR readings. Turn on Orb output and leave chatbox output off to keep the numbers to yourself.</p></div></li>
+</li>
+<li class="deck-item">
+<h3><button class="deck-btn" type="button" aria-expanded="false" aria-controls="d-orb-4">Put it where you like</button></h3>
+<div class="deck-body" id="d-orb-4">
+<div class="deck-text"><p>Wear it like a watch, keep it in the corner of your view or let it open as you approach your favourite spot in VR.</p></div>
+<div class="deck-pics">
+<figure class="pic" data-view="Place it"><a class="pic-link" href="assets/img/watch-placement.png" data-pic="watch-placement" data-guide="https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/SteamVR-Wrist-Orb-Guide" data-guide-name="SteamVR Wrist Orb guide"><span class="pic-crop"><img src="assets/img/watch-placement.png" width="640" height="576" alt="Placement choices for wrist, world or head, with Reset Orb position" loading="lazy" decoding="async"></span></a><figcaption>On your wrist, in the world or on your head.</figcaption></figure>
+<figure class="pic" data-view="Lock it"><a class="pic-link" href="assets/img/watch-lock.png" data-pic="watch-lock" data-guide="https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/SteamVR-Wrist-Orb-Guide" data-guide-name="SteamVR Wrist Orb guide"><span class="pic-crop"><img src="assets/img/watch-lock.png" width="640" height="576" alt="The locked wrist panel with the grip handle hidden" loading="lazy" decoding="async"></span></a><figcaption>Lock it so it cannot move by accident.</figcaption></figure>
+<figure class="pic" data-view="In the room"><a class="pic-link" href="assets/img/watch-room.png" data-pic="watch-room" data-guide="https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/SteamVR-Wrist-Orb-Guide" data-guide-name="SteamVR Wrist Orb guide"><span class="pic-crop"><img src="assets/img/watch-room.png" width="640" height="576" alt="Visibility settings with Open when I come close turned on" loading="lazy" decoding="async"></span></a><figcaption>Let it open when you come close.</figcaption></figure>
+</div>
+</div>
+</li>
+<li class="deck-item">
+<h3><button class="deck-btn" type="button" aria-expanded="false" aria-controls="d-orb-5">Fine-tune it</button></h3>
+<div class="deck-body" id="d-orb-5">
+<div class="deck-text"><p>Change the fit, size and look in VR or on your PC.</p></div>
+<div class="deck-pics">
+<figure class="pic" data-view="In VR"><a class="pic-link" href="assets/img/watch-jump.png" data-pic="watch-jump" data-guide="https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/SteamVR-Wrist-Orb-Guide" data-guide-name="SteamVR Wrist Orb guide"><span class="pic-crop"><img src="assets/img/watch-jump.png" width="640" height="576" alt="The nine wrist settings pages, such as Placement, Look and size and Eye alignment" loading="lazy" decoding="async"></span></a><figcaption>Nine pages of wrist settings, inside VR.</figcaption></figure>
+<figure class="pic" data-view="On your PC"><a class="pic-link" href="assets/img/settings-wrist-panel.png" data-pic="settings-wrist-panel" data-guide="https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/SteamVR-Wrist-Orb-Guide" data-guide-name="SteamVR Wrist Orb guide"><span class="pic-crop"><img src="assets/img/settings-wrist-panel.png" width="1660" height="990" alt="Wrist panel settings on the PC: hand, place, lock, size, position and theme" loading="lazy" decoding="async"></span></a><figcaption>The same choices on your PC.</figcaption></figure>
+</div>
+</div>
+</li>
+<li class="deck-item">
+<h3><button class="deck-btn" type="button" aria-expanded="false" aria-controls="d-orb-6">Float your lyrics</button></h3>
+<div class="deck-body" id="d-orb-6">
+<div class="deck-text"><p>Keep the line being sung in view by the Orb on your desktop or the wrist panel in VR.</p></div>
+<div class="deck-pics">
+<figure class="pic"><a class="pic-link" href="assets/img/lyrics-floating.png" data-pic="lyrics-floating" data-guide="https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Lyrics-Guide" data-guide-name="Lyrics guide"><span class="pic-crop"><img src="assets/img/lyrics-floating.png" width="550" height="111" alt="Two lines of floating lyrics, the line being sung and a smaller next line" loading="lazy" decoding="async"></span></a><figcaption>Lyrics can float by the Orb or the wrist panel.</figcaption></figure>
+</div>
+</div>
+</li>
 </ul>
-<div class="voice-pair"><a class="screen-link" href="assets/img/settings-wrist-panel.png"><img loading="lazy" width="1660" height="990" src="assets/img/settings-wrist-panel.png" alt="Wrist panel settings on the PC: open and close rules, which hand, where it sits, lock, size, position and theme">Wrist panel settings ↗</a><a class="screen-link" href="assets/img/lyrics-floating.png"><img loading="lazy" width="550" height="111" src="assets/img/lyrics-floating.png" alt="Two lines of floating lyrics: the line being sung in large white text and the next line smaller below it">Floating lyrics by the Orb or the wrist panel ↗</a></div>
-<div class="goal-end"><p>Want to show your captions on stream?</p><a class="btn btn-quiet" href="#streaming">Streaming</a></div>
-</div></div></section>
-<section class="goal" id="streaming" aria-labelledby="h-streaming">
-<div class="wrap"><div class="goal-grid">
-<div class="goal-side">
-<p class="goal-no">Goal 6 of 7</p>
-<h2 id="h-streaming">Streaming</h2>
-<p class="promise">Let viewers follow the conversation.</p>
-<p class="blurb">Put captions over your game, show your heartbeat on stream and let viewers know when you’re live.</p>
-<div class="only"><h3>Try it in OBS</h3><p>Open the caption window, add a Window Capture source and choose that window. For a green background, add a Chroma Key filter.</p></div>
-<p class="rg"><a class="textlink" href="https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Voice-and-AI-Guide#live-captions-caption-window-and-obs">Set up live captions</a></p>
 </div>
-<div class="goal-main">
-<div class="voice-tour caption-tour"><h3>Set up captions in Live speech</h3><p>Choose a floating window to capture in OBS or dock captions in the Live panel for yourself. Under <strong>Caption appearance</strong>, try a theme and show a test caption before your next set.</p><div class="voice-pair"><a class="screen-link" href="assets/img/captions-window.png"><img width="1660" height="990" loading="lazy" src="assets/img/captions-window.png" alt="Choose where captions appear">Choose where captions appear ↗</a><a class="screen-link" href="assets/img/captions-appearance.png"><img width="1660" height="990" loading="lazy" src="assets/img/captions-appearance.png" alt="Pick a theme and preview it">Pick a theme and preview it ↗</a></div></div>
+<div class="under">
+<div>
+<h3>What you need</h3>
+<dl class="needs">
+<div><dt>Desktop</dt><dd>Turn on Orb in the top bar. New profiles start with it on in first setup. No headset required.</dd></div>
+<div><dt>VR</dt><dd>Run SteamVR on your PC and allow wrist controls. A controller is enough.</dd></div>
+<div><dt>Guides</dt><dd><a class="textlink" href="https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Desktop-Orb-Guide">Desktop Orb guide</a></dd><dd><a class="textlink" href="https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/SteamVR-Wrist-Orb-Guide">Wrist and eye tracking guide</a></dd></div>
+</dl>
+</div>
+<div>
+<h3>Good to know</h3>
+<dl class="needs">
+<div><dt>Optional eye tracking</dt><dd>On supported connections, look at the Orb to open it and highlight controls with your eyes. Try Check eye tracking to see whether SteamVR receives input. The wrist panel asks before it uses your eyes. MagicChatbox never saves, logs or sends your gaze.</dd></div>
+<div><dt>System Stats at a glance</dt><dd>Choose PC load, temperatures, video memory or VR readings. Turn on Orb output and leave chatbox output off to keep the numbers to yourself.</dd></div>
+<div><dt>Quick actions</dt><dd>Skip a song, play a favourite soundboard clip, change your status or use Live Link to toggle an avatar switch. Allow parameter changes on your PC first.</dd></div>
+</dl>
+</div>
+</div>
+</section>
+<section class="topic" id="streaming" aria-labelledby="h-streaming" data-album="streaming" data-album-name="Streaming" data-guide="https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/OBS-Guide" data-guide-name="OBS guide">
+<div class="topic-head"><h2 id="h-streaming">Streaming</h2><p>Let viewers follow the conversation. Put captions over your game, show your heartbeat on stream and let viewers know when you’re live.</p></div>
+<div class="deck">
+<ul class="deck-list">
+<li class="deck-item is-open">
+<h3><button class="deck-btn" type="button" aria-expanded="true" aria-controls="d-streaming-1">Caption your stream</button></h3>
+<div class="deck-body" id="d-streaming-1">
+<div class="deck-text"><p>Choose a floating window to capture in OBS or dock captions in the Live panel for yourself. Under <b>Caption appearance</b>, try a theme and show a test caption before your next set.</p></div>
+<div class="deck-pics">
+<figure class="pic"><a class="pic-link" href="assets/img/captions-appearance.png" data-pic="captions-appearance" data-guide="https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Voice-and-AI-Guide#choose-a-look-for-obs" data-guide-name="Voice and AI guide"><span class="pic-crop"><img src="assets/img/captions-appearance.png" width="1660" height="990" alt="Caption themes such as Dark, Neon and Paper with a preview" loading="lazy" decoding="async"></span></a><figcaption>Pick a caption theme and see the preview.</figcaption></figure>
+</div>
+</div>
+</li>
+<li class="deck-item">
+<h3><button class="deck-btn" type="button" aria-expanded="false" aria-controls="d-streaming-2">Twitch</button></h3>
+<div class="deck-body" id="d-streaming-2">
+<div class="deck-text"><p>Show your game and viewer count in VRChat. Set up announcements and shoutouts in Reactions.</p><p><a class="textlink" href="integrations.html#twitch">Twitch on the integrations page</a></p></div>
+<div class="deck-pics">
+<figure class="pic"><a class="pic-link" href="assets/cut/int-twitch-preview.webp" data-pic="int-twitch-preview" data-guide="https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Twitch-Guide" data-guide-name="Twitch guide"><span class="pic-crop"><img src="assets/cut/int-twitch-preview.webp" width="652" height="528" alt="Twitch settings with a sample line: live, game and viewers" loading="lazy" decoding="async"></span></a><figcaption>What Twitch puts in your chatbox.</figcaption></figure>
+</div>
+</div>
+</li>
+<li class="deck-item">
+<h3><button class="deck-btn" type="button" aria-expanded="false" aria-controls="d-streaming-3">OBS</button></h3>
+<div class="deck-body" id="d-streaming-3">
+<div class="deck-text"><p>Show when you go live or start recording. Use a scene change to mark the start of your DJ set.</p><p><a class="textlink" href="integrations.html#obs">OBS Studio on the integrations page</a></p></div>
+<div class="deck-pics">
+<figure class="pic"><a class="pic-link" href="assets/img/settings-obs.png" data-pic="settings-obs"><span class="pic-crop"><img src="assets/img/settings-obs.png" width="1660" height="990" alt="OBS settings with the permission question and the connection" loading="lazy" decoding="async"></span></a><figcaption>OBS stays off until you allow it.</figcaption></figure>
+</div>
+</div>
+</li>
+<li class="deck-item">
+<h3><button class="deck-btn" type="button" aria-expanded="false" aria-controls="d-streaming-4">Discord</button></h3>
+<div class="deck-body" id="d-streaming-4">
+<div class="deck-text"><p>Show your VRChat world on your Discord profile.</p><p><a class="textlink" href="integrations.html#discord">Discord on the integrations page</a></p></div>
+<div class="deck-pics">
+<figure class="pic"><a class="pic-link" href="assets/cut/int-discord-profile.webp" data-pic="int-discord-profile" data-guide="https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Discord-Guide" data-guide-name="Discord guide"><span class="pic-crop"><img src="assets/cut/int-discord-profile.webp" width="652" height="946" alt="Discord profile settings with the details you can show" loading="lazy" decoding="async"></span></a><figcaption>Show your VRChat world on your Discord profile.</figcaption></figure>
+</div>
+</div>
+</li>
+<li class="deck-item">
+<h3><button class="deck-btn" type="button" aria-expanded="false" aria-controls="d-streaming-5">Streamer.bot</button></h3>
+<div class="deck-body" id="d-streaming-5">
+<div class="deck-text"><p>Connect an approved action to a reaction, such as a channel celebration.</p><p><a class="textlink" href="integrations.html#streamer-bot">Streamer.bot on the integrations page</a></p></div>
+<div class="deck-pics">
+<figure class="pic"><a class="pic-link" href="assets/img/settings-streamer-bot.png" data-pic="settings-streamer-bot" data-guide="https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Streamer-bot-Guide" data-guide-name="Streamer.bot guide"><span class="pic-crop"><img src="assets/img/settings-streamer-bot.png" width="1660" height="990" alt="Streamer.bot settings with the connection and the approved actions" loading="lazy" decoding="async"></span></a><figcaption>Run only the actions you approve.</figcaption></figure>
+</div>
+</div>
+</li>
+<li class="deck-item">
+<h3><button class="deck-btn" type="button" aria-expanded="false" aria-controls="d-streaming-6">YouTube Live</button></h3>
+<div class="deck-body" id="d-streaming-6">
+<div class="deck-text"><p>React to a membership or a Super Chat on your selected livestream.</p><p><a class="textlink" href="integrations.html#youtube-live">YouTube Live on the integrations page</a></p></div>
+<div class="deck-pics">
+<figure class="pic"><a class="pic-link" href="assets/img/settings-youtube-live.png" data-pic="settings-youtube-live" data-guide="https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/YouTube-Live-Guide" data-guide-name="YouTube Live guide"><span class="pic-crop"><img src="assets/img/settings-youtube-live.png" width="1660" height="990" alt="YouTube Live settings with the livestream link, the key and live events" loading="lazy" decoding="async"></span></a><figcaption>Listen for events on your YouTube livestream.</figcaption></figure>
+</div>
+</div>
+</li>
+</ul>
+</div>
+<div class="under">
+<div>
+<div><h3>Try it in OBS</h3><p>Open the caption window, add a Window Capture source and choose that window. For a green background, add a Chroma Key filter.</p></div>
+<p><a class="textlink" href="https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Voice-and-AI-Guide#live-captions-caption-window-and-obs" target="_blank" rel="noopener noreferrer">Set up live captions<span class="vh"> (opens in a new tab)</span></a></p>
+<p><a class="textlink" href="integrations.html#twitch">Explore integrations</a></p>
+</div>
+<div>
 <div class="show-demo" data-stream-preview></div>
+<h3>More for your stream</h3>
+<p><a class="textlink in-text" href="integrations.html#voicemod">Voicemod</a>. Switch voices for a character and share the active voice in your chatbox.</p>
+<p><a class="textlink in-text" href="integrations.html#soundpad">Soundpad</a>. Play a favourite clip for a big entrance and show the name of the sound.</p>
+<h3>Bring your heartbeat on stream</h3>
+<p>Add a Pulsoid widget as a browser source in OBS. In VRChat, share the same reading as a number, a zone or a graph.</p>
+<p><a class="pulse-link" href="https://pulsoid.net/" target="_blank" rel="noopener noreferrer"><img src="assets/img/pulsoid.png" width="36" height="36" alt=""><span>Visit Pulsoid</span><span class="vh"> (opens in a new tab)</span></a> <a class="textlink" href="#heart">Go for a dance</a></p>
+<div class="rows">
+<details><summary>More in Streaming</summary>
 <div class="goal-demo stream-themes"><h3>Try eight caption themes</h3><p>Type a line to compare the built-in styles. Choose Custom in the app to set your own colours.</p>
 <label for="caption-sample">Your caption</label><input id="caption-sample" type="text" maxlength="80" value="Meet me on the dance floor!" autocomplete="off">
 <div class="capgrid"><figure><div class="cs" style="background:#121829;color:#F7F9FF;border-radius:10px">Meet me on the dance floor!</div><figcaption>Dark</figcaption></figure><figure><div class="cs" style="background:#F5F5F7;color:#16181D;border-radius:10px">Meet me on the dance floor!</div><figcaption>Light</figcaption></figure><figure><div class="cs" style="background:#00FF00;color:#000;border-radius:10px">Meet me on the dance floor!</div><figcaption>Green screen</figcaption></figure><figure><div class="cs" style="background:transparent;color:#fff;-webkit-text-stroke:1px #000;font-weight:800;border-radius:10px">Meet me on the dance floor!</div><figcaption>Broadcast</figcaption></figure><figure><div class="cs" style="background:rgb(0 0 0/.35);color:#FFF3B0;text-shadow:0 1px 3px #000;border-radius:10px">Meet me on the dance floor!</div><figcaption>Subtitle</figcaption></figure><figure><div class="cs" style="background:linear-gradient(120deg,#0B0A1F,#2A0B3F);color:#7DF9FF;font-weight:600;border-radius:10px">Meet me on the dance floor!</div><figcaption>Neon</figcaption></figure><figure><div class="cs" style="background:#F4ECD8;color:#2B2118;font-family:Georgia,serif;border-radius:10px">Meet me on the dance floor!</div><figcaption>Paper</figcaption></figure><figure><div class="cs" style="background:#000;color:#FFFF00;font-weight:800;border-radius:0px">Meet me on the dance floor!</div><figcaption>High contrast</figcaption></figure></div>
 </div>
-<div class="voice-tour"><h3>Build your stream setup</h3>
-<ul class="gcards">
-<li><a class="gcard stream-item" href="integrations.html#twitch"><h3><img src="assets/icon/twitch.webp" width="30" height="30" alt="">Twitch ↗</h3><p>Show your game and viewer count in VRChat. Set up announcements and shoutouts in Reactions.</p></a></li><li><a class="gcard stream-item" href="integrations.html#obs"><h3><img src="assets/icon/obs.webp" width="30" height="30" alt="">OBS Studio ↗</h3><p>Show when you go live or start recording. Use a scene change to mark the start of your DJ set.</p></a></li><li><a class="gcard stream-item" href="integrations.html#voicemod"><h3><img src="assets/icon/voicemod.webp" width="30" height="30" alt="">Voicemod ↗</h3><p>Switch voices for a character and share the active voice in your chatbox.</p></a></li><li><a class="gcard stream-item" href="integrations.html#soundpad"><h3><img src="assets/icon/soundpad.webp" width="30" height="30" alt="">Soundpad ↗</h3><p>Play a favourite clip for a big entrance and show the name of the sound.</p></a></li><li><a class="gcard stream-item" href="integrations.html#streamer-bot"><h3><img src="assets/icon/streamer-bot.svg" width="30" height="30" alt="">Streamer.bot ↗</h3><p>Connect an approved action to a reaction, such as a channel celebration.</p></a></li><li><a class="gcard stream-item" href="integrations.html#youtube-live"><h3><img src="assets/icon/youtube-live.svg" width="30" height="30" alt="">YouTube Live ↗</h3><p>React to a membership or a Super Chat on your selected livestream.</p></a></li>
-</ul></div>
-<div class="pulse-intro"><a class="pulse-link" href="https://pulsoid.net/" target="_blank" rel="noopener noreferrer"><img src="assets/img/pulsoid.png" width="36" height="36" alt=""><span>Visit Pulsoid ↗</span></a><div><h3>Bring your heartbeat on stream</h3><p>Add a Pulsoid widget as a browser source in OBS. In VRChat, share the same reading as a number, a zone or a graph.</p><a class="textlink" href="#heart">Go for a dance</a></div></div>
-<div class="goal-end"><p>Looking for more ways to connect?</p><a class="btn btn-quiet" href="integrations.html#twitch">Explore integrations</a></div>
-</div></div></div>
-</section>
-<section class="goal" id="hardware" aria-labelledby="h-hardware">
-<div class="wrap"><div class="goal-grid">
-<div class="goal-side">
-<p class="goal-no">Goal 7 of 7</p>
-<h2 id="h-hardware">Hardware</h2>
-<p class="promise">Your PC on your wrist.</p>
-<p class="blurb">Open System Stats and enable Orb to check CPU load, memory, temperatures or controller battery on your SteamVR wrist. Keep Desktop and VR chatbox output off for a private readout.</p>
-<div class="only"><h3>Only this?</h3><p><b>Needs</b>Windows, and SteamVR for the VR tiles.</p><p><b>Leaves alone</b>Your traffic and your files. The network tile counts bytes only.</p></div>
-<p class="rg"><a class="textlink" href="https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/PC-Stats-Guide" target="_blank" rel="noopener noreferrer">Guide<span class="vh"> (opens in a new tab)</span></a></p>
+</details>
 </div>
-<div class="goal-main">
-<div class="feat-note"><p><b>Give your avatar a CPU halo.</b> In Reactions, watch CPU usage and switch on a halo when it reaches 80%. Add a second reaction to switch it off below 80%. Prefer a smooth glow? Use a Live Link to drive brightness instead. You need a matching parameter on your avatar and permission to change it.</p></div><ul class="gcards"><li><div class="gcard"><div class="gimg short"><img src="assets/cut/int-pcstats-line.webp" width="652" height="559" alt="A PC stats line in the chatbox" loading="lazy" decoding="async"></div><h3>PC stats</h3><p>CPU and GPU load, VRAM and memory, temperatures and GPU power, in the units you like.</p></div></li><li><div class="gcard"><div class="gimg short"><img src="assets/cut/int-network-page.webp" width="652" height="833" alt="The Network speed page in the app" loading="lazy" decoding="async"></div><h3>Network speed</h3><p>Download and upload speed. Byte counts only, never your traffic.</p></div></li><li><div class="gcard"><div class="gimg short"><img src="assets/cut/int-vrperf-page.webp" width="652" height="837" alt="The VR performance page in the app" loading="lazy" decoding="async"></div><h3>VR performance</h3><p>Frame rate, reprojection and dropped frames, and GPU frame timing, from SteamVR.</p></div></li><li><div class="gcard"><div class="gimg fit"><img src="assets/cut/int-vrbattery-page.webp" width="652" height="330" alt="The VR gear battery page in the app" loading="lazy" decoding="async"></div><h3>VR gear battery</h3><p>Headset, controllers and trackers, with a warning before one dies.</p></div></li><li><div class="gcard"><div class="gimg short"><img src="assets/cut/int-window-activity-page.webp" width="652" height="690" alt="The Window activity page in the app" loading="lazy" decoding="async"></div><h3>Window activity</h3><p>Say which app you are using, in the words you choose, without giving away what is inside it.</p></div></li><li><div class="gcard"><div class="gimg fit"><img src="assets/cut/int-time-live.webp" width="939" height="57" alt="The time line in the chatbox" loading="lazy" decoding="async"></div><h3>Time and weather</h3><p>Your clock in your format, and the conditions for the place you choose.</p></div></li><li><div class="gcard"><div class="gimg ico"><img src="assets/icon/shockers.webp" width="42" height="42" alt="" loading="lazy" decoding="async"></div><h3>Shockers</h3><p>An option, off until you turn it on. It is not adult content and not behind an 18+ gate. Each output needs your confirmation, you set the limits, and one hotkey stops it. <a href="adults.html#shock">Read the safety rules</a>.</p></div></li><li><div class="gcard" data-adult-swap><template><div class="gimg ico"><img src="assets/icon/toys.svg" width="42" height="42" alt="" loading="lazy" decoding="async"></div><h3 data-adult-focus tabindex="-1">Toys</h3><p>An adult integration and an option. It stays off until you turn it on, and it only runs after the age check passes. <a href="adults.html">Our 18+ stance and how we check</a>.</p></template><div class="gimg ico"><span class="gl-lg"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></div><h3>Adult integrations (18+)</h3><p>For adults only. Hidden until you choose to show it.</p><div class="adult-act"><button class="btn btn-quiet btn-sm" type="button" data-adult-show data-adult-js hidden aria-expanded="false">Show</button><div class="adult-ask" hidden><p>These features are made for adults. Confirm that you are 18 or older to show them. This only shows the section and is not an age check. We remember your answer on this device.</p><div class="gate-btns"><button class="btn btn-primary btn-sm" type="button" data-adult-yes>I&rsquo;m 18 or older</button><button class="btn btn-quiet btn-sm" type="button" data-adult-no>Not now</button></div></div></div></div></li></ul><div class="also"><h3>Also included</h3><ul class="caps"><li>Every tile has its own on switch and says what it reads</li><li>PC readings stay on this PC; the network tile counts bytes and never looks at content</li><li>Laptop battery and plugged-in state are available to reactions</li></ul></div><div class="goal-end"><p>Each part says what it reads before it starts.</p><a class="btn btn-quiet" href="integrations.html">All integrations</a></div>
 </div>
-</div></div>
+</div>
 </section>
-<section class="block keep-reading" aria-labelledby="h-keep"><div class="wrap"><div class="sec-head"><h2 id="h-keep">Keep reading.</h2></div><ul class="kr-grid"><li><a href="roadmap.html"><img src="assets/og/roadmap-sm.webp" width="640" height="336" alt="" loading="lazy" decoding="async"><span class="kr-t">Roadmap</span><span class="kr-d">What we are working on next.</span></a></li><li><a href="downloads.html"><img src="assets/og/downloads-sm.webp" width="640" height="336" alt="" loading="lazy" decoding="async"><span class="kr-t">Download</span><span class="kr-d">The Windows build, with what it needs.</span></a></li><li><a href="trust.html"><img src="assets/og/trust-sm.webp" width="640" height="336" alt="" loading="lazy" decoding="async"><span class="kr-t">Trust and security</span><span class="kr-d">Signed builds, how to check one, and what we promise.</span></a></li></ul></div></section>
+<section class="topic" id="hardware" aria-labelledby="h-hardware" data-album="hardware" data-album-name="Hardware" data-guide="https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/PC-Stats-Guide" data-guide-name="PC stats guide">
+<div class="topic-head"><h2 id="h-hardware">Hardware</h2><p>Your PC on your wrist. Open System Stats and enable Orb to check CPU load, memory, temperatures or controller battery on your SteamVR wrist. Keep Desktop and VR chatbox output off for a private readout.</p></div>
+<div class="deck">
+<ul class="deck-list">
+<li class="deck-item is-open">
+<h3><button class="deck-btn" type="button" aria-expanded="true" aria-controls="d-hardware-1">PC stats</button></h3>
+<div class="deck-body" id="d-hardware-1">
+<div class="deck-text"><p>CPU and GPU load, VRAM and memory, temperatures and GPU power, in the units you like.</p></div>
+<div class="deck-pics">
+<figure class="pic"><a class="pic-link" href="assets/cut/int-pcstats-line.webp" data-pic="int-pcstats-line"><span class="pic-crop"><img src="assets/cut/int-pcstats-line.webp" width="652" height="620" alt="PC stats settings with a sample line of CPU, GPU and RAM" loading="lazy" decoding="async"></span></a><figcaption>Pick your PC numbers and see the line.</figcaption></figure>
+</div>
+</div>
+</li>
+<li class="deck-item">
+<h3><button class="deck-btn" type="button" aria-expanded="false" aria-controls="d-hardware-2">Network speed</button></h3>
+<div class="deck-body" id="d-hardware-2">
+<div class="deck-text"><p>Download and upload speed. Byte counts only, never your traffic.</p></div>
+<div class="deck-pics">
+<figure class="pic"><a class="pic-link" href="assets/cut/int-network-page.webp" data-pic="int-network-page"><span class="pic-crop"><img src="assets/cut/int-network-page.webp" width="652" height="846" alt="Network speed settings with a sample line and what to show" loading="lazy" decoding="async"></span></a><figcaption>Download and upload speed. Byte counts only.</figcaption></figure>
+</div>
+</div>
+</li>
+<li class="deck-item">
+<h3><button class="deck-btn" type="button" aria-expanded="false" aria-controls="d-hardware-3">VR performance</button></h3>
+<div class="deck-body" id="d-hardware-3">
+<div class="deck-text"><p>Frame rate, reprojection and dropped frames, and GPU frame timing, from SteamVR.</p></div>
+<div class="deck-pics">
+<figure class="pic"><a class="pic-link" href="assets/cut/int-vrperf-page.webp" data-pic="int-vrperf-page" data-guide="https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/VR-Guide" data-guide-name="VR guide"><span class="pic-crop"><img src="assets/cut/int-vrperf-page.webp" width="652" height="829" alt="VR performance settings with two sample lines and the numbers to show" loading="lazy" decoding="async"></span></a><figcaption>Choose which VR frame numbers to show.</figcaption></figure>
+</div>
+</div>
+</li>
+<li class="deck-item">
+<h3><button class="deck-btn" type="button" aria-expanded="false" aria-controls="d-hardware-4">VR gear battery</button></h3>
+<div class="deck-body" id="d-hardware-4">
+<div class="deck-text"><p>Headset, controllers and trackers, with a warning before one dies.</p></div>
+<div class="deck-pics">
+<figure class="pic"><a class="pic-link" href="assets/cut/int-vrbattery-page.webp" data-pic="int-vrbattery-page" data-guide="https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/VR-Guide" data-guide-name="VR guide"><span class="pic-crop"><img src="assets/cut/int-vrbattery-page.webp" width="652" height="322" alt="VR gear battery settings with the Look for devices button" loading="lazy" decoding="async"></span></a><figcaption>Look for your headset, controllers and trackers.</figcaption></figure>
+</div>
+</div>
+</li>
+<li class="deck-item">
+<h3><button class="deck-btn" type="button" aria-expanded="false" aria-controls="d-hardware-5">Window activity</button></h3>
+<div class="deck-body" id="d-hardware-5">
+<div class="deck-text"><p>Say which app you are using, in the words you choose, without giving away what is inside it.</p></div>
+<div class="deck-pics">
+<figure class="pic"><a class="pic-link" href="assets/cut/int-window-activity-page.webp" data-pic="int-window-activity-page" data-guide="https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Window-Activity-Guide" data-guide-name="Window Activity guide"><span class="pic-crop"><img src="assets/cut/int-window-activity-page.webp" width="652" height="690" alt="Window activity settings for app names and window titles" loading="lazy" decoding="async"></span></a><figcaption>Decide what people see about the app you use.</figcaption></figure>
+</div>
+</div>
+</li>
+</ul>
+</div>
+<div class="under">
+<div>
+<div><p><b>Needs</b> Windows, and SteamVR for the VR tiles.</p><p><b>Leaves alone</b> Your traffic and your files. The network tile counts bytes only.</p></div>
+<p>PC readings stay on this PC; the network tile counts bytes and never looks at content.</p>
+<p>Each part says what it reads before it starts.</p>
+<p><a class="textlink" href="https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/PC-Stats-Guide" target="_blank" rel="noopener noreferrer">Guide<span class="vh"> (opens in a new tab)</span></a></p>
+<p><a class="textlink" href="integrations.html">All integrations</a></p>
+</div>
+<div>
+<div class="feat-note"><p><b>Give your avatar a CPU halo.</b> In Reactions, watch CPU usage and switch on a halo when it reaches 80%. Add a second reaction to switch it off below 80%. Prefer a smooth glow? Use a Live Link to drive brightness instead. You need a matching parameter on your avatar and permission to change it.</p></div>
+<ul class="gcards"><li><div class="gcard"><div class="gimg ico"><img src="assets/icon/shockers.webp" width="42" height="42" alt="" loading="lazy" decoding="async"></div><h3>Shockers</h3><p>An option, off until you turn it on. It is not adult content and not behind an 18+ gate. Each output needs your confirmation, you set the limits, and one hotkey stops it. <a href="adults.html#shock">Read the safety rules</a>.</p></div></li><li><div class="gcard" data-adult-swap><template><div class="gimg ico"><img src="assets/icon/toys.svg" width="42" height="42" alt="" loading="lazy" decoding="async"></div><h3 data-adult-focus tabindex="-1">Toys</h3><p>An adult integration and an option. It stays off until you turn it on, and it only runs after the age check passes. <a href="adults.html">Our 18+ stance and how we check</a>.</p></template><div class="gimg ico"><span class="gl-lg"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></div><h3>Adult integrations (18+)</h3><p>For adults only. Hidden until you choose to show it.</p><div class="adult-act"><button class="btn btn-quiet btn-sm" type="button" data-adult-show data-adult-js hidden aria-expanded="false">Show</button><div class="adult-ask" hidden><p>These features are made for adults. Confirm that you are 18 or older to show them. This only shows the section and is not an age check. We remember your answer on this device.</p><div class="gate-btns"><button class="btn btn-primary btn-sm" type="button" data-adult-yes>I&rsquo;m 18 or older</button><button class="btn btn-quiet btn-sm" type="button" data-adult-no>Not now</button></div></div></div></div></li></ul>
+<div class="rows">
+<details><summary>More in Hardware</summary>
+<h4>Time and weather</h4><p>Your clock in your format, and the conditions for the place you choose.</p>
+<h4>Also included</h4><ul class="caps"><li>Every tile has its own on switch and says what it reads</li><li>Laptop battery and plugged-in state are available to reactions</li></ul>
+</details>
+</div>
+</div>
+</div>
+</section>
 <section class="block" aria-labelledby="h-more"><div class="wrap"><div class="sec-head"><h2 id="h-more">Quick answers.</h2></div>
 <ul class="qa">
 <li><h3>Is it free?</h3><p>Yes. MagicChatbox is free for Windows. Releases and issues are on GitHub.</p></li>
@@ -267,6 +657,7 @@
 <li><h3>What does it need?</h3><p>Windows 11 24H2 or newer, x64. The .NET runtime is included in the EXE.</p></li>
 <li><h3>What leaves my PC?</h3><p>Your settings and history stay on this PC, and heart rate figures are not saved. Each integration lists what it reads and what leaves your PC on the <a href="integrations.html">integrations page</a>.</p></li>
 </ul></div></section>
+<section class="block keep-reading" aria-labelledby="h-keep"><div class="wrap"><h2 id="h-keep">Keep reading.</h2><ul class="next-links"><li><a href="tour.html">Tour</a></li><li><a href="roadmap.html">Roadmap</a></li><li><a href="downloads.html">Download</a></li><li><a href="trust.html">Trust and security</a></li></ul></div></section>
 </main>
 <p id="live" class="vh" role="status" aria-live="polite"></p>
 <footer class="site-footer" id="site-footer">
@@ -274,7 +665,7 @@
 <div class="ft-top">
 <div class="ft-brand"><p class="fbrand"><img src="assets/img/logo-128.png" width="40" height="40" alt="" loading="lazy"><span><b>MagicChatbox</b></span></p><p>A chatbox for VRChat and more. Free for Windows.</p></div>
 <nav class="ft-cols" aria-label="Footer">
-<div><p class="grp">Product</p><ul><li><a href="features.html">Features</a></li><li><a href="integrations.html">Integrations</a></li><li><a href="roadmap.html">Roadmap</a></li><li><a href="downloads.html">Downloads</a></li></ul></div>
+<div><p class="grp">Product</p><ul><li><a href="tour.html">Tour</a></li><li><a href="features.html" aria-current="page">Features</a></li><li><a href="integrations.html">Integrations</a></li><li><a href="roadmap.html">Roadmap</a></li><li><a href="downloads.html">Downloads</a></li></ul></div>
 <div><p class="grp">Company</p><ul><li><a href="how-we-build.html">How we build</a></li><li><a href="trust.html">Trust &amp; security</a></li><li><a href="community.html">Community</a></li><li><a href="contact.html">Contact</a></li><li><a href="adults.html">Adult integrations (18+)</a></li></ul></div>
 <div><p class="grp">Get involved</p><ul><li><a href="https://discord.gg/magicchatbox" target="_blank" rel="noopener noreferrer">Discord<span class="vh"> (opens in a new tab)</span></a></li><li><a href="https://github.com/BoiHanny/vrcosc-magicchatbox" target="_blank" rel="noopener noreferrer">GitHub<span class="vh"> (opens in a new tab)</span></a></li><li><a href="https://github.com/BoiHanny/vrcosc-magicchatbox/issues" target="_blank" rel="noopener noreferrer">Report an issue<span class="vh"> (opens in a new tab)</span></a></li><li><a href="https://github.com/BoiHanny/vrcosc-magicchatbox/wiki" target="_blank" rel="noopener noreferrer">Guides<span class="vh"> (opens in a new tab)</span></a></li></ul></div>
 <div><p class="grp">Legal</p><ul><li><a href="https://github.com/BoiHanny/vrcosc-magicchatbox/blob/Pre-Master/License.md" target="_blank" rel="noopener noreferrer">License<span class="vh"> (opens in a new tab)</span></a></li><li><a href="https://github.com/BoiHanny/vrcosc-magicchatbox/blob/Pre-Master/Security.md" target="_blank" rel="noopener noreferrer">Terms of Service<span class="vh"> (opens in a new tab)</span></a></li><li><a href="privacy.html">Privacy</a></li><li><a href="https://github.com/BoiHanny/vrcosc-magicchatbox/blob/Pre-Master/THIRD-PARTY-NOTICES.md" target="_blank" rel="noopener noreferrer">Third-party notices<span class="vh"> (opens in a new tab)</span></a></li></ul></div>
@@ -287,5 +678,6 @@
 <script src="assets/caption-demo.js" defer></script>
 <script src="assets/js/age.js" defer></script>
 <script src="assets/js/releases.js" defer></script>
+<script src="assets/viewer.js" defer></script>
 </body>
 </html>
