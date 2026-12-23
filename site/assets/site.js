@@ -482,6 +482,8 @@
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) mark(e.target.id); }); }, { rootMargin: '-30% 0px -60% 0px' });
     Object.keys(map).forEach(function (id) { io.observe(d.getElementById(id)); });
     chips.forEach(function (a) { a.addEventListener('click', function () { mark(a.getAttribute('href').slice(1)); }); });
+    /* back at the top of the page the first topic is the current one again */
+    window.addEventListener('scroll', function () { if (window.scrollY < 80) mark(Object.keys(map)[0]); }, { passive: true });
   }
 })();
 

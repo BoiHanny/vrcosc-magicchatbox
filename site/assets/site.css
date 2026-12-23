@@ -1459,3 +1459,5 @@ html.rm .ibtn-pop,html.rm .ibtn-frame img,html.rm .reveal-in>*,html.rm .mnav-fra
  .halo-cat{width:58px}
  .mode-pick button{padding:0 .7rem}
 }
+.pulse-link+.textlink{display:inline-block;margin-top:.8rem}
+#shock .prose:last-child{margin-top:1.4rem}
