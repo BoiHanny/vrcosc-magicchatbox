@@ -13,7 +13,7 @@
 
 MagicChatbox is a free Windows app that runs alongside VRChat. Type a message or say it out loud. Send it to your chatbox, have a voice read it back, or turn it into translated captions for your stream. When you’re dancing, let the music and your heart rate do the talking.
 
-[See MagicChatbox in action](https://magicchatbox.com/#examples) · [Set up your first chatbox](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Getting-Started-Guide) · [Browse all integrations](https://magicchatbox.com/integrations.html)
+[See the whole app in pictures](https://magicchatbox.com/tour.html) · [Set up your first chatbox](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Getting-Started-Guide) · [Browse all integrations](https://magicchatbox.com/integrations.html)
 
 ## New in Preview 6
 
@@ -50,7 +50,7 @@ In VR, grip the **six dots** to move the open panel. Grip the **Orb** to save a 
 
 | | Try this in MagicChatbox |
 | --- | --- |
-| [Chatbox](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Chatbox-Guide) | Start with a status and a song. Use Simple mode to pick the lines, or arrange them on a timeline in Composer. Keep different layouts for desktop and VR. |
+| [Chatbox](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Chatbox-Guide) | Start with a status and a song. Use Easy mode to pick the lines, or arrange them on a timeline in Composer. Keep different layouts for desktop and VR. |
 | [Voice & AI](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Voice-and-AI-Guide) | Dictate a reply, translate it into Spanish and hear it through your headphones before routing speech into VRChat. Choose local models or an online provider. Online services may charge for use. |
 | [Avatar Link](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Avatar-Link-Guide) | Make a gesture trigger a sound. Use a [Live Link](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Live-Links-Guide) to make the glow on your avatar rise and fall with a changing value. |
 | [Heart rate](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Heart-Rate-Guide) | Connect [Pulsoid](https://pulsoid.net/), go for a dance and watch your heart rate on the Orb. Share your zone in the chatbox or drive an avatar parameter with each beat. |
@@ -60,7 +60,7 @@ In VR, grip the **six dots** to move the open panel. Grip the **Orb** to save a 
 
 ### Build a chatbox that changes with you
 
-[![Composer in Simple mode with a list of chatbox items](site/assets/img/composer-simple.png)](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Chatbox-Guide)
+[![Composer in Easy mode with a list of chatbox items](site/assets/img/composer-simple.png)](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Chatbox-Guide)
 
 Keep the song title in view while the lyrics change. When you step away, switch to an away message. [Connect your music player](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Music-and-Media-Guide) or [set up Spotify](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Spotify-Guide).
 
@@ -68,9 +68,9 @@ Keep the song title in view while the lyrics change. When you step away, switch 
 
 Since Preview 5, the new integrations start hidden. Open **Integrations** and reveal the ones you want. Choose the output for each one separately.
 
-- **Streaming** — [Twitch](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Twitch-Guide), [YouTube Live](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/YouTube-Live-Guide), [Streamer.bot](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Streamer-bot-Guide), [VTube Studio](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/VTube-Studio-Guide) and [LiveSplit](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/LiveSplit-Guide)
-- **Audio and controls** — [Voicemod](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Voicemod-Guide), [Soundpad](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Soundpad-Guide), [Windows app audio](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Windows-App-Audio-Guide), [MIDI](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/MIDI-Controls-Guide) and [Stream Deck](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Stream-Deck-Guide)
-- **Around you** — [Home Assistant](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Home-Assistant-Guide) and [Calendar countdown](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Calendar-Countdown-Guide)
+- **Streaming:** [Twitch](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Twitch-Guide), [YouTube Live](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/YouTube-Live-Guide), [Streamer.bot](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Streamer-bot-Guide), [VTube Studio](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/VTube-Studio-Guide) and [LiveSplit](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/LiveSplit-Guide)
+- **Audio and controls:** [Voicemod](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Voicemod-Guide), [Soundpad](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Soundpad-Guide), [Windows app audio](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Windows-App-Audio-Guide), [MIDI](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/MIDI-Controls-Guide) and [Stream Deck](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Stream-Deck-Guide)
+- **Around you:** [Home Assistant](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Home-Assistant-Guide) and [Calendar countdown](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Calendar-Countdown-Guide)
 
 [Integration settings](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Integrations-Guide) · [Accounts and keys](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Accounts-and-Keys-Guide) · [Privacy and permissions](https://github.com/BoiHanny/vrcosc-magicchatbox/wiki/Privacy-and-Permissions)
 
