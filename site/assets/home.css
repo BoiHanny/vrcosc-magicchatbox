@@ -1,0 +1,51 @@
+/* Home and downloads. Load after site.css, tour.css and shots.css. */
+.home-head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:1.25rem 3rem;align-items:end;margin:clamp(1.5rem,3.4vw,3.25rem) var(--side) clamp(1.5rem,2.6vw,2.5rem)}
+.home-head .lead{margin:0 0 1.25rem}
+.home-head .cta{gap:.75rem}
+.home-facts{margin-top:2rem}
+.home-facts>p{margin:0;color:var(--text);font-size:1.15rem;font-weight:600;max-width:none}
+.home .home-facts .trust{margin-top:1rem;padding:0;border:0}
+
+.home-part{padding-block:clamp(3.5rem,7vw,6rem) 0}
+.home-part h2{font:750 clamp(2.1rem,1.4rem + 2.2vw,3.5rem)/1.02 var(--disp);font-stretch:112%;letter-spacing:-.03em;margin:0 0 1rem}
+.home-part h3{font:600 1.15rem/1.3 var(--ui);margin:0}
+.home-part p{margin:0 0 1rem;max-width:60ch}
+.home-team{padding-bottom:clamp(3.5rem,7vw,6rem)}
+.home-try{scroll-margin-top:1rem}
+.home-try .wrap{display:grid;grid-template-columns:var(--list) minmax(0,1fr);gap:1.5rem 2.5rem;align-items:start}
+
+.tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(12rem,1fr));gap:0 1.5rem;margin:1rem 0 1.25rem;padding:0;list-style:none}
+.tools a{display:flex;align-items:center;gap:.8rem;min-height:3.5rem;color:var(--text);font-weight:600;text-decoration:none}
+.tools a:hover{color:#fff;text-decoration:underline;text-decoration-color:var(--blush);text-underline-offset:.25em}
+.tools img{flex:none;width:28px;height:28px;object-fit:contain}
+
+.home-two .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:1.5rem clamp(2rem,6vw,5rem);align-items:start}
+.home-links{display:flex;flex-wrap:wrap;gap:0 1.75rem}
+.home-lines{margin:0;padding:0;list-style:none;border-bottom:1px solid var(--line)}
+.home-lines li{padding:1.1rem 0;border-top:1px solid var(--line);color:var(--text)}
+.home-lines div{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .8rem}
+.home-lines li p{margin:.35rem 0 0;color:var(--body)}
+
+.home-team .wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem clamp(2rem,6vw,5rem);align-items:start}
+.home-team h2{grid-column:1/-1;margin:0}
+.home-team h3{font-size:1.4rem;margin-bottom:.6rem}
+.home-team .cta{margin:1.25rem 0 .75rem}
+.home-team .fine{margin:0}
+
+@media(max-width:62rem){
+  .home-head,.home-try .wrap,.home-two .wrap,.home-team .wrap{grid-template-columns:minmax(0,1fr)}
+  .home-try .wrap>div:first-child p{margin-bottom:0}
+}
+@media(max-width:40rem){
+  .home-head .cta .btn{flex:1 1 auto;padding-inline:1rem}
+  .tools{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 1rem}
+  .tools a{font-size:.95rem;gap:.6rem}
+}
+
+/* downloads: one picture beside the recommended file, also on phones */
+.dl.rec{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.dl .dl-pic .pic-link{display:block}
+.dl-pic{min-width:0}
+@media(max-width:62rem){.dl.rec{grid-template-columns:minmax(0,1fr)}}
+/* the preview is under 600px here: still show the whole window, with its Live panel */
+@media(min-width:62.01rem){.dl .dl-pic .pic-crop img{--mx:350;--my:60;--mw:1310;--mh:560}}
