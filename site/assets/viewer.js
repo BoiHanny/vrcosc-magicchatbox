@@ -4,9 +4,10 @@
   const d = document, root = d.documentElement;
   const all = (s, c) => Array.from((c || d).querySelectorAll(s));
   const calm = () => root.matches('.rm,.paused') || matchMedia('(prefers-reduced-motion:reduce)').matches;
-  const narrow = matchMedia('(max-width:62rem)'), phone = matchMedia('(max-width:40rem)');
+  const narrow = matchMedia('(max-width:62rem)'), small = matchMedia('(max-width:40rem),(max-width:62rem) and (min-height:36.01rem)');
   const near = (el, name) => { const h = el.closest('[' + name + ']'); return h ? h.getAttribute(name) : ''; };
   const fade = el => { if (el && el.animate && !calm()) el.animate([{ opacity: 0 }, { opacity: 1 }], 160); };
+  const able = typeof HTMLDialogElement === 'function' && !!HTMLDialogElement.prototype.showModal;
   const warmed = new Set();
   const warm = link => {
     if (!link || warmed.has(link.href) || (navigator.connection && navigator.connection.saveData)) return;
@@ -72,6 +73,13 @@
       b.addEventListener('click', () => { if (b.getAttribute('aria-disabled') !== 'true') step(way); });
       nav.append(b); return b;
     };
+    const first = row.querySelector('a[data-pic]'), sum = nav.querySelector('span');
+    if (able && first && sum) {
+      const b = d.createElement('button'); b.type = 'button'; b.className = 'btn btn-quiet btn-sm'; b.dataset.pic = first.dataset.pic;
+      b.innerHTML = 'View all ' + row.children.length + '<span class="vh"> ' + row.getAttribute('aria-label') + '</span>';
+      b.addEventListener('click', () => { gather(); open(list.findIndex(e => e.key === b.dataset.pic), b); });
+      sum.replaceWith(b);
+    }
     const back = make('Previous', -1), on = make('Next', 1);
     const sync = () => {
       back.setAttribute('aria-disabled', String(row.scrollLeft < 4));
@@ -81,7 +89,6 @@
   });
 
   /* ---------- viewer ---------- */
-  const able = typeof HTMLDialogElement === 'function' && !!HTMLDialogElement.prototype.showModal;
   const onTour = /\/tour(\.html)?$/.test(location.pathname);
   let box, ui, list = [], at = 0, opener = null, setKey = null;
   let pushed = false, byHash = false, timer = 0;
@@ -106,7 +113,7 @@
     box.innerHTML =
       '<p class="vw-set"><b></b><span></span></p>' +
       '<div class="vw-tools">' +
-      '<button class="vw-btn vw-play" type="button" aria-pressed="false">' + icon('M8 5.5v13l10.5-6.5z') + 'Play</button>' +
+      '<button class="vw-btn vw-play" type="button" aria-pressed="false">' + icon('M8 5.5v13l10.5-6.5z') + icon('M7 5h3.5v14H7zM13.5 5H17v14h-3.5z') + 'Play</button>' +
       '<button class="vw-btn vw-zoom" type="button">Real size</button>' +
       '<span class="vw-share"><button class="vw-btn vw-copy" type="button">Copy link</button></span>' +
       '<button class="vw-btn vw-close" type="button" aria-label="Close">' + icon('M6 6l12 12M18 6L6 18') + '</button></div>' +
@@ -137,7 +144,8 @@
     if (!box) build();
     opener = from || null; setKey = null;
     byHash = onTour || /^#pic-/.test(location.hash);
-    if (!byHash) { history.scrollRestoration = 'manual'; history.pushState({ viewer: true }, ''); pushed = true; }
+    /* one step in the history, so Back closes the viewer; a link to a picture already has its own */
+    if (!byHash || (onTour && from)) { history.scrollRestoration = 'manual'; history.pushState({ viewer: true }, '', onTour ? '#pic-' + list[i].key : undefined); pushed = true; }
     root.classList.add('viewer-open');
     box.showModal(); ui.close.focus();
     go(i, true);
@@ -151,7 +159,7 @@
   /* runs after every way of closing: button, Esc, click beside the picture, Back */
   function finish() {
     stop(); root.classList.remove('viewer-open');
-    if (byHash && /^#pic-/.test(location.hash)) history.replaceState(history.state, '', location.pathname + location.search);
+    if (!pushed && byHash && /^#pic-/.test(location.hash)) history.replaceState(history.state, '', location.pathname + location.search);
     const back = pushed; pushed = false;
     const now = list[at]; let to = opener;
     if (!to || to.dataset.pic !== now.key) {
@@ -192,7 +200,7 @@
       setKey = set[0].set; first = true;
       ui.strip.replaceChildren(...set.map((e, k) => {
         const li = d.createElement('li'), b = d.createElement('button'), crop = d.createElement('span'), im = d.createElement('img');
-        b.type = 'button'; b.setAttribute('aria-label', (k + 1) + '. ' + e.cap);
+        b.type = 'button'; b.title = e.cap; b.setAttribute('aria-label', (k + 1) + '. ' + e.cap);
         crop.className = 'pic-crop'; const how = e.img && e.img.parentElement.dataset.crop; if (how) crop.dataset.crop = how;
         im.loading = 'lazy'; im.decoding = 'async'; im.alt = ''; im.onerror = () => im.remove(); im.src = e.link.getAttribute('href');
         crop.append(im); b.append(crop); li.append(b);
@@ -218,6 +226,7 @@
       if (pic !== im) return;
       const p = d.createElement('p'); p.className = 'vw-fail'; p.textContent = 'This picture could not load.';
       ui.stage.replaceChildren(p); pic = null; ui.zoom.setAttribute('aria-disabled', 'true');
+      if (!timer) say(p.textContent);
     };
     im.src = e.link.href;
     ui.zoom.removeAttribute('aria-disabled');
@@ -227,11 +236,11 @@
   /* ---------- size and place. s = CSS pixels per picture pixel, x and y = top left corner in the stage ---------- */
   let atHome = true;
   const W = () => ui.stage.clientWidth, H = () => ui.stage.clientHeight;
-  const pad = () => phone.matches ? 0 : 76;
+  const pad = () => small.matches ? 0 : 76;
   const fit = () => Math.min((W() - 2 * pad()) / nw, H() / nh, 1.5);
-  /* on a phone a whole window would be a thin strip, so the part that matters fills the stage */
+  /* on a phone or a tablet a whole window would be a thin strip, so the part that matters fills the stage */
   function near1() {
-    if (!phone.matches || !region) return fit();
+    if (!small.matches || !region) return fit();
     const r = Math.min(W() / (region.w * nw), H() / (region.h * nw), 1.5);
     return r > fit() * 1.15 ? r : fit();
   }
@@ -277,7 +286,7 @@
   function stagePointers() {
     const st = ui.stage, pts = new Map(); let a = null, pinch = null, moved = false, kind = 'mouse', last = null;
     const spot = e => { const r = st.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
-    const grip = p => { const l = limits(); a = { p, x, y, l: x >= l.x1 - 1, r: x <= l.x0 + 1 }; };
+    const grip = p => { const l = limits(); a = { p, x, y, l: x >= l.x1 - 1, r: x <= l.x0 + 1, home: atHome, t: performance.now() }; };
     st.addEventListener('pointerdown', e => {
       if (e.button) return;
       stop(); kind = e.pointerType; st.setPointerCapture(e.pointerId); pts.set(e.pointerId, spot(e));
@@ -307,7 +316,9 @@
       if (pinch) { if (pts.size === 1) { pinch = null; grip([...pts.values()][0]); } return; }
       if (!moved || !pic) return;
       const p = spot(e), dx = p.x - a.p.x, dy = p.y - a.p.y, way = dx > 0 ? -1 : 1, was = at; shift = 0;
-      if (e.type === 'pointerup' && Math.abs(dx) > 48 && Math.abs(dx) > 1.5 * Math.abs(dy) && (dx > 0 ? a.l : a.r)) go(at + way);
+      /* a quick flick turns the page while the picture is still as it opened; a slow drag moves it */
+      const flick = a.home && performance.now() - a.t < 300;
+      if (e.type === 'pointerup' && Math.abs(dx) > 48 && Math.abs(dx) > 1.5 * Math.abs(dy) && (flick || (dx > 0 ? a.l : a.r))) go(at + way);
       if (was === at) place(true);
     };
     st.addEventListener('pointerup', up); st.addEventListener('pointercancel', up);
@@ -391,6 +402,8 @@
   });
   addEventListener('hashchange', follow);
   follow();
+  /* a link to a picture: when the long page has loaded the browser moves the focus to the page once more */
+  addEventListener('load', () => setTimeout(() => { if (box && box.open && !box.contains(d.activeElement)) ui.close.focus(); }, 50), { once: true });
   /* the browser moves to the hash once more when the page has loaded */
   if (location.hash && !/^#pic-/.test(location.hash)) addEventListener('load', () => setTimeout(follow), { once: true });
 })();

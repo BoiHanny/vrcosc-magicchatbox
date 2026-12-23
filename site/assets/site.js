@@ -88,7 +88,7 @@
     sync();
   }
   sectionPicker($('.rail'), 'Integration');
-  sectionPicker($('.jump'), 'Feature');
+  sectionPicker($('.jump'), ($('.jump') && $('.jump').getAttribute('data-label')) || 'Feature');
   var ALIAS = { counters: 'reactions', away: 'chatbox', look: 'chatbox' };
   function hashSections(sel, links, markCurrent, def) {
     var secs = $$(sel); if (!secs.length) return;
@@ -129,7 +129,7 @@
     bar.className = 'tool-bar'; bar.innerHTML = '<a href="#all">All integrations</a>';
     tools[0].before(bar); sectionPicker(dir, 'Integration', bar);
     function show(first) {
-      var id = location.hash.slice(1); if (!id.indexOf('pic-')) return;
+      var id = location.hash.slice(1); if (!id.indexOf('pic-')) { if (!first) return; id = ''; }
       var el = id && d.getElementById(id), tool = el && el.closest('.spot-sec'), at = d.activeElement;
       if (!first && el && !tool && el !== dir) return; /* the skip link and other places on the page */
       var from = links.filter(function (a) { return a.hasAttribute('aria-current'); })[0];

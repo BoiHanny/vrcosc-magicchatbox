@@ -49,3 +49,4 @@
 @media(max-width:62rem){.dl.rec{grid-template-columns:minmax(0,1fr)}}
 /* the preview is under 600px here: still show the whole window, with its Live panel */
 @media(min-width:62.01rem){.dl .dl-pic .pic-crop img{--mx:350;--my:60;--mw:1310;--mh:560}}
+@media(max-width:62rem){.show-choices button,.showcase .mx .mxtabs button{min-height:44px;font-size:.8125rem}}
