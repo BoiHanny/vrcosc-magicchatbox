@@ -5,7 +5,7 @@
 ## Site
 
 - [Home](https://magicchatbox.com/): What MagicChatbox does, how it is built and where it is going, with interactive examples of chat, avatars, heart rate, translation, streaming, hardware and the Orb.
-- [Tour](https://magicchatbox.com/tour.html): 69 pictures of the app in nine topics, to browse or to play.
+- [Tour](https://magicchatbox.com/tour.html): 68 pictures of the app in nine topics, to browse or to play.
 - [Features](https://magicchatbox.com/features.html): One section per part: chatbox, avatar and parameters, heart rate, Voice & AI, Desktop Orb and SteamVR wrist controls with optional eye tracking, streaming and hardware. Each says what it needs and what it leaves alone.
 - [Integrations](https://magicchatbox.com/integrations.html): All integrations, each with the line it writes, what it reads and what leaves your PC.
 - [Roadmap](https://magicchatbox.com/roadmap.html): Plans, not promises: public integrations, trusted developers first, a plugin SDK and more on your own PC. No dates.

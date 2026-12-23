@@ -1,4 +1,4 @@
-/* Stages, picture rows and the picture viewer. Everything hangs on the markup; without this file every picture link opens the file. */
+/* Stages, the tour and the picture viewer. Everything hangs on the markup; without this file every picture link opens the file. */
 (() => {
   'use strict';
   const d = document, root = d.documentElement;
@@ -60,32 +60,32 @@
     box.classList.add('is-ready');
   });
 
-  /* ---------- picture rows ---------- */
-  all('[data-reel-nav]').forEach(nav => {
-    const row = nav.closest('section').querySelector('.reel'); if (!row) return;
-    const step = way => {
-      const li = row.firstElementChild, gap = parseFloat(getComputedStyle(row).columnGap) || 0;
-      row.scrollBy({ left: way * (li.offsetWidth + gap), behavior: calm() ? 'instant' : 'smooth' });
-    };
-    const make = (text, way) => {
+  /* ---------- tour: one big picture per topic, small ones under it ---------- */
+  function showShot(li) {
+    const row = li.parentElement, lis = all(':scope > li', row), i = lis.indexOf(li), sec = row.closest('section');
+    lis.forEach(l => l.classList.toggle('is-on', l === li));
+    all('.gal-pick button', sec).forEach((b, k) => { if (k === i) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+    const n = sec.querySelector('.gal-nav span'); if (n) n.textContent = (i + 1) + ' of ' + lis.length;
+    [lis[i + 1], lis[i - 1]].forEach(l => l && row.dataset.used && warm(l.querySelector('a[data-pic]')));
+  }
+  all('[data-gal-nav]').forEach(nav => {
+    const row = nav.closest('section').querySelector('.gal'); if (!row) return;
+    const lis = all(':scope > li', row), pick = d.createElement('ul');
+    const show = li => { row.dataset.used = '1'; showShot(li); fade(li); };
+    pick.className = 'gal-pick'; pick.setAttribute('aria-label', row.getAttribute('aria-label'));
+    lis.forEach((li, i) => {
+      const t = d.createElement('li'), b = d.createElement('button'), im = d.createElement('img'), cap = li.querySelector('figcaption').textContent;
+      b.type = 'button'; b.title = cap; b.setAttribute('aria-label', (i + 1) + '. ' + cap);
+      im.loading = 'lazy'; im.decoding = 'async'; im.alt = ''; im.src = li.querySelector('a[data-pic]').getAttribute('href');
+      b.addEventListener('click', () => show(li)); b.append(im); t.append(b); pick.append(t);
+    });
+    [['Previous', -1], ['Next', 1]].forEach(([text, way]) => {
       const b = d.createElement('button');
       b.type = 'button'; b.className = 'btn btn-quiet btn-sm'; b.textContent = text;
-      b.addEventListener('click', () => { if (b.getAttribute('aria-disabled') !== 'true') step(way); });
-      nav.append(b); return b;
-    };
-    const first = row.querySelector('a[data-pic]'), sum = nav.querySelector('span');
-    if (able && first && sum) {
-      const b = d.createElement('button'); b.type = 'button'; b.className = 'btn btn-quiet btn-sm'; b.dataset.pic = first.dataset.pic;
-      b.innerHTML = 'View all ' + row.children.length + '<span class="vh"> ' + row.getAttribute('aria-label') + '</span>';
-      b.addEventListener('click', () => { gather(); open(list.findIndex(e => e.key === b.dataset.pic), b); });
-      sum.replaceWith(b);
-    }
-    const back = make('Previous', -1), on = make('Next', 1);
-    const sync = () => {
-      back.setAttribute('aria-disabled', String(row.scrollLeft < 4));
-      on.setAttribute('aria-disabled', String(row.scrollLeft > row.scrollWidth - row.clientWidth - 4));
-    };
-    row.addEventListener('scroll', sync, { passive: true }); addEventListener('resize', sync); sync();
+      b.addEventListener('click', () => { const at = lis.findIndex(l => l.classList.contains('is-on')); show(lis[(at + way + lis.length) % lis.length]); });
+      nav.append(b);
+    });
+    row.after(pick); row.classList.add('is-ready'); showShot(lis[0]);
   });
 
   /* ---------- viewer ---------- */
@@ -166,6 +166,7 @@
       const item = now.link.closest('.deck-item'), views = now.link.closest('.deck-pics');
       if (item) openItem(item);
       if (views) showView(views, now.link.closest('.pic'));
+      const shot = now.link.closest('.gal > li'); if (shot) showShot(shot);
       if (now.link.getClientRects().length) { to = now.link; to.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'instant' }); }
     }
     const focus = () => { if (to && !box.open) to.focus({ preventScroll: true }); };
@@ -201,7 +202,7 @@
       ui.strip.replaceChildren(...set.map((e, k) => {
         const li = d.createElement('li'), b = d.createElement('button'), crop = d.createElement('span'), im = d.createElement('img');
         b.type = 'button'; b.title = e.cap; b.setAttribute('aria-label', (k + 1) + '. ' + e.cap);
-        crop.className = 'pic-crop'; const how = e.img && e.img.parentElement.dataset.crop; if (how) crop.dataset.crop = how;
+        crop.className = 'pic-crop';
         im.loading = 'lazy'; im.decoding = 'async'; im.alt = ''; im.onerror = () => im.remove(); im.src = e.link.getAttribute('href');
         crop.append(im); b.append(crop); li.append(b);
         b.addEventListener('click', () => { stop(); go(list.indexOf(e)); });

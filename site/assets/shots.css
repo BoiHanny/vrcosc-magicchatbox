@@ -1,7 +1,5 @@
-/* Which part of each picture a preview shows, in the picture's own pixels.
-   --x --y --w --h on wide previews, --mx --my --mw --mh on previews up to 600px. Load after tour-kit.css. */
+/* The part of each picture the viewer opens on at phone size, in the picture's own pixels. */
 img[src$="/settings-calendar-countdown.png"],
-img[src$="/settings-heart-rate.png"],
 img[src$="/settings-home-assistant.png"],
 img[src$="/settings-livesplit.png"],
 img[src$="/settings-midi-controls.png"],
@@ -72,4 +70,3 @@ img[src$="/int-vrperf-page.webp"]{--nw:652;--nh:829;--x:0;--y:0;--w:652;--h:480;
 img[src$="/int-weather-page.webp"]{--nw:652;--nh:852;--x:0;--y:0;--w:652;--h:480;--mx:0;--my:0;--mw:500;--mh:390}
 img[src$="/int-window-activity-page.webp"]{--nw:652;--nh:690;--x:0;--y:0;--w:652;--h:480;--mx:0;--my:0;--mw:500;--mh:390}
 img[src$="/core-away-settings.webp"]{--nw:648;--nh:597;--x:0;--y:0;--w:648;--h:480;--mx:0;--my:0;--mw:500;--mh:390}
-.pic-crop[data-crop=live] img[src$="/composer-simple.png"]{--max:2;--x:1345;--y:60;--w:315;--h:380;--mx:1345;--my:60;--mw:315;--mh:330}

@@ -65,11 +65,6 @@ html:not(.js) .spot-sec{padding-top:3rem;margin-top:3rem;border-top:1px solid va
   .dir{columns:2;column-gap:2.25rem}
   .tool-main{grid-template:"say" auto "pic" auto "facts" auto/minmax(0,1fr)}
   .tool-main.no-pic{grid-template:"say" auto "facts" auto/minmax(0,1fr)}
-  .js .tool-pic,.tool-pic{margin-inline:calc(var(--side)*-1)}
-  .tool-pic .pic-crop{border-radius:0}
-  .tool-pic .pic figcaption{padding-inline:var(--side) calc(var(--side) + 6rem)}
-  .tool-pic .pic-link::after{right:var(--side)}
-  .tool-pic .views{padding-inline:var(--side)}
 }
 @media(max-width:40rem){
   .dir{columns:1}

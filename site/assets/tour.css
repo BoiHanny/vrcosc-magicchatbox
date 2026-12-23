@@ -1,15 +1,9 @@
-/* Picture crop, stage and tour rows. Load after site.css. */
-.pic-crop{container-type:size;width:100%;position:relative;display:block;overflow:hidden;background:radial-gradient(90% 80% at 50% 40%,#2A2150,#17122B 70%)}
-.pic-crop img{
-  --max:1.2;--nw:1660;--nh:990;--x:0;--y:0;--w:var(--nw);--h:var(--nh);--mx:0;--my:0;--mw:var(--nw);--mh:var(--nh);
-  --rx:var(--x);--ry:var(--y);--rw:var(--w);--rh:var(--h);
-  --iw:min(var(--nw)*var(--max)*1px,100cqw*var(--nw)/var(--rw),100cqh*var(--nw)/var(--rh));
-  --ih:calc(var(--iw)*var(--nh)/var(--nw));
-  position:absolute;max-width:none;width:var(--iw);height:var(--ih);
-  object-fit:cover;object-position:0 0;
-  left:clamp(min(0px,100cqw - var(--iw)),50cqw - var(--iw)*(var(--rx) + var(--rw)/2)/var(--nw),max(0px,100cqw - var(--iw)));
-  top:clamp(min(0px,100cqh - var(--ih)),50cqh - var(--ih)*(var(--ry) + var(--rh)/2)/var(--nh),max(0px,100cqh - var(--ih)))}
-@container (max-width:600px){.pic-crop img{--rx:var(--mx);--ry:var(--my);--rw:var(--mw);--rh:var(--mh)}}
+/* Pictures, stage and tour. Load after site.css. */
+.pic-crop{position:relative;display:block;width:100%;overflow:hidden}
+/* a picture is always shown whole; click it to look closer */
+.pic-crop img{position:absolute;inset:0;margin:auto;width:auto;height:auto;max-width:100%;max-height:100%;border-radius:10px}
+.pic .pic-crop{display:grid;place-items:center;aspect-ratio:auto}
+.pic .pic-crop img{position:static;margin:0;max-height:75vh}
 :root{--side:max(4vw,(100vw - 76rem)/2);--list:20rem;--pic-h:clamp(26rem,42vw,min(46rem,100vh - 13rem))}
 .topic{padding-top:clamp(4.5rem,9vw,7.5rem);scroll-margin-top:calc(-1*clamp(2rem,5vw,4.5rem))}
 .topic-head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:1rem 3rem;align-items:end;margin:0 var(--side) 2rem}
@@ -29,48 +23,49 @@
 .pic-link::after{content:"Enlarge";position:absolute;right:0;top:calc(100% + .8rem);color:#fff;font:600 .95rem/1.5 var(--ui);text-decoration:underline;text-decoration-color:var(--line-strong);text-underline-offset:.2em}
 .pic-link:hover::after{text-decoration-color:var(--blush)}
 .pic figcaption{padding:.8rem 6rem 0 0;min-height:2.4rem;font-size:.95rem;color:var(--body)}
-.pic-crop{aspect-ratio:16/10;border-radius:16px}
+
 .views{display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;padding:.5rem 0 0}
 .views button{min-height:44px;padding:0;border:0;border-bottom:2px solid transparent;background:none;color:var(--body);font:600 1rem var(--ui);cursor:pointer}
 .views button[aria-pressed=true]{color:#fff;border-color:var(--blush)}
-.pic-crop img{border-radius:0}
 .pic-link:focus-visible{outline-offset:-3px}
 .js .deck-item.is-open{border-top-color:var(--blush);box-shadow:0 -1px 0 var(--blush)}
 @media(min-width:62.01rem){
   .js .deck{min-height:calc(var(--pic-h) + 4.5rem)}
   .js .deck:has(.pic+.pic){--pic-h:clamp(23rem,35vw,min(46rem,100vh - 19rem));min-height:calc(var(--pic-h) + 4.5rem)}
   .js .deck-list,.js .deck-side{width:var(--list)}
-  .js .deck-pics{position:absolute;top:0;right:0;left:calc(var(--list) + 2.5rem);display:flex;flex-direction:column}
-  .js .deck .pic-crop{height:var(--pic-h);aspect-ratio:auto;border-radius:20px 0 0 20px}
+  .js .deck-pics{position:absolute;top:0;right:var(--side);left:calc(var(--list) + 2.5rem);display:flex;flex-direction:column}
+  .js .deck .pic-crop{place-items:start}
+  .js .deck .pic-crop img{max-height:var(--pic-h)}
   /* the buttons for the other pictures come first, so they are always in view */
   .js .deck-pics>.views{order:-1;height:3.25rem;padding:0}
-  .js .deck .deck-pics:has(>.pic+.pic) .pic-crop{height:calc(var(--pic-h) - 3.25rem)}
-  .js .deck .pic-link::after{right:var(--side)}
-  .js .deck .pic figcaption{padding-right:calc(var(--side) + 6rem)}
+  .js .deck .deck-pics:has(>.pic+.pic) .pic-crop img{max-height:calc(var(--pic-h) - 3.25rem)}
 }
+@media(hover:hover) and (pointer:fine){:root{--side:max(4vw,(100vw - 76rem - 15px)/2)}}
 @media(max-width:62rem){
   .topic-head{grid-template-columns:minmax(0,1fr)}
   .deck{margin-right:var(--side)}
-  .deck-pics{margin:0 calc(var(--side)*-1) 1.2rem}
-  .deck .pic-crop{border-radius:0}
-  .deck .pic figcaption{padding-inline:var(--side) calc(var(--side) + 6rem)}
-  .deck .views{padding-inline:var(--side)}
-  .deck .pic-link::after{right:var(--side)}
+  .deck-pics{margin:0 0 1.2rem}
 }
-@media(max-width:40rem){.pic-crop{aspect-ratio:5/4}}
 
-.reel-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.5rem 2rem;align-items:end;margin:0 var(--side) 1.5rem}
-.reel-head h2{font:750 clamp(1.9rem,1.4rem + 1.6vw,2.75rem)/1 var(--disp);font-stretch:112%;letter-spacing:-.03em}
-.reel-head p{margin:.6rem 0 0}
-.reel{display:flex;gap:1.75rem;margin:0;padding:0 var(--side) 1rem;list-style:none;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:var(--side)}
-.reel>li{flex:none;width:min(86vw,34rem);scroll-snap-align:start}
-.reel .pic-crop{aspect-ratio:5/4}
-.reel-nav{display:flex;align-items:center;gap:.5rem}
-@media(max-width:40rem){.reel-head{grid-template-columns:minmax(0,1fr)}.reel{gap:1rem}}
-.pic-crop[data-crop=live] img[src$="/composer-simple.png"]{--max:1.45;--x:1250;--y:60;--w:410;--h:380;--mx:1250;--my:60;--mw:410;--mh:330}
-
-.reel-nav .btn[aria-disabled=true]{opacity:.45;cursor:default}
-@supports not (width:1cqw){.pic-crop img{position:static;width:100%;height:100%;object-fit:contain}}
+.gal-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:.75rem 2rem;margin:0 var(--side) 1.25rem}
+.gal-head h2{font:750 clamp(1.9rem,1.4rem + 1.6vw,2.75rem)/1 var(--disp);font-stretch:112%;letter-spacing:-.03em}
+.gal-head p{margin:.6rem 0 0}
+.gal-nav{display:flex;align-items:center;gap:.5rem}
+.gal-nav span{margin-right:.5rem;color:var(--body);white-space:nowrap}
+.gal-nav .btn{white-space:nowrap}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:1.75rem;margin:0 var(--side);padding:0;list-style:none}
+/* with the script: one big picture, small ones under it to pick from */
+.js .gal{display:block}
+.js .gal>li:not(.is-on){display:none}
+.js .gal:not(.is-ready)>li:first-child{display:block}
+.gal-pick{display:flex;flex-wrap:wrap;gap:.6rem;margin:1rem var(--side) 0;padding:0;list-style:none}
+.gal-pick button{display:block;width:7.5rem;height:4.5rem;padding:0;border:0;border-radius:8px;overflow:hidden;background:#17122B;opacity:.7;cursor:pointer}
+.gal-pick button:hover{opacity:1}
+.gal-pick button[aria-current]{opacity:1;box-shadow:0 0 0 3px var(--blush)}
+.gal-pick button:focus-visible{opacity:1;outline:3px solid #fff;outline-offset:3px}
+.gal-pick img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0}
+@media(min-width:62.01rem){.js .gal .pic-crop{height:clamp(24rem,100vh - 22rem,44rem)}.js .gal .pic-crop img{max-height:clamp(24rem,100vh - 22rem,44rem)}}
+@media(max-width:40rem){.gal-pick button{width:4.6rem;height:3rem}.gal-pick{gap:.5rem}}
 
 /* closed items and second pictures are out of the way before the script runs, so nothing jumps */
 .js .deck-item:not(.is-open)>.deck-body,.js .deck-pics:not(.is-ready)>.pic~.pic,.pic[hidden]{display:none}
@@ -194,8 +189,7 @@
 .tour-head{padding-top:clamp(2.5rem,6vw,5rem)}
 .tour-head .lead{margin:1.25rem 0 1.5rem}
 .tour-end{padding-block:clamp(3rem,6vw,5rem)}
-.topic:has(>.reel){padding-top:clamp(2.25rem,4vw,3.25rem);scroll-margin-top:2rem}
-.reel-nav .btn{white-space:nowrap}
+.topic:has(>.gal){padding-top:clamp(2.25rem,4vw,3.25rem);scroll-margin-top:2rem}
 
 /* links that stand on their own, under Needs and Leaves alone */
 .under .under-links{list-style:none;margin:1.4rem 0 0;padding:0}
