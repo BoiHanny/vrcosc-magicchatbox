@@ -45,19 +45,19 @@
   });
 
   /* hash-addressed sections: features tabs and the integrations spotlight */
-  function sectionPicker(nav, label) {
+  function sectionPicker(nav, label, into) {
     if (!nav) return;
     var links = $$('a[href^="#"]', nav);
     var bar = d.createElement('div');
     bar.className = 'section-picker';
     bar.innerHTML = '<button type="button" aria-label="Previous '+label+'">‹</button><label>'+label+'<select></select></label><button type="button" aria-label="Next '+label+'">›</button>';
     var select = bar.querySelector('select'), group = select;
-    nav.querySelectorAll('h3,a[href^="#"]').forEach(function (item) {
-      if (item.tagName === 'H3') {
+    nav.querySelectorAll('h2,h3,a[href^="#"]').forEach(function (item) {
+      if (item.tagName !== 'A') {
         group = d.createElement('optgroup');
         group.label = item.textContent;
         select.appendChild(group);
-      } else group.appendChild(new Option(item.textContent.trim(), item.hash));
+      } else group.appendChild(new Option((item.querySelector('b') || item).textContent.trim(), item.hash));
     });
     function go(index) {
       var link = links[(index + links.length) % links.length];
@@ -71,7 +71,7 @@
     select.onchange = function () { go(select.selectedIndex); };
     bar.firstChild.onclick = function () { go(select.selectedIndex - 1); };
     bar.lastChild.onclick = function () { go(select.selectedIndex + 1); };
-    nav.before(bar);
+    if (into) into.appendChild(bar); else nav.before(bar);
     nav.classList.add('has-picker');
     function sync() {
       var active = nav.querySelector('a[aria-current]');
@@ -116,11 +116,42 @@
         if (location.hash !== '#' + id) history.pushState(null, '', '#' + id); show(id, true, true);
       });
     });
-    window.addEventListener('hashchange', function () { show(location.hash.slice(1), true, true); });
+    window.addEventListener('hashchange', function () { if (location.hash.indexOf('#pic-')) show(location.hash.slice(1), true, true); });
     show(location.hash.slice(1), false, false);
   }
   hashSections('.ftab:not([data-keep])', '.jump a', true);
-  hashSections('.spot-sec', '.rail a', true, 'heart-rate');
+  if ($('.rail')) hashSections('.spot-sec', '.rail a', true, 'heart-rate');
+
+  /* integrations: the directory of all tools, or one tool at a time */
+  (function () {
+    var dir = $('.dir'), tools = $$('.spot-sec'); if (!dir || !tools.length) return;
+    var links = $$('a[href^="#"]', dir), bar = d.createElement('div'), kept = 0;
+    bar.className = 'tool-bar'; bar.innerHTML = '<a href="#all">All integrations</a>';
+    tools[0].before(bar); sectionPicker(dir, 'Integration', bar);
+    function show(first) {
+      var id = location.hash.slice(1); if (!id.indexOf('pic-')) return;
+      var el = id && d.getElementById(id), tool = el && el.closest('.spot-sec'), at = d.activeElement;
+      if (!first && el && !tool && el !== dir) return; /* the skip link and other places on the page */
+      var from = links.filter(function (a) { return a.hasAttribute('aria-current'); })[0];
+      if (tool && !dir.hidden) kept = window.scrollY;
+      dir.hidden = !!tool; bar.hidden = !tool;
+      tools.forEach(function (s) { s.hidden = s !== tool; });
+      links.forEach(function (a) { if (tool && a.hash === '#' + tool.id) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+      if (!tool) {
+        if (first) return;
+        window.scrollTo({ top: kept, behavior: 'instant' });
+        if (from && (at === d.body || bar.contains(at))) from.focus({ preventScroll: true });
+        return;
+      }
+      var name = $('[data-name]', tool);
+      (el === tool ? bar : el).scrollIntoView({ behavior: 'instant' });
+      if (first) return;
+      if (name) say('Showing ' + name.getAttribute('data-name'));
+      if (name && !bar.contains(at)) { name.tabIndex = -1; name.focus({ preventScroll: true }); }
+    }
+    window.addEventListener('hashchange', function () { show(false); });
+    show(true);
+  })();
 
   /* heart-rate zones (defaults of the app: max 187, starts at 50/60/70/80/90 %) */
   var STARTS = [94, 112, 131, 150, 168], LO = 62, HI = 197, MAX = 187;
@@ -460,7 +491,7 @@
   var d = document, mq = window.matchMedia && matchMedia('(hover:hover) and (pointer:fine) and (min-width:64rem)');
   if (!mq) return;
   var hdr = d.querySelector('.site-header'); if (!hdr) return;
-  var CARD = { 'index.html': 'index', '/': 'index', 'features.html': 'features', 'integrations.html': 'integrations', 'roadmap.html': 'roadmap', 'how-we-build.html': 'how-we-build', 'trust.html': 'trust', 'community.html': 'community', 'contact.html': 'contact', 'downloads.html': 'downloads', 'privacy.html': 'privacy', 'adults.html': 'adults' };
+  var CARD = { 'index.html': 'index', '/': 'index', 'features.html': 'features', 'tour.html': 'features', 'integrations.html': 'integrations', 'roadmap.html': 'roadmap', 'how-we-build.html': 'how-we-build', 'trust.html': 'trust', 'community.html': 'community', 'contact.html': 'contact', 'downloads.html': 'downloads', 'privacy.html': 'privacy', 'adults.html': 'adults' };
   function img(card, peekSize) { var i = d.createElement('img'); i.alt = ''; i.decoding = 'async'; i.width = 640; i.height = 336; i.src = 'assets/og/' + card + (peekSize ? '-pk' : '-sm') + '.webp'; return i; }
   function cardOf(a) {
     var h = a.getAttribute('href') || '';
@@ -565,50 +596,5 @@
     document.querySelectorAll('.stream-themes .cs').forEach(function (caption) {
       caption.textContent = sample.value || sample.defaultValue;
     });
-  });
-})();
-
-(function () {
-  document.querySelectorAll('.bubble-tour').forEach(tour => {
-    const image = tour.querySelector('img');
-    const status = tour.querySelector('[role=status]');
-    const gestures = tour.querySelectorAll('[data-bubble]');
-    const notes = {
-      floating: status.textContent,
-      hover: 'Hover to see your current line and the two messages before it.',
-      talk: 'Hold the Orb to speak. In this example, release to send or slide off to cancel.',
-      voice: status.textContent,
-      mediaVR: status.textContent,
-      lockVR: 'Press the padlock to hide the handle and prevent accidental moves. Press it again to unlock.',
-      placeVR: 'Choose On my head to keep the Orb in view. For a corner shortcut, choose Pin bottom left in Options → Wrist panel on your PC.',
-      roomVR: 'Choose In the world, then turn on Open when I come close under Visibility. Step away to fold the panel.',
-      talkVR: 'Select Voice to speak, replay a line or type with the SteamVR keyboard. Choose Control and move either stick sideways over the card row to browse.',
-      panel: 'Choose Control, then Media to change tracks. Select Playing now to jump to another page.',
-      all: 'Choose All to browse the cards. Open a card once or choose Add to keep it on the bar.',
-      wrist: 'On your wrist, select the gear and then the page title. Choose Placement to adjust the angle or Look and size to change the glass.'
-    };
-    gestures.forEach(button => button.addEventListener('click', () => {
-      const key = button.dataset.bubble;
-      gestures.forEach(item => item.setAttribute('aria-pressed',String(item === button)));
-      const file = {voice:'voice-orb',panel:'orb-media',wrist:'watch-jump',mediaVR:'watch-orb-media',lockVR:'watch-lock',placeVR:'watch-placement',roomVR:'watch-room',talkVR:'watch-voice-orb'}[key] || 'orb-' + key;
-      image.src = 'assets/img/' + file + '.png';
-      tour.classList.toggle('show-panel',key === 'panel');
-      image.parentElement.href = image.src;
-      image.alt = {
-        mediaVR: 'Media controls above the VR grip, lock and close buttons',
-        lockVR: 'Locked panel with the grip handle hidden',
-        placeVR: 'Placement choices for wrist, room or head, with Reset Orb position',
-        roomVR: 'Room visibility with Open when I come close enabled',
-        talkVR: 'Wrist Voice controls with keyboard, sounds and recent lines',
-        floating: 'Floating Orb above the Windows clock',
-        hover: 'The current line and two recent messages beside the Orb',
-        talk: 'Hold to talk with a live transcript and slide-off instruction',
-        voice: 'Voice selected below the microphone, recent lines and soundboard',
-        panel: 'Control selected below Media playback buttons and the pinned cards',
-        all: 'All cards with Open, Add and Remove actions',
-        wrist: 'Nine wrist settings pages including Placement, Look and size and Eye alignment'
-      }[key];
-      status.textContent = notes[key];
-    }));
   });
 })();

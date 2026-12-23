@@ -73,7 +73,7 @@
       render();
     };
     render();
-    return copy[i]+' <a href="'+guide+['Reactions','Live-Links','Avatar-Link'][i]+'-Guide">'+titles[i]+' guide ↗</a>';
+    return copy[i]+' <a href="'+guide+['Reactions','Live-Links','Avatar-Link'][i]+'-Guide">'+titles[i]+' guide</a>';
   }
   const enabled=[true,true,false];
   function heartDemo(stage,i){
@@ -187,7 +187,7 @@
     stream.hidden=key!=='streaming';
     stream.dispatchEvent(new Event(stream.hidden?'preview-stop':'preview-start'));
     more.href = 'features.html#'+key;
-    more.textContent = 'Explore '+name+' ↗';
+    more.textContent = 'Explore '+name;
     if (!index || !stream.hidden) return;
     const [hint,actions,paint] = scenes[key];
     demo.dataset.scene = key;
@@ -226,11 +226,5 @@
     choices.appendChild(button);
   });
   footer.hidden=false;
-  let start=Math.floor(Math.random()*examples.length);
-  try {
-    const previous=sessionStorage.getItem('last-example');
-    if (previous===String(start)) start=(start+1+Math.floor(Math.random()*(examples.length-1)))%examples.length;
-    sessionStorage.setItem('last-example',String(start));
-  } catch {}
-  show(start);
+  show(0);
 })();

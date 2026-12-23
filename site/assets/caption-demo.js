@@ -13,7 +13,7 @@
         <label>Effect<select><option>By word</option><option>Typewriter</option><option>Instant</option></select></label>
         <label>Theme<select><option>Broadcast</option><option selected>Neon</option><option>Paper</option></select></label>
       </div>
-      <div class="mxtabs"><button type="button">Pause</button><button type="button">↻ Replay</button><button type="button">Next line →</button></div>
+      <div class="mxtabs"><button type="button">Pause</button><button type="button">Replay</button><button type="button">Next line</button></div>
       <p>In MagicChatbox, turn on Translate and send captions to the floating window. Capture that window in OBS to show both languages.</p>`;
     const [language,effect,theme] = root.querySelectorAll('select');
     const [pause,replay,next] = root.querySelectorAll('button');
